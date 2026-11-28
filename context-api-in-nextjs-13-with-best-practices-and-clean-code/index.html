@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Context API in Next.js 13 with Best Practices and Clean Code | Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Context API in Next.js 13 with Best Practices and Clean Code" />
+<meta property="og:locale" content="en" />
+<link rel="canonical" href="https://mustafadalga.github.io/blog/blog/context-api-in-nextjs-13-with-best-practices-and-clean-code/" />
+<meta property="og:url" content="https://mustafadalga.github.io/blog/blog/context-api-in-nextjs-13-with-best-practices-and-clean-code/" />
+<meta property="og:site_name" content="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-07-01T16:52:19+00:00" />
+<meta property="article:modified_time" content="2023-07-01T16:52:19+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Context API in Next.js 13 with Best Practices and Clean Code" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2023-07-01T16:52:19+00:00","datePublished":"2023-07-01T16:52:19+00:00","headline":"Context API in Next.js 13 with Best Practices and Clean Code","mainEntityOfPage":{"@type":"WebPage","@id":"https://mustafadalga.github.io/blog/blog/context-api-in-nextjs-13-with-best-practices-and-clean-code/"},"url":"https://mustafadalga.github.io/blog/blog/context-api-in-nextjs-13-with-best-practices-and-clean-code/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://mustafadalga.github.io/blog/blog/feed.xml" title="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/blog/">Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">EN</a><a class="page-link" href="/blog/tr/">TR</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Context API in Next.js 13 with Best Practices and Clean Code</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2023-07-01T16:52:19+00:00" itemprop="datePublished">Jul 1, 2023
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><img src="/blog/assets/images/9aad082b-b5a4-4e6d-b41c-30f1f4601089.png" alt="Cover Image" /></p>
+
+<p>Next.js 13 has brought in several new features that enhance the developer experience. In this article, we’ll delve into how to effectively integrate the Context API in a Next.js 13 app, focusing on a real-world example: a Dark Mode Toggle.</p>
+
+<h3 id="understanding-the-context-api-in-nextjs-13"><strong>Understanding the Context API in Next.js 13</strong></h3>
+
+<p>Context provides a way to pass data through the component tree without having to pass props down manually at every level.</p>
+
+<h3 id="setting-up-the-dark-mode-context"><strong>Setting up the Dark Mode Context</strong></h3>
+
+<p>Our goal is to have a global toggle that switches the theme of our app between dark and light modes.</p>
+
+<p><strong>1. Define the Context:</strong></p>
+
+<p>In <code class="language-plaintext highlighter-rouge">ThemeContext.ts</code>, we define and export the context. We also set up a default context which is beneficial for type safety and understanding the shape of our context:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="p">{</span> <span class="nx">Dispatch</span><span class="p">,</span> <span class="nx">SetStateAction</span><span class="p">,</span> <span class="nx">createContext</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">react</span><span class="dl">"</span><span class="p">;</span>
+
+<span class="k">export</span> <span class="kr">interface</span> <span class="nx">ContextType</span> <span class="p">{</span>
+  <span class="nl">darkMode</span><span class="p">:</span> <span class="nx">boolean</span><span class="p">;</span>
+  <span class="nl">setDarkMode</span><span class="p">:</span> <span class="nx">Dispatch</span><span class="o">&lt;</span><span class="nx">SetStateAction</span><span class="o">&lt;</span><span class="nx">boolean</span><span class="o">&gt;&gt;</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">const</span> <span class="nx">defaultContext</span><span class="p">:</span> <span class="nx">ContextType</span> <span class="o">=</span> <span class="p">{</span>
+  <span class="na">darkMode</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+  <span class="na">setDarkMode</span><span class="p">:</span> <span class="p">(</span><span class="na">status</span><span class="p">:</span> <span class="nx">SetStateAction</span><span class="o">&lt;</span><span class="nx">boolean</span><span class="o">&gt;</span><span class="p">):</span> <span class="k">void</span> <span class="o">=&gt;</span> <span class="p">{},</span>
+<span class="p">};</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="nx">createContext</span><span class="o">&lt;</span><span class="nx">ContextType</span><span class="o">&gt;</span><span class="p">(</span><span class="nx">defaultContext</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p><strong>2. Create a Provider Component:</strong></p>
+
+<p>The <code class="language-plaintext highlighter-rouge">ThemeProvider.tsx</code> serves as the component wrapping parts of our app where we want the theme data accessible:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">use client</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">ReactNode</span><span class="p">,</span> <span class="nx">useState</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">react</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">ThemeContext</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">./ThemeContext</span><span class="dl">"</span><span class="p">;</span>
+
+<span class="k">export</span> <span class="kd">const</span> <span class="nx">ThemeProvider</span> <span class="o">=</span> <span class="p">({</span> <span class="nx">children</span> <span class="p">}:</span> <span class="p">{</span> <span class="nl">children</span><span class="p">:</span> <span class="nx">ReactNode</span> <span class="p">})</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="p">[</span><span class="nx">darkMode</span><span class="p">,</span> <span class="nx">setDarkMode</span><span class="p">]</span> <span class="o">=</span> <span class="nx">useState</span><span class="o">&lt;</span><span class="nx">boolean</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+    <span class="k">return </span><span class="p">(</span>
+        <span class="o">&lt;</span><span class="nx">ThemeContext</span><span class="p">.</span><span class="nx">Provider</span> <span class="nx">value</span><span class="o">=&gt;</span>
+            <span class="p">{</span><span class="nx">children</span><span class="p">}</span>
+        <span class="o">&lt;</span><span class="sr">/ThemeContext.Provider</span><span class="err">&gt;
+</span>    <span class="p">);</span>
+<span class="p">};</span>
+</code></pre></div></div>
+
+<p><strong>3. Accessing the Context:</strong></p>
+
+<p>For better abstraction and error handling, we create a custom hook named <code class="language-plaintext highlighter-rouge">useTheme.ts</code>. This hook abstracts the context retrieval and provides a clear error message if used outside the provider:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="p">{</span> <span class="nx">useContext</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">react</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">ThemeContext</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">./ThemeContext</span><span class="dl">"</span><span class="p">;</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="kd">function</span> <span class="nf">useTheme</span><span class="p">()</span> <span class="p">{</span>
+  <span class="kd">const</span> <span class="nx">context</span> <span class="o">=</span> <span class="nf">useContext</span><span class="p">(</span><span class="nx">ThemeContext</span><span class="p">);</span>
+  <span class="k">if </span><span class="p">(</span><span class="o">!</span><span class="nx">context</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="dl">"</span><span class="s2">useTheme must be used within a ThemeProvider</span><span class="dl">"</span><span class="p">);</span>
+  <span class="p">}</span>
+  <span class="k">return</span> <span class="nx">context</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="implementing-the-dark-mode-toggle"><strong>Implementing the Dark Mode Toggle</strong></h3>
+
+<p><strong>Header Component:</strong> The <code class="language-plaintext highlighter-rouge">Header.tsx</code> component contains a button to toggle between the dark and light modes:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">use client</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">useTheme</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">@/contexts/theme/useTheme</span><span class="dl">"</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">Header</span> <span class="o">=</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="kd">const</span> <span class="p">{</span> <span class="nx">darkMode</span><span class="p">,</span> <span class="nx">setDarkMode</span> <span class="p">}</span> <span class="o">=</span> <span class="nf">useTheme</span><span class="p">();</span>
+  <span class="kd">const</span> <span class="nx">className</span> <span class="o">=</span> <span class="nx">darkMode</span> <span class="p">?</span> <span class="dl">'</span><span class="s1">bg-black text-white</span><span class="dl">'</span> <span class="p">:</span> <span class="dl">'</span><span class="s1">bg-white text black</span><span class="dl">'</span>
+  <span class="k">return </span><span class="p">(</span>
+    <span class="o">&lt;</span><span class="nx">header</span> <span class="nx">className</span><span class="o">=</span><span class="p">{</span><span class="s2">`</span><span class="p">${</span><span class="nx">className</span><span class="p">}</span><span class="s2"> h-20 flex items-center px-5 border-b`</span><span class="p">}</span><span class="o">&gt;</span>
+      <span class="o">&lt;</span><span class="nx">button</span> <span class="nx">onClick</span><span class="o">=</span><span class="p">{()</span> <span class="o">=&gt;</span> <span class="nf">setDarkMode</span><span class="p">(</span><span class="o">!</span><span class="nx">darkMode</span><span class="p">)}</span><span class="o">&gt;</span><span class="nx">Toggle</span> <span class="nx">Dark</span> <span class="nx">Mode</span><span class="o">&lt;</span><span class="sr">/button</span><span class="err">&gt;
+</span>    <span class="o">&lt;</span><span class="sr">/header</span><span class="err">&gt;
+</span>  <span class="p">);</span>
+<span class="p">};</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="nx">Header</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p><strong>Card Component:</strong> The <code class="language-plaintext highlighter-rouge">Card.tsx</code> component adjusts its appearance based on the current theme:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">use client</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">useTheme</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">./contexts/theme/useTheme</span><span class="dl">"</span><span class="p">;</span>
+
+<span class="kr">interface</span> <span class="nx">Props</span> <span class="p">{</span>
+  <span class="nl">title</span><span class="p">:</span> <span class="kr">string</span><span class="p">;</span>
+  <span class="nl">description</span><span class="p">:</span> <span class="kr">string</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">const</span> <span class="nx">Card</span> <span class="o">=</span> <span class="p">({</span> <span class="nx">title</span><span class="p">,</span> <span class="nx">description</span> <span class="p">}:</span> <span class="nx">Props</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="kd">const</span> <span class="p">{</span> <span class="nx">darkMode</span> <span class="p">}</span> <span class="o">=</span> <span class="nf">useTheme</span><span class="p">();</span>
+  <span class="kd">const</span> <span class="nx">className</span> <span class="o">=</span> <span class="nx">darkMode</span> <span class="p">?</span> <span class="dl">'</span><span class="s1">bg-black text-white</span><span class="dl">'</span> <span class="p">:</span> <span class="dl">'</span><span class="s1">bg-white text black</span><span class="dl">'</span>
+  <span class="k">return </span><span class="p">(</span>
+    <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">className</span><span class="o">=</span><span class="p">{</span><span class="s2">`p-6 rounded shadow-lg rounded-lg </span><span class="p">${</span><span class="nx">className</span><span class="p">}</span><span class="s2">`</span><span class="p">}</span><span class="o">&gt;</span>
+      <span class="o">&lt;</span><span class="nx">h2</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">text-xl font-bold mb-2</span><span class="dl">"</span><span class="o">&gt;</span><span class="p">{</span><span class="nx">title</span><span class="p">}</span><span class="o">&lt;</span><span class="sr">/h2</span><span class="err">&gt;
+</span>      <span class="o">&lt;</span><span class="nx">p</span><span class="o">&gt;</span><span class="p">{</span><span class="nx">description</span><span class="p">}</span><span class="o">&lt;</span><span class="sr">/p</span><span class="err">&gt;
+</span>    <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>  <span class="p">);</span>
+<span class="p">};</span>
+
+
+<span class="k">export</span> <span class="k">default</span> <span class="nx">Card</span>
+</code></pre></div></div>
+
+<h3 id="best-practices"><strong>Best Practices:</strong></h3>
+
+<ul>
+  <li>
+    <p><strong>Separation of Concerns</strong>: Separate the context creation, provider, and custom hooks into different files for better readability and maintenance.</p>
+  </li>
+  <li>
+    <p><strong>Use Custom Hooks for Abstraction</strong>: Abstract the context retrieval logic into a custom hook (like <code class="language-plaintext highlighter-rouge">useTheme</code>). This makes the context easier to use and provides better error handling.</p>
+  </li>
+  <li>
+    <p><strong>Type Safety with TypeScript</strong>: Define the shape of your context using TypeScript. This makes your code more robust and less error-prone.</p>
+  </li>
+</ul>
+
+<h3 id="conclusion"><strong>Conclusion</strong></h3>
+
+<p>By integrating the Context API with Next.js 13, we can efficiently handle global states like themes. Using best practices ensures that your app remains scalable, maintainable, and less error-prone. The Dark Mode example provides a practical implementation, showcasing the power of combining Next.js 13 features with the React Context API.</p>
+
+<p>You can review the full code from here: <a href="https://github.com/mustafadalga/nextjs-playground/tree/context-api">https://github.com/mustafadalga/nextjs-playground/tree/context-api</a></p>
+
+  </div><a class="u-url" href="/blog/context-api-in-nextjs-13-with-best-practices-and-clean-code/" hidden></a>
+</article>
+
+      </div>
+    </main></body>
+
+</html>

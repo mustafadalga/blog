@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Standard Inconsistencies and My Solution in the Front End Team | Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Standard Inconsistencies and My Solution in the Front End Team" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="As a Front End Developer, I want to share in this blog post how I established a common coding standard within the project and team, and the problems I encountered during this process." />
+<meta name="twitter:description" property="og:description" content="As a Front End Developer, I want to share in this blog post how I established a common coding standard within the project and team, and the problems I encountered during this process." />
+<link rel="canonical" href="https://mustafadalga.github.io/blog/blog/standard-inconsistencies-and-my-solution-in-the-front-end-team/" />
+<meta property="og:url" content="https://mustafadalga.github.io/blog/blog/standard-inconsistencies-and-my-solution-in-the-front-end-team/" />
+<meta property="og:site_name" content="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2024-11-28T19:59:22+00:00" />
+<meta property="article:modified_time" content="2024-11-28T19:59:22+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Standard Inconsistencies and My Solution in the Front End Team" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2024-11-28T19:59:22+00:00","datePublished":"2024-11-28T19:59:22+00:00","description":"As a Front End Developer, I want to share in this blog post how I established a common coding standard within the project and team, and the problems I encountered during this process.","headline":"Standard Inconsistencies and My Solution in the Front End Team","mainEntityOfPage":{"@type":"WebPage","@id":"https://mustafadalga.github.io/blog/blog/standard-inconsistencies-and-my-solution-in-the-front-end-team/"},"url":"https://mustafadalga.github.io/blog/blog/standard-inconsistencies-and-my-solution-in-the-front-end-team/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://mustafadalga.github.io/blog/blog/feed.xml" title="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/blog/">Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">EN</a><a class="page-link" href="/blog/tr/">TR</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Standard Inconsistencies and My Solution in the Front End Team</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2024-11-28T19:59:22+00:00" itemprop="datePublished">Nov 28, 2024
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>As a Front End Developer, I want to share in this blog post how I established a common coding standard within the project and team, and the problems I encountered during this process.</p>
+
+<p><strong>Code Development and Standards</strong></p>
+
+<p>After developing our code, we always send it to code review with a pull request. However, I noticed that adhering to certain standards was a challenge in this process. I was trying to establish a standard way of writing in the project, but we encountered many issues such as the following:</p>
+
+<p>• <strong>Variable Naming:</strong> We were using camelCase, but some developers did not follow this standard.</p>
+
+<p>• <strong>Enum Naming:</strong> Enum names in legacy code were written in camelCase, while in the new code PascalCase was used. Finally, we decided to name enums and their properties using PascalCase.</p>
+
+<p>• <strong>Function Definition:</strong> We previously used arrow functions, but due to code order issues, we started using declaration functions. However, developers had difficulty transitioning to this new standard. For example, functions used in the onMounted hook were defined as arrow functions, which broke code order rules.</p>
+
+<p>• <strong>Vue.js Standards:</strong> With Vue.js 3, we started using the composition API and TypeScript. However, some developers were still working with the options API or defineComponent.</p>
+
+<p>• <strong>Vue.js Component Block Order:</strong> The code was being developed in the order of “script,” “template,” and “style.” Despite this, some developers still placed the template block at the top.</p>
+
+<p>• <strong>Props Naming:</strong> Props were generally written in camelCase, but in some cases, kebab-case was used.</p>
+
+<p><strong>Setting and Applying Standards</strong></p>
+
+<p>To address these issues, I prepared documentation outlining the standards and rules I defined, and shared it with the team. However, I realized that the documentation was not being read, and the standards were not being taken seriously. This caused me to give the same feedback repeatedly during code review processes.</p>
+
+<p><strong>Solution: Eslint, Prettier, and Lint-Staged</strong></p>
+
+<p>When I noticed that documentation was not effective enough, I took the following steps:</p>
+
+<p>1. <strong>Eslint Rules:</strong> I configured Eslint rules to align with the standards in the documentation.</p>
+
+<p>2. <strong>Code Formatting:</strong> I set up .editorconfig and .prettierrc files to address code formatting issues.</p>
+
+<p>3. <strong>Using Lint-Staged:</strong> Since it was not feasible to fix all the old code, I used the lint-staged tool to focus only on the changes being committed. This ensured that the development became more consistent.</p>
+
+<p><strong>Build and Demo Issues</strong></p>
+
+<p>Another frequent problem during code review and demo was that the code would fail to build. This was often due to TypeScript errors or non-functional unit tests, which were discovered only during deployment. In such cases, the code was sent back to in-progress, and we had to review it twice. To prevent this:</p>
+
+<p>• I configured the lint-staged tool to run unit tests and type checking before commits. This way, issues were identified and resolved before the commit stage.</p>
+
+<hr />
+
+<p>I have explained the issues we experienced as a Front End team and how I resolved them in general. The standards I shared here are completely tailored to our team’s needs. Different teams may need to determine their own standards.</p>
+
+<p>https://gist.github.com/mustafadalga/3b026306bae517c2d72ffa884185171c</p>
+
+  </div><a class="u-url" href="/blog/standard-inconsistencies-and-my-solution-in-the-front-end-team/" hidden></a>
+</article>
+
+      </div>
+    </main></body>
+
+</html>

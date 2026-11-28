@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Farklı vuex modüllerinde veri alışverişi nasıl yapılır | Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Farklı vuex modüllerinde veri alışverişi nasıl yapılır" />
+<meta property="og:locale" content="tr" />
+<meta name="description" content="Bir önceki blog yazısında büyük proje’lerde vuex modüllerinin kullanılmasının öneminden bahsetmiştik." />
+<meta name="twitter:description" property="og:description" content="Bir önceki blog yazısında büyük proje’lerde vuex modüllerinin kullanılmasının öneminden bahsetmiştik." />
+<link rel="canonical" href="https://mustafadalga.github.io/blog/blog/farkli-vuex-modullerinde-veri-alisverisi-nasil-yapilir/" />
+<meta property="og:url" content="https://mustafadalga.github.io/blog/blog/farkli-vuex-modullerinde-veri-alisverisi-nasil-yapilir/" />
+<meta property="og:site_name" content="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2021-12-05T07:32:08+00:00" />
+<meta property="article:modified_time" content="2021-12-05T07:32:08+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Farklı vuex modüllerinde veri alışverişi nasıl yapılır" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2021-12-05T07:32:08+00:00","datePublished":"2021-12-05T07:32:08+00:00","description":"Bir önceki blog yazısında büyük proje’lerde vuex modüllerinin kullanılmasının öneminden bahsetmiştik.","headline":"Farklı vuex modüllerinde veri alışverişi nasıl yapılır","mainEntityOfPage":{"@type":"WebPage","@id":"https://mustafadalga.github.io/blog/blog/farkli-vuex-modullerinde-veri-alisverisi-nasil-yapilir/"},"url":"https://mustafadalga.github.io/blog/blog/farkli-vuex-modullerinde-veri-alisverisi-nasil-yapilir/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://mustafadalga.github.io/blog/blog/feed.xml" title="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/blog/">Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">EN</a><a class="page-link" href="/blog/tr/">TR</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Farklı vuex modüllerinde veri alışverişi nasıl yapılır</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2021-12-05T07:32:08+00:00" itemprop="datePublished">Dec 5, 2021
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>Bir <a href="https://medium.com/heybooster/vuex-on-large-projects-how-to-structure-it-78c45c2b3f16">önceki</a> blog yazısında büyük proje’lerde vuex modüllerinin kullanılmasının öneminden bahsetmiştik.</p>
+
+<p>Bu blog yazısında ise bu vuex modülleri arasında nasıl veri alışverişi yapabileceğimizi anlatacağım.</p>
+
+<p>Vuex modüllerinde işlemler yaparken aşağıdaki gibi senaryolar ile karşılabiliriz:</p>
+
+<ul>
+  <li>Actions içerisinde başka bir modülün state’lerine erişip değişkenlerini kullanma</li>
+  <li>Actions içerisinde başka bir modüldeki verileri değiştirmek, silmek veya eklemek için bu modülün mutations’larına kullanma</li>
+  <li>Mutation içerisinde başka bir modülün state’lerini kullanma</li>
+  <li>Mutation içerisinde başka bir modülün mutationlarını kullanma</li>
+  <li>Getters içerisinde başka bir modülün state’lerini kullanma</li>
+  <li>Getters içerisinde başka bir modülün getters’lerini kullanma</li>
+</ul>
+
+<p>Yukarıdaki senaryoları örnekler üzerinde uygulayacağız.</p>
+
+<h4 id="actions-içerisinde-başka-bir-modülün-statelerine-erişip-değişkenlerini-kullanma"><strong>Actions içerisinde başka bir modülün state’lerine erişip değişkenlerini kullanma</strong></h4>
+
+<p>Bir filmi bookmark’e eklemek isteğimizde movies modülündeki <strong>addMovieBookmark</strong> action’unu kullanmaktayız.Filmi bookmark’e eklemek için movieID ile email gerekmektedir.Fakat kullanıcının email adresi <strong>auth</strong> modülünde tutulmaktadır. Bu api isteğini yapabilmek için auth modülündeki state’lere erişerek email adresine almamız gerekmektedir. auth modülündeki email adresine erişmek için rootState kullanıyoruz.</p>
+
+<p><strong>rootState</strong> ile farklı bir modüldeki state’lere erişebiliriz.</p>
+
+<p>@/modules/movies/actions.js</p>
+
+<h4 id="actionsların-başka-bir-modüldeki-verileri-değiştirmeksilmek-veya-eklemek-için-bu-modülün-mutationlarına-kullanma"><strong>Actionsların başka bir modüldeki verileri değiştirmek,silmek veya eklemek için bu modülün mutationlarına kullanma</strong></h4>
+
+<p>Movies modülündeki addMovieBookmark action’unu kullanarak bir filmi bookmark’e eklerken bir hata ile karşılaştığında kullanıcıya bir uyarı veya hata mesajı göstermemiz gerekiyor. Hata veya uyarı ile ilgili bilgileri de <strong>notifications</strong> modülünde tutmaktayız.</p>
+
+<p>Dolayısıyla notification modülündeki <strong>setNotification</strong> mutation’unu kullanarak yeni bir notification oluşturacağız.</p>
+
+<p>Aşağıda görüldüğü gibi notification modülündeki setNotification mutation’una erişmek için commit’te 3. bir arguman olarak <strong>{ root: true }</strong> ekledik.</p>
+
+<p>@/modules/movies/actions.js</p>
+
+<h4 id="mutationların-içerisinde-başka-bir-modülün-statelerini-kullanma"><strong>Mutationların içerisinde başka bir modülün state’lerini kullanma</strong></h4>
+
+<p>Movies modülündeki addMovieBookmark action’unu kullanarak bir filmi bookmark’e ekledikten sonra aynı zamanda vuexteki bookmarks durumunu değiştirmemiz gerekiyor.</p>
+
+<p>Filmin bookmark durumunu değiştirmek için <strong>changeMovieBookmarkStatus</strong> mutation’unu kullanmaktayız. Bir filmin bookmark durumunu vuex’ten değiştirmek için bookmark’e eklenmiş filmin email adresi ile kullanıcının email adresinin aynı olup olmadığını kontrol etmemiz gerekiyor.</p>
+
+<p>Dolayısıyla <strong>changeMovieBookmarkStatus</strong> mutation’una o kullanıcının email adresini de göndermemiz gerekiyor.</p>
+
+<p>@/modules/movies/actions.js</p>
+
+<p><strong>changeMovieBookmarkStatus</strong> mutation’una filme eklenen bookmark email ve kullanıcının email adresini auth modülünden alarak gönderdik.</p>
+
+<p>@/modules/movies/mutations.js</p>
+
+<h4 id="mutationsların-içerisinde-başka-bir-modülün-mutationlarını-kullanma">Mutations’ların içerisinde başka bir modülün mutationlarını kullanma</h4>
+
+<p>changeMovieBookmarkStatus mutation’unu kullanarak bir filmin bookmark durumunu değiştirmek istediğimizde eğer ki bu filmin email adresi ile kullanıcının email adresi farklı ise bookmark durumunu vuex’ten değiştirmememiz gerekiyor ve aynı zamanda kullanıcıya bir uyarı mesajı göstermemiz gerekiyor.</p>
+
+<p>Fakat uyarı mesajları ile ilgili bilgiler notifications modülünde tutulmamaktadır.Dolayısıyla changeMovieBookmarkStatus içerisinden notification modülündeki setNotification mutation’unu kullanmamız gerekiyor.</p>
+
+<p>Dolayısıyla setNotification modülüne erişebilmek için de bir arguman olarak commit’i <strong>changeMovieBookmarkStatus</strong>’a göndermemiz gerekiyor.</p>
+
+<p>@/modules/movies/actions.js</p>
+
+<p>changeMovieBookmarkStatus mutation’unda data.commit diyerek setNotification mutation’unu kullandık.</p>
+
+<p>@/modules/movies/mutations.js</p>
+
+<h4 id="getters-içerisinde-başka-bir-modülün-statelerini-kullanma">Getters içerisinde başka bir modülün state’lerini kullanma</h4>
+
+<p>Bir getters methodunda başka bir modülün state’lerini kullanmak için getters methodumuza 2 argument daha eklememiz gerekiyor: <strong>getters</strong> ve <strong>rootState</strong></p>
+
+<p>Aşağıdaki örnekteki gibi 2 argumanı ekledikten sonra rootState ile auth modülüne erişerek kullanıcının email adresini aldık ve işledik.</p>
+
+<p>@/modules/movies/getters.js</p>
+
+<h4 id="getters-içerisinde-başka-bir-modülün-getterslerini-kullanma">Getters içerisinde başka bir modülün getters’lerini kullanma</h4>
+
+<p>Kullanıcının profilinin gösterildiği sayfa’da kullanıcının bilgilerini ve favori filmlerini göstermek istiyoruz. Bunu işlemi yapabilmek için movies ve auth modüllerindeki bilgileri kullanmamız gerekiyor.</p>
+
+<p>Bir getters methodunda başka bir modülün getters’lerini kullanmak için getters methodumuza 3 argument daha eklememiz gerekiyor: <strong>getters</strong>, <strong>rootState</strong> ve <strong>rootGetters</strong></p>
+
+<p>Aşağıdaki örnekteki gibi getters, rootState ve rootGetters argumanlarını ekledikten sonra rootGetters ile movies modülündeki getBookmarkedMovies eriştik ve getters methodunu kullandık.</p>
+
+<p>@/modules/auth/getters.js</p>
+
+<p>Bu blog yazısı ile ilgili olarak hazırladığım örnek proje’yi <a href="https://github.com/mustafadalga/vuex-on-large-projects">github</a> hesabımda, <a href="https://vuex-on-large-projects.netlify.app/">demo</a>’yu da netlify’da yayınladım..</p>
+
+  </div><a class="u-url" href="/blog/farkli-vuex-modullerinde-veri-alisverisi-nasil-yapilir/" hidden></a>
+</article>
+
+      </div>
+    </main></body>
+
+</html>

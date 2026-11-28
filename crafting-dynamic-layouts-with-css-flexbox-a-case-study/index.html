@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Crafting Dynamic Layouts with CSS Flexbox: A Case Study | Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Crafting Dynamic Layouts with CSS Flexbox: A Case Study" />
+<meta property="og:locale" content="en" />
+<link rel="canonical" href="https://mustafadalga.github.io/blog/blog/crafting-dynamic-layouts-with-css-flexbox-a-case-study/" />
+<meta property="og:url" content="https://mustafadalga.github.io/blog/blog/crafting-dynamic-layouts-with-css-flexbox-a-case-study/" />
+<meta property="og:site_name" content="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-06-29T22:43:38+00:00" />
+<meta property="article:modified_time" content="2023-06-29T22:43:38+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Crafting Dynamic Layouts with CSS Flexbox: A Case Study" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2023-06-29T22:43:38+00:00","datePublished":"2023-06-29T22:43:38+00:00","headline":"Crafting Dynamic Layouts with CSS Flexbox: A Case Study","mainEntityOfPage":{"@type":"WebPage","@id":"https://mustafadalga.github.io/blog/blog/crafting-dynamic-layouts-with-css-flexbox-a-case-study/"},"url":"https://mustafadalga.github.io/blog/blog/crafting-dynamic-layouts-with-css-flexbox-a-case-study/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://mustafadalga.github.io/blog/blog/feed.xml" title="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/blog/">Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">EN</a><a class="page-link" href="/blog/tr/">TR</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Crafting Dynamic Layouts with CSS Flexbox: A Case Study</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2023-06-29T22:43:38+00:00" itemprop="datePublished">Jun 29, 2023
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><img src="/blog/assets/images/e71e4ba6-88fa-428b-ac64-90265d6c1e9f.png" alt="Cover Image" /></p>
+
+<p>CSS Flexbox is a powerful tool for building flexible, dynamic layouts on the web. But like any tool, its real power shines through when you face a problem that seems simple at first, but turns out to be quite tricky. One such problem is creating a layout with a header, footer, and a main content area that adjusts to fill the remaining space, regardless of the amount of content it contains.</p>
+
+<p>Today, I’m going to share with you a real-world problem I encountered in a Nuxt.js project, and how CSS Flexbox provided a simple, elegant solution.</p>
+
+<h3 id="the-problem">The Problem</h3>
+
+<p>In the project, I needed to create a layout with a header and footer that remained fixed in size, and a main content area that dynamically expanded or contracted to fill the remaining space, regardless of the content’s size.</p>
+
+<p>At first glance, this might seem simple. However, traditional layout methods quickly fall short. For instance, using fixed heights for the main content area can lead to issues when the content size changes or screen sizes vary. Similarly, other CSS properties like <code class="language-plaintext highlighter-rouge">height: auto</code> can lead to the main content area not fully occupying the remaining space, especially when it has less content.</p>
+
+<h3 id="the-flexboxsolution">The Flexbox Solution</h3>
+
+<p>Here is the core structure of my solution:</p>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"bg-gray-100 min-h-screen flex flex-col"</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;header&gt;</span>
+    <span class="c">&lt;!-- Header content goes here --&gt;</span>
+  <span class="nt">&lt;/header&gt;</span>
+
+  <span class="nt">&lt;main</span> <span class="na">class=</span><span class="s">"bg-blue-100 flex-grow p-8"</span><span class="nt">&gt;</span>
+    <span class="c">&lt;!-- Main content goes here --&gt;</span>
+  <span class="nt">&lt;/main&gt;</span>
+
+  <span class="nt">&lt;footer</span> <span class="na">class=</span><span class="s">"w-full h-20 p-6 text-gray-700"</span><span class="nt">&gt;</span>
+    <span class="c">&lt;!-- Footer content goes here --&gt;</span>
+  <span class="nt">&lt;/footer&gt;</span>
+<span class="nt">&lt;/div&gt;</span>
+</code></pre></div></div>
+
+<p>Let’s break down this solution:</p>
+
+<ul>
+  <li>
+    <p>The outer div is turned into a flex container (<code class="language-plaintext highlighter-rouge">flex</code>), and <code class="language-plaintext highlighter-rouge">flex-col</code> arranges the children (header, main, footer) in a column. <code class="language-plaintext highlighter-rouge">min-h-screen</code> ensures the container takes up at least the full height of the viewport.</p>
+  </li>
+  <li>
+    <p>The header and footer take up as much space as they need. Their heights are determined by their content or explicitly set dimensions.</p>
+  </li>
+  <li>
+    <p>The main content area uses <code class="language-plaintext highlighter-rouge">flex-grow</code>, which allows it to expand and fill any remaining space in the container after the header and footer have taken up their required space.</p>
+  </li>
+</ul>
+
+<h3 id="the-result">The Result</h3>
+
+<p>The result is a layout that is flexible and adjusts beautifully to different viewport sizes. The header and footer maintain their sizes, while the main content area fills up the remaining space, regardless of its content size.</p>
+
+<p>This solution leverages the power of CSS Flexbox to create a responsive layout without any complex calculations or dependencies. It showcases how understanding core web technologies can empower us to create better, more flexible UIs.</p>
+
+<p>Creating dynamic layouts can be a challenging task in web development. However, with a deep understanding of CSS properties and a little bit of creativity, we can solve these challenges in elegant ways. CSS Flexbox is a powerful tool in our CSS toolkit, and knowing how to leverage it can help us create more dynamic, flexible layouts that provide a better user experience.</p>
+
+  </div><a class="u-url" href="/blog/crafting-dynamic-layouts-with-css-flexbox-a-case-study/" hidden></a>
+</article>
+
+      </div>
+    </main></body>
+
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Going Beyond SCSS with TailwindCSS: Clean Code and CSS Optimization | Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Going Beyond SCSS with TailwindCSS: Clean Code and CSS Optimization" />
+<meta property="og:locale" content="en" />
+<link rel="canonical" href="https://mustafadalga.github.io/blog/blog/going-beyond-scss-with-tailwindcss-clean-code-and-css-optimization/" />
+<meta property="og:url" content="https://mustafadalga.github.io/blog/blog/going-beyond-scss-with-tailwindcss-clean-code-and-css-optimization/" />
+<meta property="og:site_name" content="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-05-26T10:07:35+00:00" />
+<meta property="article:modified_time" content="2023-05-26T10:07:35+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Going Beyond SCSS with TailwindCSS: Clean Code and CSS Optimization" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2023-05-26T10:07:35+00:00","datePublished":"2023-05-26T10:07:35+00:00","headline":"Going Beyond SCSS with TailwindCSS: Clean Code and CSS Optimization","mainEntityOfPage":{"@type":"WebPage","@id":"https://mustafadalga.github.io/blog/blog/going-beyond-scss-with-tailwindcss-clean-code-and-css-optimization/"},"url":"https://mustafadalga.github.io/blog/blog/going-beyond-scss-with-tailwindcss-clean-code-and-css-optimization/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://mustafadalga.github.io/blog/blog/feed.xml" title="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/blog/">Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">EN</a><a class="page-link" href="/blog/tr/">TR</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Going Beyond SCSS with TailwindCSS: Clean Code and CSS Optimization</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2023-05-26T10:07:35+00:00" itemprop="datePublished">May 26, 2023
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><img src="/blog/assets/images/7b629886-59bf-408a-a8c3-1f61136666f0.png" alt="Cover Image" /></p>
+
+<p>In this blog post, I would like to discuss a problem I encountered some time ago and how I solved it.</p>
+
+<p>Working with my project team, we were using Vue.js to develop a series of components. We managed the UI design of our project using SCSS (SASS) as a pre-processor. We created utility classes with SCSS, but we didn’t create specific utility classes for non-generic widths like 20px, 30px, 80px, unless they were needed in specific cases. This resulted in repetitive code whenever we needed such widths, leading to code duplication. You can take a look at the utility classes I created with SCSS in this <a href="https://gist.github.com/mustafadalga/3a105e7ef96da1dc85d4294902265eae">gist</a>.</p>
+
+<p>Over time, I realized that I was writing repetitive CSS code. For example, I would use <code class="language-plaintext highlighter-rouge">padding: 32px</code> in maybe a hundred different places. This not only increased the file size unnecessarily but also violated the principles of clean code.</p>
+
+<p>I needed to find a solution to this problem. As a solution, I decided to use TailwindCSS. When I started using this CSS framework, I had the ability to build only the necessary classes. For example, instead of using <code class="language-plaintext highlighter-rouge">padding: 32px</code> in 100 different places, I could create the <code class="language-plaintext highlighter-rouge">p-[2rem]</code> class just once. This eliminated repetitive code.</p>
+
+<h4 id="why-did-i-choose-tailwindcss-over-scss-and-what-are-the-differences-betweenthem">Why did I choose TailwindCSS over SCSS, and what are the differences between them?</h4>
+
+<p>TailwindCSS is a “utility-first” CSS framework. It allows us to create customizable, reusable, and readable CSS classes. Each class defines a specific styling property (e.g., padding, margin, width, etc.). This greatly reduces code duplication and gives us more control. Especially in large-scale projects, TailwindCSS enables scalable and manageable code.</p>
+
+<p>On the other hand, SCSS serves more as a traditional CSS pre-processor. SCSS-generated style files tend to be larger and more complex. It encompasses variables, mixins, functions, and more. While these features provided by SCSS is useful, they can also lead to code complexity and expansion.</p>
+
+<p>Therefore, I chose TailwindCSS to avoid repetitive CSS code and create a cleaner, more scalable codebase. The utility-first approach of TailwindCSS prevents code duplication by reusing classes created once and used in multiple places, allowing us to write code faster and more efficiently.</p>
+
+<p>In conclusion, there is no definite winner between TailwindCSS and SCSS. Both are suitable for specific situations and needs. However, in my case, TailwindCSS’s scalability and flexibility reduced complexity and made the code cleaner and more organized. Additionally, by reusing utility classes in our project, we significantly reduced the size of our codebase.</p>
+
+<p>Through this blog post, I hope to provide another reason for front-end engineers to consider TailwindCSS when seeking a solution to similar problems. Based on my experience, I believe that TailwindCSS’s utility-first approach can help projects progress faster and more efficiently.</p>
+
+<p>I hope this blog post sufficiently explains the problems and solutions encountered by you and your team. Please let me know if any edits or additional information are required.</p>
+
+  </div><a class="u-url" href="/blog/going-beyond-scss-with-tailwindcss-clean-code-and-css-optimization/" hidden></a>
+</article>
+
+      </div>
+    </main></body>
+
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Streamlining Vue.js Production Builds with a Custom Vite Plugin: Removing Unnecessary Attributes | Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Streamlining Vue.js Production Builds with a Custom Vite Plugin: Removing Unnecessary Attributes" />
+<meta property="og:locale" content="en" />
+<link rel="canonical" href="https://mustafadalga.github.io/blog/blog/streamlining-vuejs-production-builds-with-a-custom-vite-plugin-removing-unnecessary-attributes/" />
+<meta property="og:url" content="https://mustafadalga.github.io/blog/blog/streamlining-vuejs-production-builds-with-a-custom-vite-plugin-removing-unnecessary-attributes/" />
+<meta property="og:site_name" content="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-05-20T07:28:02+00:00" />
+<meta property="article:modified_time" content="2023-05-20T07:28:02+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Streamlining Vue.js Production Builds with a Custom Vite Plugin: Removing Unnecessary Attributes" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2023-05-20T07:28:02+00:00","datePublished":"2023-05-20T07:28:02+00:00","headline":"Streamlining Vue.js Production Builds with a Custom Vite Plugin: Removing Unnecessary Attributes","mainEntityOfPage":{"@type":"WebPage","@id":"https://mustafadalga.github.io/blog/blog/streamlining-vuejs-production-builds-with-a-custom-vite-plugin-removing-unnecessary-attributes/"},"url":"https://mustafadalga.github.io/blog/blog/streamlining-vuejs-production-builds-with-a-custom-vite-plugin-removing-unnecessary-attributes/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://mustafadalga.github.io/blog/blog/feed.xml" title="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/blog/">Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">EN</a><a class="page-link" href="/blog/tr/">TR</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Streamlining Vue.js Production Builds with a Custom Vite Plugin: Removing Unnecessary Attributes</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2023-05-20T07:28:02+00:00" itemprop="datePublished">May 20, 2023
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><img src="/blog/assets/images/b3d9fec2-c072-46ef-a720-ec2bf691ff56.png" alt="Cover Image" /></p>
+
+<h3 id="introduction">Introduction:</h3>
+
+<p>In the dynamic world of Vue.js application development, testing is a cornerstone to ensure the quality and reliability of our applications. When testing our Vue components, we often use the Testing Library, which provides a simple and complete testing solution. One typical practice when using this library is adding <em>‘data-testid’</em> attributes to our HTML elements for easier selection. However, these attributes, while essential for testing, become superfluous in our production builds, potentially cluttering our HTML and making it less readable. The question then becomes, how do we efficiently remove these attributes for production, while still maintaining their usefulness during testing?</p>
+
+<p>In this blog post, I am excited to share how I addressed this issue and crafted a solution that not only resolved the problem for my use case, but also provides flexibility for other similar scenarios.</p>
+
+<h4 id="the-problem"><strong>The Problem:</strong></h4>
+
+<p>As our Vue.js application grew, we found ourselves incorporating a vast number of <em>‘data-testid’</em> attributes across our components. These attributes allowed us to write comprehensive tests, ensuring our components function as expected. However, while these attributes are invaluable during the testing phase, they serve no purpose in the production environment and can lead to cluttered and bloated code.</p>
+
+<h4 id="solution"><strong>Solution:</strong></h4>
+
+<p>To tackle this challenge, I developed a custom Vite plugin that removes specified attributes before the Vue compiler runs, specifically during the production build process. This approach ensures our production code remains clean, efficient, and free of unnecessary <em>‘data-testid’</em> attributes.</p>
+
+<h3 id="introducing-the-vite-pluginremove-attributes">Introducing the Vite Plugin — Remove Attributes</h3>
+
+<p>My new Vite plugin, <em>“Remove Attributes”</em> is designed specifically for Vue.js projects. Its primary function is to remove specified attributes during production builds. However, its capabilities extend beyond just <em>‘data-testid’</em> attributes. It can remove any attribute from any file type, be it <em>‘.vue’, ‘.ts’,</em> or <em>‘.js’,</em> providing users with comprehensive control over their production code. Additionally, the plugin can be configured to ignore certain files or folders, ensuring that only the necessary code is affected.</p>
+
+<h4 id="using-theplugin">Using the Plugin:</h4>
+
+<p>Installing and integrating our plugin into your Vue.js project is straightforward. Here’s how you can do it:</p>
+
+<p><strong>Install the plugin via npm:</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm <span class="nb">install</span> <span class="nt">--save-dev</span> remove-attr
+</code></pre></div></div>
+
+<p><strong>Import and use the plugin in your <em>vite.config.js</em> or <em>vite.config.ts</em> file.</strong></p>
+
+<p>Here’s an example configuration that will remove <em>‘data-testid’</em> attributes from all <em>‘.vue’</em> files during production builds:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="p">{</span> <span class="nx">defineConfig</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">vite</span><span class="dl">'</span>
+<span class="k">import</span> <span class="nx">vue</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">@vitejs/plugin-vue</span><span class="dl">'</span>
+<span class="k">import</span> <span class="nx">removeAttr</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">remove-attr</span><span class="dl">'</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="nf">defineConfig</span><span class="p">({</span>
+    <span class="na">plugins</span><span class="p">:</span> <span class="p">[</span>
+        <span class="nf">vue</span><span class="p">(),</span>
+        <span class="nf">removeAttr</span><span class="p">({</span>
+            <span class="na">extensions</span><span class="p">:</span> <span class="p">[</span> <span class="dl">'</span><span class="s1">vue</span><span class="dl">'</span> <span class="p">],</span>
+            <span class="na">attributes</span><span class="p">:</span> <span class="p">[</span> <span class="dl">'</span><span class="s1">data-testid</span><span class="dl">'</span> <span class="p">]</span>
+        <span class="p">})</span>
+    <span class="p">]</span>
+<span class="p">})</span>
+</code></pre></div></div>
+
+<p>Moreover, the plugin allows for advanced configurations. Here’s an example of a configuration that removes <em>‘data-testid’</em> and <em>‘data-id’</em> attributes from <em>‘.vue’, ‘.ts’,</em> and <em>‘.js’</em> files, except for those in specified folders or files:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">export</span> <span class="k">default</span> <span class="nf">defineConfig</span><span class="p">({</span>
+    <span class="na">plugins</span><span class="p">:</span> <span class="p">[</span>
+        <span class="nf">vue</span><span class="p">(),</span>
+        <span class="nf">removeAttr</span><span class="p">({</span>
+            <span class="na">extensions</span><span class="p">:</span> <span class="p">[</span> <span class="dl">'</span><span class="s1">vue</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">ts</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">js</span><span class="dl">'</span> <span class="p">],</span>
+            <span class="na">attributes</span><span class="p">:</span> <span class="p">[</span> <span class="dl">'</span><span class="s1">data-testid</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">data-id</span><span class="dl">'</span> <span class="p">],</span>
+            <span class="na">ignoreFolders</span><span class="p">:</span> <span class="p">[</span> <span class="dl">'</span><span class="s1">src/tests</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">src/utilities</span><span class="dl">'</span> <span class="p">],</span>
+            <span class="na">ignoreFiles</span><span class="p">:</span> <span class="p">[</span> <span class="dl">'</span><span class="s1">Home.vue</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">src/components/Modal.vue</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">src/layouts/LayoutAuth.vue</span><span class="dl">'</span> <span class="p">]</span>
+        <span class="p">})</span>
+    <span class="p">]</span>
+<span class="p">})</span>
+</code></pre></div></div>
+
+<h4 id="in-conclusion">In Conclusion:</h4>
+
+<p>By developing a custom Vite plugin, we were able to address the problem of redundant <em>‘data-testid’</em> attributes cluttering our production code. The flexibility of this plugin allows it to be used for different purposes, further enhancing its value in the Vue.js development environment. This experience underscores the power of custom tools in improving our development workflow, while simultaneously highlighting the importance of clean, efficient production code.</p>
+
+<p>With our new “Remove Attributes” Vite plugin, we’ve transformed a challenge into a tool that benefits not only our project but potentially any Vue.js project that faces a similar concern. Whether you want to remove <em>‘data-testid’</em> attributes or any other specified attributes from your code, our Vite plugin provides a flexible and efficient solution.</p>
+
+<p>So, next time you find unnecessary attributes cluttering your production code, remember that a tailored solution is within your reach. Take it from my experience: with the right tool, you can ensure that your code remains clean, manageable, and efficient, no matter how complex your project becomes.</p>
+
+  </div><a class="u-url" href="/blog/streamlining-vuejs-production-builds-with-a-custom-vite-plugin-removing-unnecessary-attributes/" hidden></a>
+</article>
+
+      </div>
+    </main></body>
+
+</html>

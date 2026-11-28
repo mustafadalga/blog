@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Heybooster Front End Projesi: Clean Code Prensipleri ile Optimizasyon | Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Heybooster Front End Projesi: Clean Code Prensipleri ile Optimizasyon" />
+<meta property="og:locale" content="tr" />
+<link rel="canonical" href="https://mustafadalga.github.io/blog/blog/heybooster-front-end-projesi-clean-code-prensipleri-ile-optimizasyon/" />
+<meta property="og:url" content="https://mustafadalga.github.io/blog/blog/heybooster-front-end-projesi-clean-code-prensipleri-ile-optimizasyon/" />
+<meta property="og:site_name" content="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-05-26T10:48:16+00:00" />
+<meta property="article:modified_time" content="2023-05-26T10:48:16+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Heybooster Front End Projesi: Clean Code Prensipleri ile Optimizasyon" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2023-05-26T10:48:16+00:00","datePublished":"2023-05-26T10:48:16+00:00","headline":"Heybooster Front End Projesi: Clean Code Prensipleri ile Optimizasyon","mainEntityOfPage":{"@type":"WebPage","@id":"https://mustafadalga.github.io/blog/blog/heybooster-front-end-projesi-clean-code-prensipleri-ile-optimizasyon/"},"url":"https://mustafadalga.github.io/blog/blog/heybooster-front-end-projesi-clean-code-prensipleri-ile-optimizasyon/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://mustafadalga.github.io/blog/blog/feed.xml" title="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/blog/">Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">EN</a><a class="page-link" href="/blog/tr/">TR</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Heybooster Front End Projesi: Clean Code Prensipleri ile Optimizasyon</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2023-05-26T10:48:16+00:00" itemprop="datePublished">May 26, 2023
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><img src="/blog/assets/images/c77b26902dcd14e374deabce7efc10cf.jpeg" alt="Cover Image" /></p>
+
+<p>Yazılım geliştirme sürecinde, kodun sürdürülebilir, okunabilir ve yönetilebilir olması son derece önemlidir. Bu prensipleri benimseyerek ve uygulayarak, <a href="https://app.heybooster.ai/">Heybooster</a> Front End projemizde önemli iyileştirmeler gerçekleştirdim. Bu blog yazısında, kod optimizasyonu ve clean code prensiplerinin nasıl uygulandığını ve bu iyileştirmelerin projeyi nasıl etkilediğini anlatacağım.</p>
+
+<h3 id="sabit-enum-değişkenlerin-yeniden-düzenlenmesi">Sabit Enum Değişkenlerin Yeniden Düzenlenmesi</h3>
+
+<p>Vue.js projemizde çok sayıda component, layout ve componentlerde kullanılan sabit değişkenler bulunmaktaydı. Bu değişkenlerin tekrarlanması ve yönetimini kolaylaştırmak adına, tüm sabit enum değişkenlerini bir ‘enums’ klasörü altında topladım. Bu şekilde, tekrarlanan tüm enum değişkenlerini silip, ihtiyaç duyulduğunda ‘enums’ klasöründen import ederek kullanmaya başladım. Bu değişiklik, kodun daha optimize olmasını ve tekrarlanan kısımların ortadan kalkmasını sağladı.</p>
+
+<h3 id="constants-klasörü-oluşturulması">Constants Klasörü Oluşturulması</h3>
+
+<p>Benzer bir yaklaşımı constants için de uyguladım. Tekrarlanan tüm constantsları bir ‘constants’ klasörü altında topladım. Constantslar artık sadece bu klasörden import edilerek kullanılmakta. Bu değişiklikle, constantslar tek bir seferde tanımlanmış oldu ve kodun daha sade ve yönetilebilir hale gelmesine yardımcı oldu.</p>
+
+<h3 id="api-i̇steklerinde-vuex-actions-kullanarak-tekrarlanan-fonksiyonların-optimizeedilmesi">API İsteklerinde Vuex Actions Kullanarak Tekrarlanan Fonksiyonların Optimize Edilmesi</h3>
+
+<p>Proje içerisinde birden fazla component ve API isteği için tekrarlanan fonksiyonlar bulunmaktaydı. Bu tekrarlanan fonksiyonları Vuex actionları ile yeniden oluşturdum ve tekrarlanan methodları sildim. Bu sayede, aynı işlevi gerçekleştiren kodları bir kez yazıp, ihtiyaç duyulan her yerde bu actionları kullanmaya başladım.</p>
+
+<h3 id="composable-functions-ile-tekrarlanan-kodların-düzeltilmesi">Composable Functions ile Tekrarlanan Kodların Düzeltilmesi</h3>
+
+<p>Vue.js özelliklerini kullanarak oluşturulan method, functions, computed ve benzeri kodlar da sıklıkla tekrarlanmaktaydı. Bu tekrarlanan kodları düzeltmek ve daha sade bir yapıya kavuşturmak adına, bunlar için composable functions oluşturdum. Böylece tekrarlanan tüm method, functions, computed vs. kodları silerek, yerlerine composableları kullanmaya başladım.</p>
+
+<h3 id="utility-helper-ve-utility-fonksiyonlarının-toplanması">Utility Helper ve Utility Fonksiyonlarının Toplanması</h3>
+
+<p>Proje içerisinde, çeşitli işlemler için birden fazla yerde yeniden oluşturulan ve kullanılan utility fonksiyonları bulunmaktaydı. Bu kodların yönetimini kolaylaştırmak ve tekrarlanan kısımları ortadan kaldırmak adına, bu kodları ‘utility’ adında bir klasör altında topladım. Böylece, bu utility fonksiyonları tek bir yerden yönetmeye ve kullanmaya başladım, kod tekrarlarını önledim ve kodu optimize ettim.</p>
+
+<h3 id="axios-wrapper-pluginin-oluşturulması">Axios Wrapper Plugin’in Oluşturulması</h3>
+
+<p>API istekleri için her seferinde axios’ı import etmek ve konfigürasyonları yapmak zaman alıcı bir işlem olabiliyor. Bu süreci hızlandırmak ve daha verimli hale getirmek adına, bir <a href="https://gist.github.com/mustafadalga/b0bf1f48608cf2e8013bc0bf4bc7d394">axios wrapper plugin</a> oluşturdum. Bu plugini global olarak tanımlayıp projenin her yerinde kullanmaya başladım. Bu sayede, her seferinde axios’ı import etme ve konfigürasyon işlemleri ile zaman kaybetme sorununu ortadan kaldırdım.</p>
+
+<h3 id="sonuç">Sonuç</h3>
+
+<p>Bu değişiklikler ve iyileştirmeler, <a href="https://app.heybooster.ai/">Heybooster</a> Front End projemizin kodunun daha sade, yönetilebilir ve optimize olmasını sağladı. Clean code prensiplerinin uygulanması, projemizin bakımını kolaylaştırdı. Bir yazılım geliştirici olarak, kodun sürdürülebilirliği ve kalitesi benim için her zaman öncelikli olmuştur ve bu prensipler, projelerimizde daha etkin bir şekilde çalışmamıza olanak sağlamaktadır. Bu tür iyileştirmeler ve optimizasyonlar, kodun kalitesini artırmakla kalmaz, aynı zamanda ekip çalışmasını da kolaylaştırır ve projenin genel başarısına katkıda bulunur.</p>
+
+  </div><a class="u-url" href="/blog/heybooster-front-end-projesi-clean-code-prensipleri-ile-optimizasyon/" hidden></a>
+</article>
+
+      </div>
+    </main></body>
+
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Global React-Query Setup with RootProvider in Next.js | Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Global React-Query Setup with RootProvider in Next.js" />
+<meta property="og:locale" content="en" />
+<link rel="canonical" href="https://mustafadalga.github.io/blog/blog/global-react-query-setup-with-rootprovider-in-nextjs/" />
+<meta property="og:url" content="https://mustafadalga.github.io/blog/blog/global-react-query-setup-with-rootprovider-in-nextjs/" />
+<meta property="og:site_name" content="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-08-13T21:31:53+00:00" />
+<meta property="article:modified_time" content="2023-08-13T21:31:53+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Global React-Query Setup with RootProvider in Next.js" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2023-08-13T21:31:53+00:00","datePublished":"2023-08-13T21:31:53+00:00","headline":"Global React-Query Setup with RootProvider in Next.js","mainEntityOfPage":{"@type":"WebPage","@id":"https://mustafadalga.github.io/blog/blog/global-react-query-setup-with-rootprovider-in-nextjs/"},"url":"https://mustafadalga.github.io/blog/blog/global-react-query-setup-with-rootprovider-in-nextjs/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://mustafadalga.github.io/blog/blog/feed.xml" title="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/blog/">Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">EN</a><a class="page-link" href="/blog/tr/">TR</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Global React-Query Setup with RootProvider in Next.js</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2023-08-13T21:31:53+00:00" itemprop="datePublished">Aug 13, 2023
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><img src="/blog/assets/images/634deb2a-1406-4b7b-8805-47f81edaa822.png" alt="Cover Image" /></p>
+
+<p>In the vast ocean of front-end development, I often find myself navigating through the waves of data fetching, caching, and state management. In my journey with Heybooster, while transitioning from Vue.js to Next.js, I discovered the magic of <code class="language-plaintext highlighter-rouge">react-query</code> and decided to incorporate it. Here’s my take on the integration.</p>
+
+<h3 id="why-did-i-choose-react-query-for-heybooster"><strong>Why did I choose react-query for Heybooster?</strong></h3>
+
+<ol>
+  <li>
+    <p><strong>Simplifying Caching:</strong> With React-Query, I no longer needed to wrangle with caching; it was like having an assistant that took care of it all.</p>
+  </li>
+  <li>
+    <p><strong>Always Updated:</strong> The data in the application gets a fresh update in the background, ensuring our users always get the latest.</p>
+  </li>
+  <li>
+    <p><strong>Developer-friendly:</strong> React-Query’s built-in dev tools are a lifesaver for debugging and data inspection.</p>
+  </li>
+  <li>
+    <p><strong>No More Boilerplate:</strong> Writing caching mechanisms manually was a thing of the past. With hooks like <code class="language-plaintext highlighter-rouge">useQuery</code>, data fetching became a walk in the park.</p>
+  </li>
+</ol>
+
+<p>In our previous Vue.js version, I found myself writing custom code for caching. But React-Query swooped in and saved the day, streamlining our codebase.</p>
+
+<h3 id="the-need-for-a-global-client-provider"><strong>The Need for a Global Client Provider</strong></h3>
+
+<p>React-Query’s heart is the <code class="language-plaintext highlighter-rouge">QueryClient</code>. This is where all the magic happens - cache management, query configurations, and more. To ensure every component, regardless of where it’s nested, can access this magic, I wrapped our entire app with the <code class="language-plaintext highlighter-rouge">QueryClientProvider</code>.</p>
+
+<p>This design ensured that every corner of our app had consistent access to the features and configurations provided by <code class="language-plaintext highlighter-rouge">react-query</code>.</p>
+
+<h3 id="my-approach-making-react-query-client-global-with-rootprovider"><strong>My Approach: Making React-Query Client Global with RootProvider</strong></h3>
+
+<p>I took a strategic decision to embed the <code class="language-plaintext highlighter-rouge">QueryClientProvider</code> within a <code class="language-plaintext highlighter-rouge">RootProvider</code>. Here’s my rationale:</p>
+
+<ol>
+  <li>
+    <p><strong>Single Source of Truth:</strong> By placing the <code class="language-plaintext highlighter-rouge">QueryClient</code> within the <code class="language-plaintext highlighter-rouge">RootProvider</code>, I ensured that there was a centralized configuration. This means easy management and updates.</p>
+  </li>
+  <li>
+    <p><strong>Scalability:</strong> A centralized provider like this makes future expansions, such as adding more providers or configurations, a breeze.</p>
+  </li>
+  <li>
+    <p><strong>Uniformity:</strong> A global provider ensures uniform behavior across the app, since every component taps into the same client.</p>
+  </li>
+</ol>
+
+<p><strong>RootProvider.tsx</strong></p>
+
+<p>This is where the magic begins. Heybooster initializes the <code class="language-plaintext highlighter-rouge">QueryClient</code> and wraps the application with <code class="language-plaintext highlighter-rouge">QueryClientProvider</code>, making the client available to all child components.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="p">{</span> <span class="nx">QueryClient</span><span class="p">,</span> <span class="nx">QueryClientProvider</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">react-query</span><span class="dl">"</span><span class="p">;</span>
+<span class="p">...</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="kd">function</span> <span class="nf">Providers</span><span class="p">({</span> <span class="nx">children</span> <span class="p">}:</span> <span class="p">{</span> <span class="nl">children</span><span class="p">:</span> <span class="nx">ReactNode</span> <span class="p">})</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="p">[</span> <span class="nx">client</span> <span class="p">]</span> <span class="o">=</span> <span class="nf">useState</span><span class="p">(</span><span class="k">new</span> <span class="nc">QueryClient</span><span class="p">());</span>
+
+    <span class="k">return </span><span class="p">(</span>
+        <span class="o">&lt;</span><span class="nx">QueryClientProvider</span> <span class="nx">client</span><span class="o">=</span><span class="p">{</span><span class="nx">client</span><span class="p">}</span><span class="o">&gt;</span>
+            <span class="p">...</span>
+            <span class="p">{</span><span class="nx">children</span><span class="p">}</span>
+        <span class="o">&lt;</span><span class="sr">/QueryClientProvider</span><span class="err">&gt;
+</span>    <span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>This global provider ensures that any component, no matter how deeply nested, can utilize the power of React-Query without additional setup.</p>
+
+<p><strong>layout.tsx</strong></p>
+
+<p>Here, the entire application layout is defined. Notably, the application is wrapped with the <code class="language-plaintext highlighter-rouge">RootProvider</code> to ensure that React-Query’s functionalities are available throughout.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">...</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="kd">function</span> <span class="nf">RootLayout</span><span class="p">({</span> <span class="nx">children</span> <span class="p">}:</span> <span class="nx">Props</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">return </span><span class="p">(</span>
+        <span class="p">...</span>
+        <span class="o">&lt;</span><span class="nx">RootProvider</span><span class="o">&gt;</span>
+            <span class="p">...</span>
+            <span class="p">{</span><span class="nx">children</span><span class="p">}</span>
+        <span class="o">&lt;</span><span class="sr">/RootProvider</span><span class="err">&gt;
+</span>        <span class="p">...</span>
+    <span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p><strong>useFetchData.ts</strong></p>
+
+<p>This is a custom hook that demonstrates how to use <code class="language-plaintext highlighter-rouge">react-query</code> for data fetching. It fetches data from a Next.js API route and provides the fetched data and a loading state.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="p">{</span> <span class="nx">useQuery</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">react-query</span><span class="dl">"</span><span class="p">;</span>
+<span class="p">...</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="kd">function</span> <span class="nf">useFetchCustomVariables</span><span class="p">():</span> <span class="p">{</span> <span class="nl">variables</span><span class="p">:</span> <span class="kr">string</span><span class="p">[],</span> <span class="nx">isLoading</span><span class="p">:</span> <span class="nx">boolean</span> <span class="p">}</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="p">{</span> <span class="na">data</span><span class="p">:</span> <span class="nx">variables</span> <span class="o">=</span> <span class="p">[],</span> <span class="nx">isLoading</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">useQuery</span><span class="o">&lt;</span><span class="kr">string</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">(</span><span class="dl">"</span><span class="s2">data</span><span class="dl">"</span><span class="p">,</span><span class="nx">fetchData</span><span class="p">);</span>
+
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="nx">variables</span><span class="p">,</span>
+        <span class="nx">isLoading</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<hr />
+
+<p>React-Query is a robust tool for managing server state in React applications. By globally structuring the QueryClient in RootProvider, I have ensured a streamlined and consistent approach to data fetching and state management. It’s a testament to how modern libraries can significantly simplify and optimize traditionally complex tasks in front-end development.</p>
+
+  </div><a class="u-url" href="/blog/global-react-query-setup-with-rootprovider-in-nextjs/" hidden></a>
+</article>
+
+      </div>
+    </main></body>
+
+</html>

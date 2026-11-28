@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>How to Set Up a Mock REST API Server for Frontend Development Using json-server and Deploy on Render.com | Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="How to Set Up a Mock REST API Server for Frontend Development Using json-server and Deploy on Render.com" />
+<meta property="og:locale" content="en" />
+<link rel="canonical" href="https://mustafadalga.github.io/blog/blog/how-to-set-up-a-mock-rest-api-server-for-frontend-development-using-json-server-and-deploy-on-rendercom/" />
+<meta property="og:url" content="https://mustafadalga.github.io/blog/blog/how-to-set-up-a-mock-rest-api-server-for-frontend-development-using-json-server-and-deploy-on-rendercom/" />
+<meta property="og:site_name" content="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-07-04T17:14:07+00:00" />
+<meta property="article:modified_time" content="2023-07-04T17:14:07+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="How to Set Up a Mock REST API Server for Frontend Development Using json-server and Deploy on Render.com" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2023-07-04T17:14:07+00:00","datePublished":"2023-07-04T17:14:07+00:00","headline":"How to Set Up a Mock REST API Server for Frontend Development Using json-server and Deploy on Render.com","mainEntityOfPage":{"@type":"WebPage","@id":"https://mustafadalga.github.io/blog/blog/how-to-set-up-a-mock-rest-api-server-for-frontend-development-using-json-server-and-deploy-on-rendercom/"},"url":"https://mustafadalga.github.io/blog/blog/how-to-set-up-a-mock-rest-api-server-for-frontend-development-using-json-server-and-deploy-on-rendercom/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://mustafadalga.github.io/blog/blog/feed.xml" title="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/blog/">Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">EN</a><a class="page-link" href="/blog/tr/">TR</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">How to Set Up a Mock REST API Server for Frontend Development Using json-server and Deploy on Render.com</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2023-07-04T17:14:07+00:00" itemprop="datePublished">Jul 4, 2023
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><img src="/blog/assets/images/aa3b4cc1-98c2-4287-bece-65278c455f52.png" alt="Cover Image" /></p>
+
+<p>Frontend developers often face a common challenge: waiting for the backend to be ready. This can sometimes hinder the pace of front-end development, especially when specific data structures or endpoints are needed for functionality. One efficient solution to this is to mock the REST API. This approach not only allows front-end development to proceed independently but also acts as a guideline for back-end developers. In this guide, we will walk you through how to set up a mock REST API server using <code class="language-plaintext highlighter-rouge">json-server</code> and deploy it on <a href="http://Render.com">Render.com</a>.</p>
+
+<h3 id="why-mock-the-rest-api"><strong>Why Mock the REST API?</strong></h3>
+
+<p>By mocking the REST API:</p>
+
+<ol>
+  <li>
+    <p>Frontend development can continue without relying on the backend.</p>
+  </li>
+  <li>
+    <p>It provides a clear specification for the backend, reducing chances of misunderstanding.</p>
+  </li>
+</ol>
+
+<p>The mock server can easily be updated as frontend requirements evolve.</p>
+
+<h3 id="steps-to-set-up-the-mock-server"><strong>Steps to Set Up the Mock Server:</strong></h3>
+
+<h4 id="1-initializing-the-project">1. Initializing the Project:</h4>
+
+<p>Start with a <code class="language-plaintext highlighter-rouge">package.json</code> that includes the necessary scripts and dependencies:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="dl">"</span><span class="s2">name</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">mock-api-server</span><span class="dl">"</span><span class="p">,</span>
+  <span class="dl">"</span><span class="s2">version</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">1.0.0</span><span class="dl">"</span><span class="p">,</span>
+  <span class="dl">"</span><span class="s2">scripts</span><span class="dl">"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="dl">"</span><span class="s2">start</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">json-server db.json --routes routes.json -p 1000 -H 0.0.0.0</span><span class="dl">"</span>
+  <span class="p">},</span>
+  <span class="dl">"</span><span class="s2">dependencies</span><span class="dl">"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="dl">"</span><span class="s2">json-server</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">^0.17.3</span><span class="dl">"</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h4 id="2-structure-mock-data">2. Structure Mock Data:</h4>
+
+<p>Create a <code class="language-plaintext highlighter-rouge">db.json</code> file. This will contain all the mock data for your endpoints. Here’s a sample:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="dl">"</span><span class="s2">posts</span><span class="dl">"</span><span class="p">:</span> <span class="p">[</span>
+    <span class="p">{</span> <span class="dl">"</span><span class="s2">id</span><span class="dl">"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="dl">"</span><span class="s2">title</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">Sample Post 1</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">content</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">Lorem ipsum dolor sit amet.</span><span class="dl">"</span> <span class="p">},</span>
+    <span class="p">...</span>
+  <span class="p">],</span>
+  <span class="dl">"</span><span class="s2">users</span><span class="dl">"</span><span class="p">:</span> <span class="p">[</span>
+    <span class="p">{</span> <span class="dl">"</span><span class="s2">id</span><span class="dl">"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="dl">"</span><span class="s2">name</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">John Doe</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">email</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">john@example.com</span><span class="dl">"</span> <span class="p">},</span>
+    <span class="p">...</span>
+  <span class="p">],</span>
+  <span class="p">...</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h4 id="3-define-custom-routes">3. Define Custom Routes:</h4>
+
+<p>For more structured or nested routes, <code class="language-plaintext highlighter-rouge">json-server</code> provides the ability to rewrite routes. Create a <code class="language-plaintext highlighter-rouge">routes.json</code>:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="dl">"</span><span class="s2">/v2/posts</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">/posts</span><span class="dl">"</span><span class="p">,</span>
+  <span class="dl">"</span><span class="s2">/v2/users</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">/posts</span><span class="dl">"</span><span class="p">,</span>
+  <span class="dl">"</span><span class="s2">/v2/comments</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">/posts</span><span class="dl">"</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h4 id="4-deploy-on-rendercom">4. Deploy on <a href="http://Render.com">Render.com</a>:</h4>
+
+<ul>
+  <li>
+    <p>Set up a Node.js environment.</p>
+  </li>
+  <li>
+    <p>Configure your <code class="language-plaintext highlighter-rouge">package.json</code> to initiate <code class="language-plaintext highlighter-rouge">json-server</code> on the correct port and host.</p>
+  </li>
+  <li>
+    <p>Push the repository to a GitHub platform.</p>
+  </li>
+  <li>
+    <p>Deploy on <a href="http://Render.com">Render.com</a> using the linked repository.</p>
+  </li>
+  <li>
+    <p>Once deployed, you’ll get a URL from Render, e.g., <a href="https://mock-api-server.onrender.com"><code class="language-plaintext highlighter-rouge">https://mock-api-server.onrender.com</code></a>.</p>
+  </li>
+</ul>
+
+<p>Use this URL to access your mock API endpoints:</p>
+
+<ul>
+  <li>
+    <p><a href="https://mock-api-server.onrender.com/v2/users"><code class="language-plaintext highlighter-rouge">https://mock-api-server.onrender.com/v2/users</code></a></p>
+  </li>
+  <li>
+    <p><a href="https://mock-api-server.onrender.com/v2/comments"><code class="language-plaintext highlighter-rouge">https://mock-api-server.onrender.com/v2/comments</code></a></p>
+  </li>
+  <li>
+    <p><a href="https://mock-api-server.onrender.com/v2/posts"><code class="language-plaintext highlighter-rouge">https://mock-api-server.onrender.com/v2/posts</code></a></p>
+  </li>
+</ul>
+
+<h4 id="5-easy-updates">5. Easy Updates:</h4>
+
+<p>Whenever you need to modify the API, make changes to the <code class="language-plaintext highlighter-rouge">db.json</code> and <code class="language-plaintext highlighter-rouge">routes.json</code> files, and push the updates. <a href="http://Render.com">Render.com</a> will automatically reflect the changes in the mock REST API.</p>
+
+<h3 id="conclusion"><strong>Conclusion:</strong></h3>
+
+<p>Establishing a mock REST API server is invaluable for simplifying the development process. It not only ensures the frontend can be developed and tested independently but also provides a clear blueprint for the backend. Tools like <code class="language-plaintext highlighter-rouge">json-server</code> combined with platforms like <a href="http://Render.com">Render.com</a> make this process straightforward, even for those with minimal backend experience. If you aim to optimize the frontend-backend collaboration, considering a mock server is a step in the right direction!</p>
+
+  </div><a class="u-url" href="/blog/how-to-set-up-a-mock-rest-api-server-for-frontend-development-using-json-server-and-deploy-on-rendercom/" hidden></a>
+</article>
+
+      </div>
+    </main></body>
+
+</html>

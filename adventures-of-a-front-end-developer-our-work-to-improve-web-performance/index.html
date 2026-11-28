@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Adventures of a Front-End Developer — Our Work to Improve Web Performance | Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Adventures of a Front-End Developer — Our Work to Improve Web Performance" />
+<meta property="og:locale" content="en" />
+<link rel="canonical" href="https://mustafadalga.github.io/blog/blog/adventures-of-a-front-end-developer-our-work-to-improve-web-performance/" />
+<meta property="og:url" content="https://mustafadalga.github.io/blog/blog/adventures-of-a-front-end-developer-our-work-to-improve-web-performance/" />
+<meta property="og:site_name" content="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2021-12-09T10:29:09+00:00" />
+<meta property="article:modified_time" content="2021-12-09T10:29:09+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Adventures of a Front-End Developer — Our Work to Improve Web Performance" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2021-12-09T10:29:09+00:00","datePublished":"2021-12-09T10:29:09+00:00","headline":"Adventures of a Front-End Developer — Our Work to Improve Web Performance","mainEntityOfPage":{"@type":"WebPage","@id":"https://mustafadalga.github.io/blog/blog/adventures-of-a-front-end-developer-our-work-to-improve-web-performance/"},"url":"https://mustafadalga.github.io/blog/blog/adventures-of-a-front-end-developer-our-work-to-improve-web-performance/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://mustafadalga.github.io/blog/blog/feed.xml" title="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/blog/">Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">EN</a><a class="page-link" href="/blog/tr/">TR</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Adventures of a Front-End Developer — Our Work to Improve Web Performance</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2021-12-09T10:29:09+00:00" itemprop="datePublished">Dec 9, 2021
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><img src="/blog/assets/images/70f45eda-8b0f-44e7-8ee7-53b6c3d3458d.png" alt="Cover Image" /></p>
+
+<p>While I was starting out as a front-end developer at <a href="https://www.heybooster.ai/">Heybooster</a>, our <a href="https://www.linkedin.com/in/neslihanbusraemikoglu/">product owner</a> asked me to handle the following problems:</p>
+
+<ul>
+  <li>Lead the development of solutions for web page speed issues, a problem for which we receive frequent feedback from users,</li>
+  <li>Resolve bugs in the current structure,</li>
+  <li>Develop new designs in the same way and responsively at a rate of 99% ,</li>
+  <li>Make sure we cover all userflows on the site .</li>
+</ul>
+
+<p>I decided I would do my best to improve this project, so I began working on it.In this blog post we cover improvements made to the Front-end in general.</p>
+
+<h3 id="removing-unused-or-unnecessary-packages-and-components">Removing unused or unnecessary packages and components</h3>
+
+<ul>
+  <li>In reviewing the npm packages in our project, I discovered some packages were installed but not used in the project.Therefore, I removed these npm packages.</li>
+  <li>Even for very simple operations in the project, I found that the npm package was installed and brought unnecessary loads with them to the project; in fact, I could have solved our problems without using an npm package. I removed all of these npm packages and wrote our own components and javascript methods.</li>
+  <li>During the development of the project, some components were no longer needed. However, they were still imported. By reviewing the code, I deleted the components that we did not need.</li>
+</ul>
+
+<h3 id="changing-of-large-size-npmpackages">Changing of large size npm packages</h3>
+
+<p>We were using <a href="https://www.syncfusion.com/">syncfusion</a>’s packages to use line charts, treemap charts, and grid tables. These packages were large, and as a result, the chart or table took a long time to create and display, which also negatively affected the user experience. We changed these packages to resolve the problem.</p>
+
+<p>We looked at the following factors , when choosing a new package:</p>
+
+<ul>
+  <li>Open source software</li>
+  <li>Features supported</li>
+  <li>Community support</li>
+  <li>Minimal package size</li>
+  <li>Free</li>
+</ul>
+
+<p>Based on the above criteria, we reviewed and tested various packages. As a result, we decided to use <a href="https://www.npmjs.com/package/chart.js">chart.js</a> for the line chart, <a href="https://gridjs.io/">grid.js</a> for the grid table and <a href="https://www.npmjs.com/package/highcharts">highcharts.js</a> for the treemap chart, which are the most suitable packages for our project.</p>
+
+<p>In the graph below, you can see the size change after changing 3 npm packages:</p>
+
+<p><img src="/blog/assets/images/bc0561bf-2a91-4604-9b28-59f66a99ae4f.png" alt="" /></p>
+
+<p>We used two npm packages, <a href="https://www.npmjs.com/package/vue-markdown">vue-markdown</a> and <a href="https://www.npmjs.com/package/vue-simple-markdown">vue-simple-markdown</a>, for markdown operations. I installed <a href="https://www.npmjs.com/package/markedjs">marked.js</a> to replace both of these packages for all markdown operations.</p>
+
+<p><img src="/blog/assets/images/68df5743-c24f-482a-8dbf-77520022b617.png" alt="" /></p>
+
+<p><img src="/blog/assets/images/7de1046c-7ac7-4b5f-be50-35f163d43cd1.png" alt="" /></p>
+
+<h3 id="using-mixins-and-helpers-to-avoid-duplicate-code">Using mixins and helpers to avoid duplicate code</h3>
+
+<p>During the development of our project, I was also reviewing old codes. I found a lot of duplicate code in the project. I created mixins and helpers and removed duplicate codes for cleaner, manageable and optimized coding.</p>
+
+<h3 id="removing-non-global-packages-components-prototypes-and-mixins-from-the-main-jsfile">Removing non-global packages, components, prototypes, and mixins from the main JS file</h3>
+
+<p>I saw that in the main javascript file main.js, non-global packages, components, prototypes, and mixins were imported. I changed these non-global packages, components, and mixins so that they could be imported and used only where needed. I also created a plugin for prototypes.</p>
+
+<h3 id="using-vuex-to-manage-data-andstates">Using vuex to manage data and states</h3>
+
+<p>We were using <a href="https://v3.vuejs.org/guide/migration/events-api.html#_2-x-syntax">eventBus</a> for state management. But eventBus was not useful for our project and made it difficult to read, manage, and develop the code. We didn’t have a global structure to manage the data either.</p>
+
+<p>Lack of a structure to manage data was leading to significant performance losses:</p>
+
+<ul>
+  <li>During each change of pages, API requests were being sent again, and the user had to wait until the response was received.</li>
+  <li>Although the same data is used in more than one component/view, the same API request was being sent in different components/views to obtain the same data.</li>
+</ul>
+
+<p>We decided to use vuex, the official library of vue js, to improve web performance and better manage the project’s data and state. It was necessary to create the vuex modules as we needed to categorize the project’s states and data. As we need to categorize the states and data of the project, I divided them using the vuex modules into categories.</p>
+
+<h3 id="code-splitting-and-lazyloading">Code Splitting and Lazy Loading</h3>
+
+<p>The size of the bundle files was too large because all views and components were kept in 2 bundle files. In consequence, pages and components were taking a long time to load, and it was slowing down the web page by up to thirty seconds.</p>
+
+<p><img src="/blog/assets/images/ccab023d-8b3a-43eb-96e6-d544f98c632c.png" alt="" /></p>
+
+<p>For the solution, I split the views and components into chunks instead of collecting them in a single javascript file. As a result, I reduced the size of the main bundle file by chunking it into views and components.</p>
+
+<p><img src="/blog/assets/images/094574a6-f846-4eaf-85d5-b62842dc87b9.png" alt="" /></p>
+
+<h3 id="changing-data-without-refreshing-thepage">Changing data without refreshing the page</h3>
+
+<p>Heybooster is a client-based service. The page was being refreshed when the user changes the active client. Reloading all javascript and image files every time the page was refreshed was causing performance issues. It was also unnecessary to reload some APIs since they work per-user. The feature was incorrectly developed and was not appropriate for the structure of Vue.</p>
+
+<p>I followed the steps below to solve this issue:</p>
+
+<ul>
+  <li>I cleared all the vuex data of the active client when the client was changed.</li>
+  <li>I resent all client-based API requests.</li>
+</ul>
+
+<h3 id="managing-cacheissues">Managing cache issues</h3>
+
+<p>After each deployment, our biggest problem was clearing the caches. A browser was saving javascript bundle files to disk cache after loading them. In terms of performance, it’s good for the web page to load faster. However, we had difficulty deploying new developments.</p>
+
+<p><img src="/blog/assets/images/9fb08c73-502f-4a4c-8941-66cef26e02e2.png" alt="" /></p>
+
+<p>I tried the following methods to resolve the problem of clearing the cache after each deployment:</p>
+
+<ul>
+  <li>Using Webpack to make javascript file names dynamic after each deployment: The user had to refresh the page after each deployment to implement this solution. Because old bundle files were being deleted and new javascript files were being created using the hash of the bundle files. However, we encountered “Loading chunk errors” when the user changed pages without refreshing the page. Because the user was trying to load old javascript files, which were no longer available.</li>
+  <li>Displaying a warning message after each deployment with the service worker to direct the user to install the new version: As a result of this solution, we were unable to completely resolve our problem. For this reason, we have removed the service worker.</li>
+</ul>
+
+<p>Since none of the above solutions fixed our issue, we reverted back to the default configurations.</p>
+
+<p>When we decided to move the front end project to <a href="https://aws.amazon.com/amplify/">amplify</a>, I researched its cache management and found that it could solve our cache problem with the <a href="https://docs.aws.amazon.com/amplify/latest/userguide/ttl.html#Instant-cache-invalidation-with-instant-deploys">performance mode</a> of amplify. After configuring amplify’s performance mode, amplify started to manage our javascript files and invalidate our cache after each deployment.</p>
+
+<p>In general, I wrote about what I did to improve the web performance of our project. Aside from the solutions listed above, there are many possibilities. I will share my experiences as I implement and develop these.</p>
+
+<p>I also share my open source developments on my github <a href="https://github.com/mustafadalga">account</a>.</p>
+
+  </div><a class="u-url" href="/blog/adventures-of-a-front-end-developer-our-work-to-improve-web-performance/" hidden></a>
+</article>
+
+      </div>
+    </main></body>
+
+</html>

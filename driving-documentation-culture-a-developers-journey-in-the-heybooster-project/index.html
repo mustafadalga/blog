@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Driving Documentation Culture: A Developer’s Journey in the Heybooster Project | Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Driving Documentation Culture: A Developer’s Journey in the Heybooster Project" />
+<meta property="og:locale" content="en" />
+<link rel="canonical" href="https://mustafadalga.github.io/blog/blog/driving-documentation-culture-a-developers-journey-in-the-heybooster-project/" />
+<meta property="og:url" content="https://mustafadalga.github.io/blog/blog/driving-documentation-culture-a-developers-journey-in-the-heybooster-project/" />
+<meta property="og:site_name" content="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-06-13T08:22:15+00:00" />
+<meta property="article:modified_time" content="2023-06-13T08:22:15+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Driving Documentation Culture: A Developer’s Journey in the Heybooster Project" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2023-06-13T08:22:15+00:00","datePublished":"2023-06-13T08:22:15+00:00","headline":"Driving Documentation Culture: A Developer’s Journey in the Heybooster Project","mainEntityOfPage":{"@type":"WebPage","@id":"https://mustafadalga.github.io/blog/blog/driving-documentation-culture-a-developers-journey-in-the-heybooster-project/"},"url":"https://mustafadalga.github.io/blog/blog/driving-documentation-culture-a-developers-journey-in-the-heybooster-project/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://mustafadalga.github.io/blog/blog/feed.xml" title="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/blog/">Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">EN</a><a class="page-link" href="/blog/tr/">TR</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Driving Documentation Culture: A Developer’s Journey in the Heybooster Project</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2023-06-13T08:22:15+00:00" itemprop="datePublished">Jun 13, 2023
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><img src="/blog/assets/images/4135a14f-a751-4d8a-9660-df449a139d16.png" alt="Cover Image" /></p>
+
+<p>As any seasoned software developer will tell you, writing code is just one part of the job. One aspect often overlooked is documentation. As an integral member of the Heybooster team, I was tasked with the mission to improve our team’s culture of documentation. The journey was filled with learning, challenges, and a fair bit of innovation. In this blog post, I’ll recount the steps I took to research, establish, and implement effective documentation practices in our project.</p>
+
+<h3 id="diving-into-tsdoc-and-jsdoccomments">Diving into TSDoc and JSDoc Comments</h3>
+
+<p>The first step in our journey was to standardize how we wrote comments in our Vue.js TypeScript codebase. After some research, we landed on TSDoc and JSDoc comments. TSDoc and JSDoc are documentation generators for TypeScript and JavaScript respectively. They use special syntax within code comments to generate documentation.</p>
+
+<p>I spent time learning the ins and outs of TSDoc and JSDoc comments, experimenting with them in our codebase, and understanding how to use them effectively. To help my team consistently write TSDoc comments, I created and published a <a href="https://github.com/mustafadalga/tsdoc-cheatsheet">cheatsheet</a> on GitHub. This cheatsheet became a vital tool for our team, ensuring that we all followed the same standards and made our code more understandable for anyone who might work on it in the future.</p>
+
+<h3 id="on-the-hunt-for-tools-and-the-challenge-of">On the Hunt for Tools and the Challenge of</h3>
+
+<p>The next stage in our journey was finding tools to auto-generate documentation from our TSDoc comments. After evaluating several options, we initially decided to use documentation.js. However, we quickly ran into a major roadblock. The tool struggled to support Vue.js’s <code class="language-plaintext highlighter-rouge">&lt;script setup&gt;</code> syntax, which we extensively used in our project.</p>
+
+<p>We didn’t let this setback dampen our spirits, though. Seeing this as an opportunity, I went back to the drawing board and created an npm package called <a href="https://www.npmjs.com/package/vue-setup-doc">vue-setup-doc</a>. This utility helped to bridge the gap left by documentation.js. It successfully parsed our code that used <code class="language-plaintext highlighter-rouge">&lt;script setup&gt;</code> syntax, ensuring that no part of our codebase was left undocumented.</p>
+
+<h3 id="from-tsdoc-comments-to-markdownfiles">From TSDoc Comments to Markdown Files</h3>
+
+<p>With our TSDoc comments in place and vue-setup-doc ready to go, the next step was to generate Markdown documentation files. We configured <a href="https://www.npmjs.com/package/vue-setup-doc">vue-setup-doc</a> to scan our TypeScript files, parse the TSDoc comments, and generate corresponding Markdown files. This process made it incredibly easy for us to turn our code comments into readable and accessible documentation.</p>
+
+<h3 id="publishing-with-vitepress">Publishing with Vitepress</h3>
+
+<p>Once we had our Markdown files, we needed a way to publish our documentation. For this, we turned to Vitepress, a Vue-powered static site generator. We established a separate documentation project using Vitepress, where we configured it to render our Markdown files into a well-structured and user-friendly documentation website.</p>
+
+<h3 id="a-three-step-process-for-effective-documentation">A Three-Step Process for Effective Documentation</h3>
+
+<p>This journey led us to establish a three-step process for effective documentation:</p>
+
+<ol>
+  <li>
+    <p>Writing TSDoc comments in our code</p>
+  </li>
+  <li>
+    <p>Generating Markdown documentation files using vue-setup-doc</p>
+  </li>
+  <li>
+    <p>Publishing our documentation using Vitepress</p>
+  </li>
+</ol>
+
+<p>Each step of this process is crucial in maintaining a high standard of documentation in our project.</p>
+
+<h3 id="reflections-and-lessonslearned">Reflections and Lessons Learned</h3>
+
+<p>Looking back, the motivation behind undertaking this project was simple: to make our team’s work more understandable, accessible, and maintainable. I am proud to say that we achieved these goals. The process of improving our documentation culture was a challenging one, but it was also incredibly rewarding. It has contributed to a better working environment, where knowledge is shared more effectively, and code maintainability is greatly enhanced.</p>
+
+<p>The lessons I’ve learned throughout this journey have been invaluable. The importance of good documentation cannot be overstated. It is not just about explaining what a piece of code does, but why it does it that way. This clarity leads to better collaboration and a more robust codebase.</p>
+
+<p>Another key takeaway is the power of building custom solutions when existing tools fall short. The creation of vue-setup-doc was a response to a real challenge we faced, and it taught me that sometimes, the best way forward is to pave your path.</p>
+
+<h3 id="looking-forward">Looking Forward</h3>
+
+<p>This journey of improving our team’s culture of documentation is far from over. As we continue to grow and evolve, so will our processes and tools. I am excited to keep sharing our experiences and improvements in future blog posts.</p>
+
+<p>I hope that sharing our journey helps others facing similar challenges in their projects. Remember, good documentation is a journey, not a destination. It requires a commitment to continuous learning and improvement. But the rewards, as we’ve found, are well worth the effort.</p>
+
+  </div><a class="u-url" href="/blog/driving-documentation-culture-a-developers-journey-in-the-heybooster-project/" hidden></a>
+</article>
+
+      </div>
+    </main></body>
+
+</html>

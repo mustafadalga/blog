@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Streamlining React.js Production Builds — A Problem Solved! | Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Streamlining React.js Production Builds — A Problem Solved!" />
+<meta property="og:locale" content="en" />
+<link rel="canonical" href="https://mustafadalga.github.io/blog/blog/streamlining-reactjs-production-builds-a-problem-solved/" />
+<meta property="og:url" content="https://mustafadalga.github.io/blog/blog/streamlining-reactjs-production-builds-a-problem-solved/" />
+<meta property="og:site_name" content="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-05-22T15:58:01+00:00" />
+<meta property="article:modified_time" content="2023-05-22T15:58:01+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Streamlining React.js Production Builds — A Problem Solved!" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2023-05-22T15:58:01+00:00","datePublished":"2023-05-22T15:58:01+00:00","headline":"Streamlining React.js Production Builds — A Problem Solved!","mainEntityOfPage":{"@type":"WebPage","@id":"https://mustafadalga.github.io/blog/blog/streamlining-reactjs-production-builds-a-problem-solved/"},"url":"https://mustafadalga.github.io/blog/blog/streamlining-reactjs-production-builds-a-problem-solved/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://mustafadalga.github.io/blog/blog/feed.xml" title="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/blog/">Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">EN</a><a class="page-link" href="/blog/tr/">TR</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Streamlining React.js Production Builds — A Problem Solved!</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2023-05-22T15:58:01+00:00" itemprop="datePublished">May 22, 2023
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><img src="/blog/assets/images/e35e368e-aade-4750-80e1-4cf1efba91fd.png" alt="Cover Image" /></p>
+
+<p>While developing applications, we often find ourselves juggling between two environments — testing and production. In the realm of React.js, our favourite library for testing is the Testing Library. It’s a powerful tool that allows us to easily select HTML elements using ‘data-testid’ attributes. However, while these attributes are immensely beneficial during testing, they become redundant in our production builds, resulting in cluttered and less readable HTML.</p>
+
+<p>Recognizing this issue, I put my Front End Developer hat on and began working on a solution. The objective was clear — to create a system that removes these attributes for production, yet keeps their utility intact during testing. The answer? A specialized Vite plugin for React.js — the <strong>React.js Remove Attributes Plugin</strong>.</p>
+
+<h3 id="introducing-the-reactjs-remove-attributes-plugin">Introducing: The React.js Remove Attributes Plugin</h3>
+
+<p>This plugin, built specifically for React.js projects, is designed to effortlessly remove specified attributes from your HTML code during production builds. Its operation results in cleaner, more optimized applications while maintaining the ease of testing.</p>
+
+<h4 id="heres-why-youll-loveit">Here’s Why You’ll Love It</h4>
+
+<ol>
+  <li>
+    <p><strong>Selective Attribute Removal:</strong> You decide which attributes you want to get rid of in the production build. It’s excellent for removing attributes like ‘data-testid’ that are only required during testing.</p>
+  </li>
+  <li>
+    <p><strong>File Extension Specificity:</strong> Configure the plugin according to your project’s specific requirements. You can decide which file extensions should be considered for attribute removal. At present, the plugin supports ‘tsx’ and ‘jsx’ extensions.</p>
+  </li>
+  <li>
+    <p><strong>Granular Exclusions:</strong> Don’t want to include some folders or files in the plugin’s operation? No problem. The plugin allows you to specify certain files or folders to be ignored during the attribute removal process.</p>
+  </li>
+  <li>
+    <p><strong>Cleaner Production Code:</strong> By removing unnecessary attributes, this plugin ensures that your production code is neat and better performing. Say goodbye to bloated code and hello to optimized application performance.</p>
+  </li>
+</ol>
+
+<h4 id="getting-started">Getting Started</h4>
+
+<p>You can install the plugin via npm using the following command:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm <span class="nb">install</span> <span class="nt">--save-dev</span> react-remove-attr
+</code></pre></div></div>
+
+<p>After installation, you’ll need a Vite project to use this plugin. Import and use it in your <code class="language-plaintext highlighter-rouge">vite.config.js</code> or <code class="language-plaintext highlighter-rouge">vite.config.ts</code> file as shown below:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="p">{</span> <span class="nx">defineConfig</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">vite</span><span class="dl">'</span>
+<span class="k">import</span> <span class="nx">react</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">@vitejs/plugin-react</span><span class="dl">'</span>
+<span class="k">import</span> <span class="nx">removeAttr</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">react-remove-attr</span><span class="dl">"</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="nf">defineConfig</span><span class="p">({</span>
+    <span class="na">plugins</span><span class="p">:</span> <span class="p">[</span>
+        <span class="nf">removeAttr</span><span class="p">({</span>
+            <span class="na">extensions</span><span class="p">:</span> <span class="p">[],</span>
+            <span class="na">attributes</span><span class="p">:</span> <span class="p">[]</span>
+        <span class="p">}),</span>
+        <span class="nf">react</span><span class="p">(),</span>
+    <span class="p">])</span>
+<span class="p">})</span>
+</code></pre></div></div>
+
+<p>In conclusion, the React.js Remove Attributes plugin has allowed us to efficiently declutter our production builds by removing unnecessary attributes. It’s a perfect example of a simple solution to a common problem. By making our HTML code cleaner and more readable, we’ve improved both our development experience and the performance of our applications.</p>
+
+<p>Happy coding!</p>
+
+  </div><a class="u-url" href="/blog/streamlining-reactjs-production-builds-a-problem-solved/" hidden></a>
+</article>
+
+      </div>
+    </main></body>
+
+</html>
