@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Securing Next.js Apps: A Journey with JWT and Server-Side Cookies | Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Securing Next.js Apps: A Journey with JWT and Server-Side Cookies" />
+<meta property="og:locale" content="en" />
+<link rel="canonical" href="https://mustafadalga.github.io/blog/blog/securing-nextjs-apps-a-journey-with-jwt-and-server-side-cookies/" />
+<meta property="og:url" content="https://mustafadalga.github.io/blog/blog/securing-nextjs-apps-a-journey-with-jwt-and-server-side-cookies/" />
+<meta property="og:site_name" content="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-05-08T17:21:14+00:00" />
+<meta property="article:modified_time" content="2023-05-08T17:21:14+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Securing Next.js Apps: A Journey with JWT and Server-Side Cookies" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2023-05-08T17:21:14+00:00","datePublished":"2023-05-08T17:21:14+00:00","headline":"Securing Next.js Apps: A Journey with JWT and Server-Side Cookies","mainEntityOfPage":{"@type":"WebPage","@id":"https://mustafadalga.github.io/blog/blog/securing-nextjs-apps-a-journey-with-jwt-and-server-side-cookies/"},"url":"https://mustafadalga.github.io/blog/blog/securing-nextjs-apps-a-journey-with-jwt-and-server-side-cookies/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://mustafadalga.github.io/blog/blog/feed.xml" title="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/blog/">Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">EN</a><a class="page-link" href="/blog/tr/">TR</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Securing Next.js Apps: A Journey with JWT and Server-Side Cookies</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2023-05-08T17:21:14+00:00" itemprop="datePublished">May 8, 2023
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><img src="/blog/assets/images/e342888b-900f-474c-8fb9-6db84459edfd.png" alt="Cover Image" /></p>
+
+<p>In this blog post, I will dive deep into my authentication solution implemented in our <a href="http://heybooster.ai">heybooster</a> project. We’ll explore how it utilizes JSON Web Tokens (JWT) stored securely in server-side cookies, and how state management is handled using Zustand.</p>
+
+<h3 id="1-login-api"><strong>1. Login API</strong></h3>
+
+<p>Let’s start at the beginning - the login process. Once a user logs in successfully, the server sends back a JWT. I’ve ensured that this token is securely stored in a server-side cookie.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// /api/auth/login/route.ts</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">NextResponse</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">next/server</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">cookies</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">next/headers</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">api</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">@/_services/loginApiService</span><span class="dl">"</span><span class="p">;</span>
+<span class="kd">function</span> <span class="nf">setJWTCookie</span><span class="p">(</span><span class="nx">jwt</span><span class="p">:</span> <span class="kr">string</span><span class="p">,</span> <span class="nx">date</span><span class="p">:</span> <span class="nb">Date</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nf">cookies</span><span class="p">().</span><span class="nf">set</span><span class="p">({</span>
+        <span class="na">name</span><span class="p">:</span> <span class="dl">'</span><span class="s1">jwt</span><span class="dl">'</span><span class="p">,</span>
+        <span class="na">value</span><span class="p">:</span> <span class="nx">jwt</span><span class="p">,</span>
+        <span class="na">httpOnly</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+        <span class="na">secure</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+        <span class="na">path</span><span class="p">:</span> <span class="dl">'</span><span class="s1">/</span><span class="dl">'</span><span class="p">,</span>
+        <span class="na">expires</span><span class="p">:</span> <span class="nx">date</span>
+    <span class="p">});</span>
+<span class="p">}</span>
+
+<span class="k">export</span> <span class="k">async</span> <span class="kd">function</span> <span class="nf">POST</span><span class="p">(</span><span class="nx">request</span><span class="p">:</span> <span class="nx">Request</span><span class="p">)</span> <span class="p">{</span>
+<span class="c1">// ... Rest of the login logic ...</span>
+    <span class="nf">setJWTCookie</span><span class="p">(</span><span class="nx">jwt</span><span class="p">,</span><span class="nx">date</span><span class="p">);</span>
+<span class="c1">// ... Rest of the login logic ...</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>The <code class="language-plaintext highlighter-rouge">setJWTCookie</code> function I developed ensures that the JWT is securely stored with properties like <code class="language-plaintext highlighter-rouge">httpOnly</code> and <code class="language-plaintext highlighter-rouge">secure</code>.</p>
+
+<h3 id="2-checking-authentication-status"><strong>2. Checking Authentication Status</strong></h3>
+
+<p>To determine if a user is authenticated, I inspect the JWT in the server-side cookie.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// /api/auth/check/route.ts</span>
+<span class="k">export</span> <span class="k">async</span> <span class="kd">function</span> <span class="nf">GET</span><span class="p">(</span><span class="nx">request</span><span class="p">:</span> <span class="nx">NextRequest</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">jwt</span><span class="p">:</span> <span class="kr">string</span> <span class="o">|</span> <span class="kc">undefined</span> <span class="o">=</span> <span class="nf">cookies</span><span class="p">().</span><span class="nf">get</span><span class="p">(</span><span class="nx">CookieKeys</span><span class="p">.</span><span class="nx">Jwt</span><span class="p">)?.</span><span class="nx">value</span><span class="p">;</span>
+    <span class="kd">const</span> <span class="nx">isAuthenticated</span><span class="p">:</span> <span class="nx">boolean</span> <span class="o">=</span> <span class="o">!!</span><span class="nx">jwt</span><span class="p">;</span>
+    <span class="c1">// ... Rest of the check logic ...</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="3-logging-out"><strong>3. Logging Out</strong></h3>
+
+<p>The logout process I’ve implemented is clear-cut: remove the JWT from the server-side cookie.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// /api/auth/logout/route.ts</span>
+<span class="k">export</span> <span class="k">async</span> <span class="kd">function</span> <span class="nf">POST</span><span class="p">(</span><span class="nx">request</span><span class="p">:</span> <span class="nx">NextRequest</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nf">cookies</span><span class="p">().</span><span class="k">delete</span><span class="p">(</span><span class="nx">CookieKeys</span><span class="p">.</span><span class="nx">Jwt</span><span class="p">);</span>
+    <span class="c1">// ... Rest of the logout logic ...</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="4-client-side-logic"><strong>4. Client-Side Logic</strong></h3>
+
+<p>I’ve also established a custom hook named <code class="language-plaintext highlighter-rouge">useAuthStatusFetcher</code>. This is pivotal in fetching the authentication status from the server and then updating the Zustand store.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="nx">axios</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">axios</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">useCallback</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">react</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">useQuery</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">react-query</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">useAuthStore</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">@/_store/useAuthStore</span><span class="dl">"</span><span class="p">;</span>
+
+<span class="k">export</span> <span class="kr">interface</span> <span class="nx">IResponse</span> <span class="p">{</span>
+    <span class="nl">isAuthenticated</span><span class="p">:</span> <span class="nx">boolean</span>
+<span class="p">}</span>
+
+<span class="kd">const</span> <span class="nx">fetchStatus</span> <span class="o">=</span> <span class="k">async </span><span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="kd">let</span> <span class="na">status</span><span class="p">:</span> <span class="nx">boolean</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+    <span class="k">try</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="p">{</span> <span class="nx">data</span> <span class="p">}</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">axios</span><span class="p">.</span><span class="kd">get</span><span class="o">&lt;</span><span class="nx">IResponse</span><span class="o">&gt;</span><span class="p">(</span><span class="dl">'</span><span class="s1">/api/auth/check</span><span class="dl">'</span><span class="p">);</span>
+        <span class="nx">status</span> <span class="o">=</span> <span class="nx">data</span><span class="p">.</span><span class="nx">isAuthenticated</span><span class="p">;</span>
+    <span class="p">}</span> <span class="k">catch </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span> <span class="p">{</span>
+        <span class="c1">// ....</span>
+    <span class="p">}</span>
+
+    <span class="k">return</span> <span class="nx">status</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="kd">function</span> <span class="nf">useAuthStatusFetcher</span><span class="p">()</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">setIsAuthenticated</span> <span class="o">=</span> <span class="nf">useAuthStore</span><span class="p">(</span><span class="nx">state</span> <span class="o">=&gt;</span> <span class="nx">state</span><span class="p">.</span><span class="nx">setIsAuthenticated</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="p">{</span> <span class="nx">refetch</span><span class="p">,</span> <span class="p">}</span> <span class="o">=</span> <span class="nf">useQuery</span><span class="p">([</span> <span class="dl">"</span><span class="s2">isAuthenticated</span><span class="dl">"</span> <span class="p">],</span> <span class="nx">fetchStatus</span><span class="p">,</span> <span class="p">{</span>
+        <span class="na">enabled</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+        <span class="na">onSuccess</span><span class="p">:</span> <span class="p">(</span><span class="nx">isAuthenticated</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+            <span class="nf">setIsAuthenticated</span><span class="p">(</span><span class="nx">isAuthenticated</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">});</span>
+
+    <span class="kd">const</span> <span class="nx">fetchAuthStatus</span> <span class="o">=</span> <span class="nf">useCallback</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="nf">refetch</span><span class="p">();</span>
+    <span class="p">},</span> <span class="p">[</span> <span class="nx">refetch</span> <span class="p">]);</span>
+
+    <span class="k">return</span> <span class="p">{</span> <span class="nx">fetchAuthStatus</span> <span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="5-zustand-store"><strong>5. Zustand Store</strong></h3>
+
+<p>For state management in the project, I turned to Zustand, a minimal yet powerful solution.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="p">{</span> <span class="nx">create</span><span class="p">,</span> <span class="nx">StoreApi</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">zustand</span><span class="dl">'</span><span class="p">;</span>
+
+<span class="k">export</span> <span class="kr">interface</span> <span class="nx">State</span> <span class="p">{</span>
+    <span class="nl">isAuthenticated</span><span class="p">:</span> <span class="nx">boolean</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">export</span> <span class="kr">interface</span> <span class="nx">Actions</span> <span class="p">{</span>
+    <span class="nl">setIsAuthenticated</span><span class="p">:</span> <span class="p">(</span><span class="nx">isAuthenticated</span><span class="p">:</span> <span class="nx">boolean</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="k">void</span><span class="p">;</span>
+    <span class="nl">reset</span><span class="p">:</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="k">void</span>
+<span class="p">}</span>
+
+<span class="kd">const</span> <span class="nx">initialState</span><span class="p">:</span> <span class="nx">State</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="na">isAuthenticated</span><span class="p">:</span> <span class="kc">false</span>
+<span class="p">}</span>
+
+<span class="kd">const</span> <span class="nx">createState</span> <span class="o">=</span> <span class="p">(</span><span class="kd">set</span><span class="p">:</span> <span class="nx">StoreApi</span><span class="o">&lt;</span><span class="nx">State</span> <span class="o">&amp;</span> <span class="nx">Actions</span><span class="o">&gt;</span><span class="p">[</span><span class="dl">"</span><span class="s2">setState</span><span class="dl">"</span><span class="p">]):</span> <span class="nx">State</span> <span class="o">&amp;</span> <span class="nx">Actions</span> <span class="o">=&gt;</span> <span class="p">({</span>
+    <span class="p">...</span><span class="nx">initialState</span><span class="p">,</span>
+    <span class="na">setIsAuthenticated</span><span class="p">:</span> <span class="p">(</span><span class="nx">isAuthenticated</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="nf">set</span><span class="p">(({</span> <span class="nx">isAuthenticated</span> <span class="p">})),</span>
+    <span class="na">reset</span><span class="p">:</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="nf">set</span><span class="p">(</span><span class="nx">initialState</span><span class="p">)</span>
+<span class="p">});</span>
+
+<span class="k">export</span> <span class="kd">const</span> <span class="nx">useAuthStore</span> <span class="o">=</span> <span class="nf">create</span><span class="p">(</span><span class="nx">createState</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="6-form-handling"><strong>6. Form Handling</strong></h3>
+
+<p>After successful login, I’ve made sure that the form fetches the authentication status, updating the Zustand store accordingly.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">use client</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">useForm</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">react-hook-form</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">axios</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">axios</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">useAuthStatusFetcher</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">@/_hooks/auth/useAuthStatusFetcher</span><span class="dl">"</span><span class="p">;</span>
+
+<span class="kr">interface</span> <span class="nx">IFormInput</span> <span class="p">{</span>
+    <span class="nl">username</span><span class="p">:</span> <span class="kr">string</span><span class="p">;</span>
+    <span class="nl">password</span><span class="p">:</span> <span class="kr">string</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="kd">function</span> <span class="nf">PopupLogin</span><span class="p">()</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="p">{</span> <span class="nx">fetchAuthStatus</span> <span class="p">}</span> <span class="o">=</span> <span class="nf">useAuthStatusFetcher</span><span class="p">();</span>
+
+    <span class="kd">const</span> <span class="p">{</span>
+        <span class="nx">register</span><span class="p">,</span>
+        <span class="nx">handleSubmit</span><span class="p">,</span>
+    <span class="p">}</span> <span class="o">=</span> <span class="nx">useForm</span><span class="o">&lt;</span><span class="nx">IFormInput</span><span class="o">&gt;</span><span class="p">();</span>
+    
+    <span class="kd">const</span> <span class="nx">onSubmit</span> <span class="o">=</span> <span class="k">async </span><span class="p">(</span><span class="nx">data</span><span class="p">:</span> <span class="nx">IFormInput</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="p">{</span> <span class="nx">username</span><span class="p">,</span> <span class="nx">password</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">data</span><span class="p">;</span>
+
+        <span class="k">try</span> <span class="p">{</span>
+            <span class="k">await</span> <span class="nx">axios</span><span class="p">.</span><span class="nf">post</span><span class="p">(</span><span class="dl">'</span><span class="s1">api/auth/login</span><span class="dl">'</span><span class="p">,</span> <span class="p">{</span> <span class="nx">username</span><span class="p">,</span> <span class="nx">password</span> <span class="p">});</span>
+            <span class="nf">fetchAuthStatus</span><span class="p">();</span>
+            <span class="c1">// rest of the code</span>
+
+        <span class="p">}</span> <span class="k">catch </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span> <span class="p">{</span>
+            <span class="c1">//rest of code</span>
+        <span class="p">}</span>
+    <span class="p">};</span>
+
+    <span class="k">return </span><span class="p">(</span>
+        <span class="o">&lt;</span><span class="nx">div</span>
+            <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">grid place-items-center overflow-x-hidden overflow-y-auto fixed inset-0 z-50 bg-neutral-800/70</span><span class="dl">"</span><span class="o">&gt;</span>
+            <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">relative w-full max-w-md px-4</span><span class="dl">"</span><span class="o">&gt;</span>
+                <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">bg-white rounded-lg shadow relative</span><span class="dl">"</span><span class="o">&gt;</span>
+                    <span class="o">&lt;</span><span class="nx">form</span> <span class="nx">onSubmit</span><span class="o">=</span><span class="p">{</span><span class="nf">handleSubmit</span><span class="p">(</span><span class="nx">onSubmit</span><span class="p">)}</span>
+                          <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">space-y-6 px-6 lg:px-8 pb-4 sm:pb-6 xl:pb-8</span><span class="dl">"</span><span class="o">&gt;</span>
+                        <span class="o">&lt;</span><span class="nx">h3</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">text-xl font-medium text-gray-900</span><span class="dl">"</span><span class="o">&gt;</span><span class="nx">Sign</span> <span class="k">in</span><span class="o">&lt;</span><span class="sr">/h3</span><span class="err">&gt;
+</span>                        <span class="o">&lt;</span><span class="nx">div</span><span class="o">&gt;</span>
+                            <span class="o">&lt;</span><span class="nx">label</span> <span class="nx">htmlFor</span><span class="o">=</span><span class="dl">"</span><span class="s2">username</span><span class="dl">"</span>
+                                   <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">text-sm font-medium text-gray-900 block mb-2 </span><span class="dl">"</span><span class="o">&gt;</span><span class="nx">Your</span>
+                                <span class="nx">username</span><span class="o">&lt;</span><span class="sr">/label</span><span class="err">&gt;
+</span>                            <span class="o">&lt;</span><span class="nx">input</span> <span class="kd">type</span><span class="o">=</span><span class="dl">"</span><span class="s2">text</span><span class="dl">"</span>
+                                   <span class="nx">id</span><span class="o">=</span><span class="dl">"</span><span class="s2">username</span><span class="dl">"</span>
+                                   <span class="p">{...</span><span class="nf">register</span><span class="p">(</span><span class="dl">'</span><span class="s1">username</span><span class="dl">'</span><span class="p">,</span> <span class="p">{</span> <span class="na">required</span><span class="p">:</span> <span class="kc">true</span> <span class="p">})}</span> <span class="sr">/</span><span class="err">&gt;
+</span>                        <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>                        <span class="o">&lt;</span><span class="nx">div</span><span class="o">&gt;</span>
+                            <span class="o">&lt;</span><span class="nx">label</span> <span class="nx">htmlFor</span><span class="o">=</span><span class="dl">"</span><span class="s2">password</span><span class="dl">"</span>
+                                   <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">text-sm font-medium text-gray-900 block mb-2 </span><span class="dl">"</span><span class="o">&gt;</span><span class="nx">Your</span>
+                                <span class="nx">password</span><span class="o">&lt;</span><span class="sr">/label</span><span class="err">&gt;
+</span>                            <span class="o">&lt;</span><span class="nx">input</span> <span class="kd">type</span><span class="o">=</span><span class="dl">"</span><span class="s2">password</span><span class="dl">"</span>
+                                   <span class="nx">id</span><span class="o">=</span><span class="dl">"</span><span class="s2">password</span><span class="dl">"</span>
+                                   <span class="p">{...</span><span class="nf">register</span><span class="p">(</span><span class="dl">'</span><span class="s1">password</span><span class="dl">'</span><span class="p">,</span> <span class="p">{</span> <span class="na">required</span><span class="p">:</span> <span class="kc">true</span> <span class="p">})}</span><span class="sr">/</span><span class="err">&gt;
+</span>                        <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>
+                        <span class="o">&lt;</span><span class="nx">button</span> <span class="kd">type</span><span class="o">=</span><span class="dl">"</span><span class="s2">submit</span><span class="dl">"</span><span class="o">&gt;</span>
+                            <span class="nx">Login</span>
+                        <span class="o">&lt;</span><span class="sr">/button</span><span class="err">&gt;
+</span>                    <span class="o">&lt;</span><span class="sr">/form</span><span class="err">&gt;
+</span>                <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>            <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>        <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>    <span class="p">);</span>
+<span class="p">};</span>
+</code></pre></div></div>
+
+<h3 id="7-app-state-initialization"><strong>7. App State Initialization</strong></h3>
+
+<p>An essential part of the experience is that the app begins with the correct authentication status. My <code class="language-plaintext highlighter-rouge">AppStateInitializer</code> component ensures this by fetching the status during the initial page load.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">use client</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">ReactNode</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">react</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">AppStateInitializer</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">@/_components/AppStateInitializer</span><span class="dl">"</span><span class="p">;</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="kd">function</span> <span class="nf">Providers</span><span class="p">({</span> <span class="nx">children</span> <span class="p">}:</span> <span class="p">{</span> <span class="nl">children</span><span class="p">:</span> <span class="nx">ReactNode</span> <span class="p">})</span> <span class="p">{</span>
+    <span class="k">return </span><span class="p">(</span>
+            <span class="o">&lt;</span><span class="nx">AppStateInitializer</span><span class="o">/&gt;</span>
+            <span class="p">{</span><span class="nx">children</span><span class="p">}</span>
+    <span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="8-handling-authentication-in-components"><strong>8. Handling Authentication in Components</strong></h3>
+
+<p>To enhance the user experience, I’ve ensured components like the navbar dynamically change based on the authentication status.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="dl">"</span><span class="s2">use client</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">useAuthStore</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">@/_store/useAuthStore</span><span class="dl">"</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">Header</span> <span class="o">=</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">isAuthenticated</span> <span class="o">=</span> <span class="nf">useAuthStore</span><span class="p">(</span><span class="nx">state</span> <span class="o">=&gt;</span> <span class="nx">state</span><span class="p">.</span><span class="nx">isAuthenticated</span><span class="p">);</span>
+
+    <span class="k">return </span><span class="p">(</span>
+        <span class="o">&lt;</span><span class="nx">nav</span>
+            <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">sticky z-10 top-0 h-16 w-full px-6 py-3 flex items-center justify-between border-b border-gray-100 bg-white</span><span class="dl">"</span><span class="o">&gt;</span>
+            <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">flex items-center gap-3</span><span class="dl">"</span><span class="o">&gt;</span>
+                <span class="p">{</span><span class="nx">isAuthenticated</span> <span class="o">&amp;&amp;</span> <span class="p">(</span>
+                    <span class="o">&lt;</span><span class="nx">div</span><span class="o">&gt;</span>
+                        <span class="p">...</span><span class="nx">rest</span> <span class="k">of</span> <span class="nx">code</span>
+                    <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>                <span class="p">)}</span>
+            <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>
+            <span class="o">&lt;</span><span class="nx">div</span><span class="o">&gt;</span>
+                <span class="p">{</span><span class="nx">isAuthenticated</span> <span class="p">?</span> <span class="p">(</span>
+                    <span class="o">&lt;</span><span class="nx">div</span><span class="o">&gt;</span>
+                        <span class="p">...</span><span class="nx">rest</span> <span class="k">of</span> <span class="nx">code</span>
+                    <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>                <span class="p">)</span> <span class="p">:</span> <span class="p">(</span>
+                    <span class="o">&lt;</span><span class="nx">div</span><span class="o">&gt;</span>
+                        <span class="p">...</span><span class="nx">rest</span> <span class="k">of</span> <span class="nx">code</span>
+                    <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>                <span class="p">)}</span>
+            <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>        <span class="o">&lt;</span><span class="sr">/nav</span><span class="err">&gt;
+</span>    <span class="p">);</span>
+<span class="p">};</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="nx">Header</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="9-protecting-routes-with-high-order-components-hoc"><strong>9. Protecting Routes with High-Order Components (HOC)</strong></h3>
+
+<p>Security is paramount. To ensure unauthenticated users cannot access specific pages, I crafted a High-Order Component (HOC) named <code class="language-plaintext highlighter-rouge">withAuth</code>.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="p">{</span> <span class="nx">ComponentType</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">react</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">useAuthStore</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">@/_store/useAuthStore</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">useCommonStore</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">@/_store/useCommonStore</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">redirect</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">next/navigation</span><span class="dl">"</span><span class="p">;</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="kd">function</span> <span class="nf">withAuth</span><span class="p">(</span><span class="nx">WrappedComponent</span><span class="p">:</span> <span class="nx">ComponentType</span><span class="o">&lt;</span><span class="kr">any</span><span class="o">&gt;</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">AuthCheckComponent</span> <span class="o">=</span> <span class="p">(</span><span class="nx">props</span><span class="p">:</span> <span class="kr">any</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">isAuthenticated</span> <span class="o">=</span> <span class="nf">useAuthStore</span><span class="p">(</span><span class="nx">state</span> <span class="o">=&gt;</span> <span class="nx">state</span><span class="p">.</span><span class="nx">isAuthenticated</span><span class="p">);</span>
+        <span class="kd">const</span> <span class="nx">apiStatuses</span> <span class="o">=</span> <span class="nf">useCommonStore</span><span class="p">(</span><span class="nx">state</span> <span class="o">=&gt;</span> <span class="nx">state</span><span class="p">.</span><span class="nx">apiStatuses</span><span class="p">);</span>
+
+        <span class="k">if </span><span class="p">(</span><span class="o">!</span><span class="nx">apiStatuses</span><span class="p">?.</span><span class="nx">isAuthenticated</span><span class="p">?.</span><span class="nx">isLoaded</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="o">&lt;</span><span class="nx">Skeleton</span><span class="o">/&gt;</span>
+        <span class="p">}</span>
+
+        <span class="k">if </span><span class="p">(</span><span class="o">!</span><span class="nx">isAuthenticated</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nf">redirect</span><span class="p">(</span><span class="dl">"</span><span class="s2">/</span><span class="dl">"</span><span class="p">);</span>
+            <span class="k">return</span> <span class="kc">null</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="k">return</span> <span class="o">&lt;</span><span class="nx">WrappedComponent</span> <span class="p">{...</span><span class="nx">props</span><span class="p">}</span> <span class="sr">/&gt;</span><span class="err">;
+</span>    <span class="p">};</span>
+
+    <span class="nx">AuthCheckComponent</span><span class="p">.</span><span class="nx">displayName</span> <span class="o">=</span> <span class="s2">`WithAuthCheck(</span><span class="p">${</span><span class="nf">getDisplayName</span><span class="p">(</span><span class="nx">WrappedComponent</span><span class="p">)}</span><span class="s2">)`</span><span class="p">;</span>
+
+    <span class="k">return</span> <span class="nx">AuthCheckComponent</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kd">function</span> <span class="nf">getDisplayName</span><span class="p">(</span><span class="nx">WrappedComponent</span><span class="p">:</span> <span class="nx">ComponentType</span><span class="o">&lt;</span><span class="kr">any</span><span class="o">&gt;</span><span class="p">):</span> <span class="kr">string</span> <span class="p">{</span>
+    <span class="k">return</span> <span class="nx">WrappedComponent</span><span class="p">.</span><span class="nx">displayName</span> <span class="o">||</span> <span class="nx">WrappedComponent</span><span class="p">.</span><span class="nx">name</span> <span class="o">||</span> <span class="dl">'</span><span class="s1">Component</span><span class="dl">'</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="conclusion"><strong>Conclusion</strong></h3>
+
+<p>Crafting an authentication system in Next.js that seamlessly integrates JWTs, server-side cookies, and Zustand was both a challenge and a triumph. As a single front-end developer, I delved deep into the intricacies of security and user experience, ensuring that each piece of the puzzle fit just right. This journey has been a testament to what’s achievable with dedication, innovation, and a bit of code magic. If you’re embarking on a Next.js project, I hope my solution inspires and guides your authentication endeavors. Here’s to building secure and user-friendly web applications! 🌟</p>
+
+  </div><a class="u-url" href="/blog/securing-nextjs-apps-a-journey-with-jwt-and-server-side-cookies/" hidden></a>
+</article>
+
+      </div>
+    </main></body>
+
+</html>

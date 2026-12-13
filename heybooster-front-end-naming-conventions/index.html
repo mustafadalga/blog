@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Heybooster Front End Naming Conventions | Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Heybooster Front End Naming Conventions" />
+<meta property="og:locale" content="en" />
+<link rel="canonical" href="https://mustafadalga.github.io/blog/blog/heybooster-front-end-naming-conventions/" />
+<meta property="og:url" content="https://mustafadalga.github.io/blog/blog/heybooster-front-end-naming-conventions/" />
+<meta property="og:site_name" content="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2022-04-05T19:39:13+00:00" />
+<meta property="article:modified_time" content="2022-04-05T19:39:13+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Heybooster Front End Naming Conventions" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2022-04-05T19:39:13+00:00","datePublished":"2022-04-05T19:39:13+00:00","headline":"Heybooster Front End Naming Conventions","mainEntityOfPage":{"@type":"WebPage","@id":"https://mustafadalga.github.io/blog/blog/heybooster-front-end-naming-conventions/"},"url":"https://mustafadalga.github.io/blog/blog/heybooster-front-end-naming-conventions/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://mustafadalga.github.io/blog/blog/feed.xml" title="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/blog/">Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">EN</a><a class="page-link" href="/blog/tr/">TR</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Heybooster Front End Naming Conventions</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2022-04-05T19:39:13+00:00" itemprop="datePublished">Apr 5, 2022
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><img src="/blog/assets/images/337529b9bb13588a2067128323257f86.jpeg" alt="Cover Image" /></p>
+
+<p>In this article, you will find the naming conventions we used in our <a href="https://heybooster.ai/">Heybooster</a> front-end project.</p>
+
+<h3 id="variable-naming">Variable Naming</h3>
+
+<ul>
+  <li>The camelCase naming convention is used to define a variable.</li>
+</ul>
+
+<p><strong>Examples</strong></p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">const</span> <span class="nx">dataSourceName</span> <span class="o">=</span> <span class="dl">''</span><span class="p">;</span>
+<span class="kd">const</span> <span class="nx">stepsConnectStatus</span> <span class="o">=</span> <span class="p">{</span>
+  <span class="mi">1</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+  <span class="mi">2</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+  <span class="mi">3</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+  <span class="mi">4</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+<span class="p">};</span>
+<span class="kd">const</span> <span class="nx">apiBaseUrl</span> <span class="o">=</span> <span class="p">{};</span>
+<span class="kd">const</span> <span class="nx">bookmarkID</span> <span class="o">=</span> <span class="p">[];</span>
+<span class="kd">const</span> <span class="nx">loaderStatus</span> <span class="o">=</span> <span class="p">[];</span>
+<span class="kd">const</span> <span class="nx">axiosCancelStatusCodes</span> <span class="o">=</span> <span class="p">[];</span>
+<span class="kd">const</span> <span class="nx">notifications</span> <span class="o">=</span> <span class="p">[];</span>
+</code></pre></div></div>
+
+<h3 id="props-naming">Props Naming</h3>
+
+<ul>
+  <li>The camelCase naming convention is used to define a prop.</li>
+</ul>
+
+<p><strong>Example</strong></p>
+
+<p>Define a prop:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">props</span><span class="p">:</span> <span class="p">{</span>
+  <span class="nl">showAll</span><span class="p">:</span> <span class="p">{</span>
+    <span class="na">type</span><span class="p">:</span> <span class="nb">Boolean</span><span class="p">,</span>
+    <span class="na">default</span><span class="p">:</span> <span class="kc">true</span>
+  <span class="p">},</span>
+<span class="p">},</span>
+</code></pre></div></div>
+
+<p>Pass a props:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="o">&lt;</span><span class="nx">DataSource</span> <span class="nx">showAll</span><span class="o">=</span><span class="dl">"</span><span class="s2">true</span><span class="dl">"</span><span class="o">/&gt;</span>
+</code></pre></div></div>
+
+<h3 id="computed-propertynaming">Computed Property Naming</h3>
+
+<ul>
+  <li>The camelCase naming convention is used to define a computed property.</li>
+</ul>
+
+<p><strong>Example</strong></p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">computed</span><span class="p">:{</span>
+  <span class="nf">background</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">return</span> <span class="s2">`bg-</span><span class="p">${</span><span class="k">this</span><span class="p">.</span><span class="nx">priority</span><span class="p">.</span><span class="kd">type</span><span class="p">}</span><span class="s2">`</span><span class="p">;</span>
+  <span class="p">},</span>
+  <span class="nf">insightCreatedDate</span><span class="p">(){</span>
+    <span class="k">return</span>  <span class="k">new</span> <span class="nc">Date</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">insight</span><span class="p">.</span><span class="nx">ts</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">).</span><span class="nf">toLocaleString</span><span class="p">();</span>
+  <span class="p">},</span>
+<span class="p">},</span>
+</code></pre></div></div>
+
+<h3 id="method--functionnaming">Method / Function Naming</h3>
+
+<ul>
+  <li>
+    <p>The camelCase naming convention is used to define a method/function.</p>
+  </li>
+  <li>
+    <p>The camelCase naming convention also used to setters, getters, mutations method in Vuex.</p>
+  </li>
+  <li>
+    <p>The camelCase naming convention also used to SCSS mixins.</p>
+  </li>
+</ul>
+
+<p><strong>Examples</strong></p>
+
+<p><em>Example function:</em></p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nf">getSourceTypeIcon</span><span class="p">(</span><span class="nx">sourceType</span><span class="p">)</span> <span class="p">{</span>
+
+  <span class="kd">const</span> <span class="nx">dataSourceTypesIcons</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="p">[</span><span class="nx">dataSourceTypes</span><span class="p">.</span><span class="nx">googleAnalytics</span><span class="p">]:</span> <span class="dl">"</span><span class="s2">google-analytics.svg</span><span class="dl">"</span><span class="p">,</span>
+    <span class="p">[</span><span class="nx">dataSourceTypes</span><span class="p">.</span><span class="nx">googleAdwords</span><span class="p">]:</span> <span class="dl">"</span><span class="s2">google-adwords.svg</span><span class="dl">"</span><span class="p">,</span>
+    <span class="p">[</span><span class="nx">dataSourceTypes</span><span class="p">.</span><span class="nx">googleSearchConsole</span><span class="p">]:</span> <span class="dl">"</span><span class="s2">google-search.svg</span><span class="dl">"</span><span class="p">,</span>
+    <span class="p">[</span><span class="nx">dataSourceTypes</span><span class="p">.</span><span class="nx">facebook</span><span class="p">]:</span> <span class="dl">"</span><span class="s2">facebook.svg</span><span class="dl">"</span><span class="p">,</span>
+    <span class="p">[</span><span class="nx">dataSourceTypes</span><span class="p">.</span><span class="nx">shopify</span><span class="p">]:</span> <span class="dl">"</span><span class="s2">shopify.svg</span><span class="dl">"</span><span class="p">,</span>
+  <span class="p">};</span>
+
+  <span class="k">return</span> <span class="nx">dataSourceTypesIcons</span><span class="p">[</span><span class="nx">sourceType</span><span class="p">];</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p><em>Example method:</em></p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">methods</span><span class="p">:</span> <span class="p">{</span>
+  <span class="nf">resetChartVariables</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">this</span><span class="p">.</span><span class="nx">activeMetric</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+    <span class="k">this</span><span class="p">.</span><span class="nx">requestStatus</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+    <span class="k">this</span><span class="p">.</span><span class="nx">chartTitle</span> <span class="o">=</span> <span class="dl">""</span><span class="p">;</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p><em>Example SCSS Mixin:</em></p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">@</span><span class="nd">mixin</span> <span class="nf">setBoxShadow</span><span class="p">(</span><span class="nx">$value</span><span class="p">){</span>
+  <span class="o">-</span><span class="nx">webkit</span><span class="o">-</span><span class="nx">box</span><span class="o">-</span><span class="nx">shadow</span><span class="p">:</span> <span class="nx">$value</span><span class="p">;</span>
+  <span class="o">-</span><span class="nx">moz</span><span class="o">-</span><span class="nx">box</span><span class="o">-</span><span class="nx">shadow</span><span class="p">:</span>    <span class="nx">$value</span><span class="p">;</span>
+  <span class="nx">box</span><span class="o">-</span><span class="nx">shadow</span><span class="p">:</span>         <span class="nx">$value</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="folder-naming">Folder Naming</h3>
+
+<ul>
+  <li>The kebab-case naming convention is used to define a folder.</li>
+</ul>
+
+<p><strong>Examples</strong></p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">cross</span><span class="o">-</span><span class="nx">tab</span><span class="o">-</span><span class="nx">communication</span>
+<span class="nx">crypto</span><span class="o">-</span><span class="nx">js</span>
+</code></pre></div></div>
+
+<h3 id="componentview-naming">Component/View Naming</h3>
+
+<ul>
+  <li>The PascalCase naming convention is used to define a component or view.</li>
+</ul>
+
+<p><strong>Examples</strong></p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">DataSourceChangePopup</span><span class="p">.</span><span class="nx">vue</span>
+<span class="nx">MyInsights</span><span class="p">.</span><span class="nx">vue</span>
+</code></pre></div></div>
+
+<h3 id="javascripttypescript-filenaming">JavaScript/TypeScript File Naming</h3>
+
+<ul>
+  <li>The kebab-case naming convention is used to define a javascript/typescript file.</li>
+</ul>
+
+<p><strong>Examples</strong></p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">onboarding</span><span class="o">-</span><span class="nx">pages</span><span class="p">.</span><span class="nx">js</span>
+<span class="nx">priority</span><span class="o">-</span><span class="nx">list</span><span class="p">.</span><span class="nx">ts</span>
+</code></pre></div></div>
+
+  </div><a class="u-url" href="/blog/heybooster-front-end-naming-conventions/" hidden></a>
+</article>
+
+      </div>
+    </main></body>
+
+</html>

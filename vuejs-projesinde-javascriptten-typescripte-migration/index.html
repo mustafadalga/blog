@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Vue.js Projesinde JavaScript’ten TypeScript’e Migration | Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Vue.js Projesinde JavaScript’ten TypeScript’e Migration" />
+<meta property="og:locale" content="tr" />
+<meta name="description" content="Vue.js 2 projemizi Vue.js 3’e yükselttikten sonra kod tabanını JavaScript’ten TypeScript’e geçirmeye karar verdik. Büyük bir projede statik tip kontrolü olunca hataları henüz runtime’a çıkmadan yakalamak, iyi bir autocomplete almak ve kodu takip etmek çok daha rahat oluyor." />
+<meta name="twitter:description" property="og:description" content="Vue.js 2 projemizi Vue.js 3’e yükselttikten sonra kod tabanını JavaScript’ten TypeScript’e geçirmeye karar verdik. Büyük bir projede statik tip kontrolü olunca hataları henüz runtime’a çıkmadan yakalamak, iyi bir autocomplete almak ve kodu takip etmek çok daha rahat oluyor." />
+<link rel="canonical" href="https://mustafadalga.github.io/blog/blog/vuejs-projesinde-javascriptten-typescripte-migration/" />
+<meta property="og:url" content="https://mustafadalga.github.io/blog/blog/vuejs-projesinde-javascriptten-typescripte-migration/" />
+<meta property="og:site_name" content="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-05-26T08:08:53+00:00" />
+<meta property="article:modified_time" content="2023-05-26T08:08:53+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Vue.js Projesinde JavaScript’ten TypeScript’e Migration" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2023-05-26T08:08:53+00:00","datePublished":"2023-05-26T08:08:53+00:00","description":"Vue.js 2 projemizi Vue.js 3’e yükselttikten sonra kod tabanını JavaScript’ten TypeScript’e geçirmeye karar verdik. Büyük bir projede statik tip kontrolü olunca hataları henüz runtime’a çıkmadan yakalamak, iyi bir autocomplete almak ve kodu takip etmek çok daha rahat oluyor.","headline":"Vue.js Projesinde JavaScript’ten TypeScript’e Migration","mainEntityOfPage":{"@type":"WebPage","@id":"https://mustafadalga.github.io/blog/blog/vuejs-projesinde-javascriptten-typescripte-migration/"},"url":"https://mustafadalga.github.io/blog/blog/vuejs-projesinde-javascriptten-typescripte-migration/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://mustafadalga.github.io/blog/blog/feed.xml" title="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/blog/">Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">EN</a><a class="page-link" href="/blog/tr/">TR</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Vue.js Projesinde JavaScript&#39;ten TypeScript&#39;e Migration</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2023-05-26T08:08:53+00:00" itemprop="datePublished">May 26, 2023
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>Vue.js 2 projemizi Vue.js 3’e yükselttikten sonra kod tabanını JavaScript’ten TypeScript’e geçirmeye karar verdik. Büyük bir projede statik tip kontrolü olunca hataları henüz runtime’a çıkmadan yakalamak, iyi bir autocomplete almak ve kodu takip etmek çok daha rahat oluyor.</p>
+
+<p>Ama ortada bir sürü eski <code class="language-plaintext highlighter-rouge">.js</code> dosyası vardı. Bunların hepsini tek tek oturup TypeScript’e çevirecek ne vaktimiz vardı ne de bunu yapmak mantıklıydı. Çünkü o kadar dosyayı aynı anda refactor etmeye çalışsan bütün işler durur.</p>
+
+<p>Biz de hızlı bir çözüm olarak küçük bir bash script yazdık ve projedeki tüm <code class="language-plaintext highlighter-rouge">.js</code> dosyalarının uzantısını <code class="language-plaintext highlighter-rouge">.ts</code> olarak değiştirdik. Script sadece uzantıyı değiştirmekle kalmadı, her dosyanın en üst satırına <code class="language-plaintext highlighter-rouge">//@ts-nocheck</code> ekledi.</p>
+
+<p>Bu sayede TypeScript compiler eski dosyalardaki tip hatalarını görmezden geldi ve çalışan mevcut kod hiç bozulmadan devam etti. Kullanılan bu script’i kendi <a href="https://github.com/mustafadalga/file-extension-converter">GitHub hesabımda</a> paylaştım.</p>
+
+<p>Tabi bu sadece migration’ın ilk adımıydı. Bundan sonraki süreçte amaç, bir dosyada değişiklik yapıldıkça en üstteki <code class="language-plaintext highlighter-rouge">//@ts-nocheck</code> satırını silip oradaki tipleri düzgünce tanımlamak. Bütün projeyi baştan yazmaya kalkışmadan, sistemi çalışır halde tutarak adım adım TypeScript’e geçmek pratikte çok daha sorunsuz ilerliyor.</p>
+
+  </div><a class="u-url" href="/blog/vuejs-projesinde-javascriptten-typescripte-migration/" hidden></a>
+</article>
+
+      </div>
+    </main></body>
+
+</html>

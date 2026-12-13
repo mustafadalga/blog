@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Solving the Documentation Challenge in Vue.js with vue-setup-doc | Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Solving the Documentation Challenge in Vue.js with vue-setup-doc" />
+<meta property="og:locale" content="en" />
+<link rel="canonical" href="https://mustafadalga.github.io/blog/blog/solving-the-documentation-challenge-in-vuejs-with-vue-setup-doc/" />
+<meta property="og:url" content="https://mustafadalga.github.io/blog/blog/solving-the-documentation-challenge-in-vuejs-with-vue-setup-doc/" />
+<meta property="og:site_name" content="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-06-07T08:06:15+00:00" />
+<meta property="article:modified_time" content="2023-06-07T08:06:15+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Solving the Documentation Challenge in Vue.js with vue-setup-doc" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2023-06-07T08:06:15+00:00","datePublished":"2023-06-07T08:06:15+00:00","headline":"Solving the Documentation Challenge in Vue.js with vue-setup-doc","mainEntityOfPage":{"@type":"WebPage","@id":"https://mustafadalga.github.io/blog/blog/solving-the-documentation-challenge-in-vuejs-with-vue-setup-doc/"},"url":"https://mustafadalga.github.io/blog/blog/solving-the-documentation-challenge-in-vuejs-with-vue-setup-doc/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://mustafadalga.github.io/blog/blog/feed.xml" title="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/blog/">Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">EN</a><a class="page-link" href="/blog/tr/">TR</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Solving the Documentation Challenge in Vue.js with vue-setup-doc</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2023-06-07T08:06:15+00:00" itemprop="datePublished">Jun 7, 2023
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><img src="/blog/assets/images/1383c7ee-bcc1-4cf9-81ce-f553dea220eb.png" alt="Cover Image" /></p>
+
+<p>As a developer working with Vue.js and TypeScript, I recently encountered a significant challenge when it came to generating documentation for my projects. While the <code class="language-plaintext highlighter-rouge">documentation.js</code> package has been a go-to tool for generating documentation using TSDoc comments, it lacks support for Vue.js’s <code class="language-plaintext highlighter-rouge">&lt;script setup&gt;</code> syntax. Determined to find a solution, I developed a workaround that I’m excited to share with you today.</p>
+
+<p><strong>The Challenge:</strong></p>
+
+<p>Vue.js’s <code class="language-plaintext highlighter-rouge">&lt;script setup&gt;</code> syntax provides a convenient way to define the script section of a Vue component. However, existing documentation tools like <code class="language-plaintext highlighter-rouge">documentation.js</code> struggle to handle this syntax effectively. This limitation left me with a roadblock when it came to generating comprehensive documentation for my Vue.js and TypeScript projects.</p>
+
+<h4 id="introducing-vue-setup-doc">Introducing <code class="language-plaintext highlighter-rouge">vue-setup-doc</code></h4>
+
+<p>To overcome this challenge, I developed <code class="language-plaintext highlighter-rouge">vue-setup-doc</code>, a command-line utility specifically designed to generate documentation for Vue.js and TypeScript projects, with full support for Vue.js’s <code class="language-plaintext highlighter-rouge">&lt;script setup&gt;</code> syntax. With <code class="language-plaintext highlighter-rouge">vue-setup-doc</code>, you can effortlessly generate documentation that accurately reflects the structure and functionality of your Vue.js components.</p>
+
+<p><strong>How it Works:</strong></p>
+
+<p><code class="language-plaintext highlighter-rouge">vue-setup-doc</code> is built upon the foundation of <code class="language-plaintext highlighter-rouge">documentation.js</code> but extends its capabilities to handle the <code class="language-plaintext highlighter-rouge">&lt;script setup&gt;</code> syntax. When you provide <code class="language-plaintext highlighter-rouge">vue-setup-doc</code> with a Vue component as input, it intelligently removes the <code class="language-plaintext highlighter-rouge">setup</code> attribute and generates the documentation. For non-Vue files or components without <code class="language-plaintext highlighter-rouge">&lt;script setup&gt;</code>, <code class="language-plaintext highlighter-rouge">vue-setup-doc</code> seamlessly integrates with <code class="language-plaintext highlighter-rouge">documentation.js</code> to directly execute the documentation generation process.</p>
+
+<p><strong>Installation and Usage:</strong></p>
+
+<p>Installing and using <code class="language-plaintext highlighter-rouge">vue-setup-doc</code> is straightforward. You can choose between a global installation or installing it locally as a development dependency. Once installed, you can run <code class="language-plaintext highlighter-rouge">vue-setup-doc</code> from the command line, specifying the input and output files to generate the documentation. Detailed instructions can be found in the package documentation.</p>
+
+<p><strong>Conclusion:</strong></p>
+
+<p>With <code class="language-plaintext highlighter-rouge">vue-setup-doc</code>, I’ve addressed the documentation challenge posed by Vue.js’s <code class="language-plaintext highlighter-rouge">&lt;script setup&gt;</code> syntax, enabling developers to generate comprehensive and accurate documentation effortlessly. I’m excited to share this tool with the Vue.js and TypeScript community, and I hope it proves to be a valuable asset in your documentation workflows.</p>
+
+<p>Please feel free to check out the for <a href="https://www.npmjs.com/package/vue-setup-doc">https://www.npmjs.com/package/vue-setup-doc</a> and provide your feedback or contribute to its development. Together, let’s simplify the process of documenting Vue.js and TypeScript projects!</p>
+
+  </div><a class="u-url" href="/blog/solving-the-documentation-challenge-in-vuejs-with-vue-setup-doc/" hidden></a>
+</article>
+
+      </div>
+    </main></body>
+
+</html>

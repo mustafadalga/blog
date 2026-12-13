@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Optimizing Web Performance by Reducing bundle.js File Size in the HeyBooster Project | Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Optimizing Web Performance by Reducing bundle.js File Size in the HeyBooster Project" />
+<meta property="og:locale" content="en" />
+<link rel="canonical" href="https://mustafadalga.github.io/blog/blog/optimizing-web-performance-by-reducing-bundlejs-file-size-in-the-heybooster-project/" />
+<meta property="og:url" content="https://mustafadalga.github.io/blog/blog/optimizing-web-performance-by-reducing-bundlejs-file-size-in-the-heybooster-project/" />
+<meta property="og:site_name" content="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-06-14T10:15:44+00:00" />
+<meta property="article:modified_time" content="2023-06-14T10:15:44+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Optimizing Web Performance by Reducing bundle.js File Size in the HeyBooster Project" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2023-06-14T10:15:44+00:00","datePublished":"2023-06-14T10:15:44+00:00","headline":"Optimizing Web Performance by Reducing bundle.js File Size in the HeyBooster Project","mainEntityOfPage":{"@type":"WebPage","@id":"https://mustafadalga.github.io/blog/blog/optimizing-web-performance-by-reducing-bundlejs-file-size-in-the-heybooster-project/"},"url":"https://mustafadalga.github.io/blog/blog/optimizing-web-performance-by-reducing-bundlejs-file-size-in-the-heybooster-project/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://mustafadalga.github.io/blog/blog/feed.xml" title="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/blog/">Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">EN</a><a class="page-link" href="/blog/tr/">TR</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Optimizing Web Performance by Reducing bundle.js File Size in the HeyBooster Project</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2023-06-14T10:15:44+00:00" itemprop="datePublished">Jun 14, 2023
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><img src="/blog/assets/images/6b1c8b8a-6663-412e-ab43-921d65b11631.png" alt="Cover Image" /></p>
+
+<p>Hello, there!</p>
+
+<p>Today I’m going to share an experience we had at HeyBooster while upgrading our Sentry version.</p>
+
+<h3 id="the-background">The Background</h3>
+
+<p>HeyBooster, like many projects, heavily relies on Sentry for error tracking. We recently decided to upgrade our Sentry version. However, post-upgrade, we found an alarming issue — our <code class="language-plaintext highlighter-rouge">main.ts</code> file size had increased significantly.</p>
+
+<p>As front-end developers, we’re all aware of the impact file size can have on web performance. A larger bundle means a slower load time, and slower load times can directly affect the user experience and even SEO rankings. So we knew we had to tackle this issue head-on.</p>
+
+<h3 id="the-warningsign">The Warning Sign</h3>
+
+<p>Our build logs started showing a warning that our <code class="language-plaintext highlighter-rouge">main.ts</code> bundle size was over 500kB after minification. The warning suggested several ways to handle the issue:</p>
+
+<ul>
+  <li>
+    <p>Using dynamic <code class="language-plaintext highlighter-rouge">import()</code> to code-split the application</p>
+  </li>
+  <li>
+    <p>Using <code class="language-plaintext highlighter-rouge">build.rollupOptions.output.manualChunks</code> to improve chunking</p>
+  </li>
+  <li>
+    <p>Adjusting the chunk size limit for the warning via <code class="language-plaintext highlighter-rouge">build.chunkSizeWarningLimit</code></p>
+  </li>
+</ul>
+
+<p>The increased size was due to the Sentry initialization code in our <code class="language-plaintext highlighter-rouge">main.ts</code> file, which was included in the main bundle.</p>
+
+<p><img src="/blog/assets/images/16f86b60-ca73-4398-89b7-6c69fa52f6ae.png" alt="" /></p>
+
+<h3 id="the-solution">The Solution</h3>
+
+<p>Our solution involved a combination of code-splitting and dynamic importing, two powerful techniques for reducing the size of JavaScript bundles.</p>
+
+<h4 id="step-1-dynamicimport">Step 1: Dynamic Import</h4>
+
+<p>We decided to load Sentry dynamically, meaning it wouldn’t be included in the initial bundle. Instead, it would be fetched and loaded only when needed. To achieve this, we used dynamic <code class="language-plaintext highlighter-rouge">import()</code>.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code> <span class="kd">const</span> <span class="nx">Sentry</span> <span class="o">=</span> <span class="k">await</span> <span class="k">import</span><span class="p">(</span><span class="dl">"</span><span class="s2">@sentry/vue</span><span class="dl">"</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h4 id="step-2-refactoring-the-initialization-code">Step 2: Refactoring the Initialization Code</h4>
+
+<p>Our Sentry initialization was initially performed directly in the <code class="language-plaintext highlighter-rouge">main.ts</code> file, causing it to be included in the main bundle. We refactored this to an async function that would be invoked after the app was created but before it was mounted.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cm">/**
+ * Function to initialize Sentry
+ */</span>
+<span class="k">async</span> <span class="kd">function</span> <span class="nf">initializeSentry</span><span class="p">()</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">Sentry</span> <span class="o">=</span> <span class="k">await</span> <span class="k">import</span><span class="p">(</span><span class="dl">"</span><span class="s2">@sentry/vue</span><span class="dl">"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>This function was then called before the Vue app was mounted, ensuring Sentry was loaded and initialized before the app became interactive.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nf">initializeSentry</span><span class="p">().</span><span class="nf">then</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="nx">app</span><span class="p">.</span><span class="nf">mount</span><span class="p">(</span><span class="dl">"</span><span class="s2">#root</span><span class="dl">"</span><span class="p">);</span>
+<span class="p">});</span>
+</code></pre></div></div>
+
+<h3 id="the-result">The Result</h3>
+
+<p>This refactoring allowed us to significantly reduce the size of our <code class="language-plaintext highlighter-rouge">main.ts</code> bundle. As a result, our web performance improved, and we resolved the warning signs in our build logs.</p>
+
+<h3 id="the-takeaway">The Takeaway</h3>
+
+<p>Web performance is a critical aspect of user experience. As developers, it’s our responsibility to ensure our applications are as performant as possible. In our case at HeyBooster, we found that dynamic imports and clever refactoring were the keys to optimizing our Sentry usage and improving our overall web performance.</p>
+
+  </div><a class="u-url" href="/blog/optimizing-web-performance-by-reducing-bundlejs-file-size-in-the-heybooster-project/" hidden></a>
+</article>
+
+      </div>
+    </main></body>
+
+</html>

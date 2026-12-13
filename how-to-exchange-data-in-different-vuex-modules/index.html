@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>How to exchange data in different vuex modules | Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="How to exchange data in different vuex modules" />
+<meta property="og:locale" content="en" />
+<link rel="canonical" href="https://mustafadalga.github.io/blog/blog/how-to-exchange-data-in-different-vuex-modules/" />
+<meta property="og:url" content="https://mustafadalga.github.io/blog/blog/how-to-exchange-data-in-different-vuex-modules/" />
+<meta property="og:site_name" content="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2021-11-22T12:07:36+00:00" />
+<meta property="article:modified_time" content="2021-11-22T12:07:36+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="How to exchange data in different vuex modules" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2021-11-22T12:07:36+00:00","datePublished":"2021-11-22T12:07:36+00:00","headline":"How to exchange data in different vuex modules","mainEntityOfPage":{"@type":"WebPage","@id":"https://mustafadalga.github.io/blog/blog/how-to-exchange-data-in-different-vuex-modules/"},"url":"https://mustafadalga.github.io/blog/blog/how-to-exchange-data-in-different-vuex-modules/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://mustafadalga.github.io/blog/blog/feed.xml" title="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/blog/">Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">EN</a><a class="page-link" href="/blog/tr/">TR</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">How to exchange data in different vuex modules</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2021-11-22T12:07:36+00:00" itemprop="datePublished">Nov 22, 2021
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><img src="/blog/assets/images/2b8e3df5-9654-4183-b4af-b96ee20e9120.png" alt="Cover Image" /></p>
+
+<p>Our <a href="https://medium.com/heybooster/vuex-on-large-projects-how-to-structure-it-78c45c2b3f16">previous</a> article discussed the importance of using vuex modules in large projects.</p>
+
+<p>I will explain and show how we can exchange data between vuex modules in this blog post.</p>
+
+<p>In the course of using vuex modules, we may encounter situations such as the following:</p>
+
+<ul>
+  <li>
+    <p>Using a different module state in an action.</p>
+  </li>
+  <li>
+    <p>Using a different module mutation to mutate data for a different module within an action.</p>
+  </li>
+  <li>
+    <p>Using a different module state in a mutation.</p>
+  </li>
+  <li>
+    <p>Using a different module mutation in a mutation.</p>
+  </li>
+  <li>
+    <p>Using a different module state in a getters.</p>
+  </li>
+  <li>
+    <p>Using a different module getter in a getters.</p>
+  </li>
+</ul>
+
+<p>I will provide examples for each of the scenarios above.</p>
+
+<h3 id="using-different-module-state-in-anaction">Using different module state in an action</h3>
+
+<p>We use the <strong>addMovieBookmark</strong> action in the movies module when we want to add a movie to bookmark. We need the movieID and user email to add a movie to the bookmark. However, the user’s email address is storing in the <strong>auth</strong> module.</p>
+
+<p>For this reason, we need to access the auth module’s states. I will use rootState to access the email address in the auth module.</p>
+
+<p>We can access states in a different module with <strong>rootState</strong>.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="k">async</span> <span class="nf">addMovieBookmark</span><span class="p">({</span> <span class="nx">rootState</span><span class="p">,</span> <span class="nx">commit</span> <span class="p">},</span> <span class="nx">movieID</span><span class="p">)</span> <span class="p">{</span>
+            <span class="kd">const</span> <span class="nx">data</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="na">email</span><span class="p">:</span> <span class="nx">rootState</span><span class="p">.</span><span class="nx">auth</span><span class="p">.</span><span class="nx">user</span><span class="p">.</span><span class="nx">email</span><span class="p">,</span>
+            <span class="na">movieID</span><span class="p">:</span> <span class="nx">movieID</span>
+        <span class="p">}</span>
+
+        <span class="nx">axios</span><span class="p">.</span><span class="nf">post</span><span class="p">(</span><span class="dl">'</span><span class="s1">add-movie-bookmark</span><span class="dl">'</span><span class="p">,</span><span class="nx">data</span><span class="p">);</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="using-a-different-module-mutation-to-mutate-data-for-a-different-module-within-anaction">Using a different module mutation to mutate data for a different module within an action</h3>
+
+<p>We will show a warning message when the user encounters an error while adding a movie bookmark via the <strong>addMovieBookmark</strong> action in the movie module. We use the notifications module for information about errors and warnings.</p>
+
+<p>Therefore, we will use the <strong>setNotification</strong> mutation of the notification module to create a new notification.</p>
+
+<p>In the commit we added <strong><em>{ root: true }</em></strong> as a third argument to access the <strong>setNotification</strong> mutation in the notification module.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="k">async</span> <span class="nf">addMovieBookmark</span><span class="p">({</span> <span class="nx">rootState</span><span class="p">,</span> <span class="nx">commit</span> <span class="p">},</span> <span class="nx">movieID</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">try</span> <span class="p">{</span>
+            <span class="kd">const</span> <span class="nx">data</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="na">email</span><span class="p">:</span> <span class="nx">rootState</span><span class="p">.</span><span class="nx">auth</span><span class="p">.</span><span class="nx">user</span><span class="p">.</span><span class="nx">email</span><span class="p">,</span>
+                <span class="na">movieID</span><span class="p">:</span> <span class="nx">movieID</span>
+            <span class="p">}</span>
+
+           <span class="kd">const</span> <span class="nx">response</span><span class="o">=</span><span class="k">await</span> <span class="nx">axios</span><span class="p">.</span><span class="nf">post</span><span class="p">(</span><span class="dl">'</span><span class="s1">add-movie-bookmark</span><span class="dl">'</span><span class="p">,</span><span class="nx">data</span><span class="p">);</span>
+
+        <span class="p">}</span> <span class="k">catch </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span> <span class="p">{</span>
+
+            <span class="kd">const</span> <span class="nx">notification</span> <span class="o">=</span> <span class="dl">"</span><span class="s2">An error occurred during adding movie to bookmark.Please try again.</span><span class="dl">"</span><span class="p">;</span>
+            <span class="nf">commit</span><span class="p">(</span><span class="dl">"</span><span class="s2">notifications/setNotification</span><span class="dl">"</span><span class="p">,</span> <span class="nx">notification</span><span class="p">,</span> <span class="p">{</span> <span class="na">root</span><span class="p">:</span> <span class="kc">true</span> <span class="p">})</span>
+        <span class="p">}</span>
+    <span class="p">},</span>
+</code></pre></div></div>
+
+<h3 id="using-different-module-state-in-amutation">Using different module state in a mutation</h3>
+
+<p>When we use the <strong>addMovieBookmark</strong> action to add a movie to bookmark, we will also need to change the bookmarks status in vuex.</p>
+
+<p>We use the <strong>changeMovieBookmarkStatus</strong> mutation to change the bookmark status of the movie. We need to make sure that the email of the movie added to the bookmark is the same as the user email in order to change the bookmark status. Therefore, we must send the email address of the user to the changeMovieBookmarkStatus mutation.</p>
+
+<p>We sent the user’s email to the <strong>changeMovieBookmarkStatus</strong> mutation from auth module. We also sent the bookmark’s email address.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="k">async</span> <span class="nf">addMovieBookmark</span><span class="p">({</span> <span class="nx">rootState</span><span class="p">,</span> <span class="nx">commit</span> <span class="p">},</span> <span class="nx">movieID</span><span class="p">)</span> <span class="p">{</span>
+            <span class="kd">const</span> <span class="nx">data</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="na">email</span><span class="p">:</span> <span class="nx">rootState</span><span class="p">.</span><span class="nx">auth</span><span class="p">.</span><span class="nx">user</span><span class="p">.</span><span class="nx">email</span><span class="p">,</span>
+                <span class="na">movieID</span><span class="p">:</span> <span class="nx">movieID</span>
+            <span class="p">}</span>
+
+           <span class="kd">const</span> <span class="nx">response</span><span class="o">=</span><span class="k">await</span> <span class="nx">axios</span><span class="p">.</span><span class="nf">post</span><span class="p">(</span><span class="dl">'</span><span class="s1">add-movie-bookmark</span><span class="dl">'</span><span class="p">,</span><span class="nx">data</span><span class="p">);</span>
+           <span class="kd">const</span> <span class="nx">data</span><span class="o">=</span><span class="nx">response</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="nx">data</span>
+ 
+            <span class="nf">commit</span><span class="p">(</span><span class="dl">'</span><span class="s1">changeMovieBookmarkStatus</span><span class="dl">'</span><span class="p">,</span> <span class="p">{</span>
+                <span class="na">id</span><span class="p">:</span> <span class="nx">movieID</span><span class="p">,</span>
+                <span class="na">status</span><span class="p">:</span> <span class="nx">data</span><span class="p">.</span><span class="nx">status</span><span class="p">,</span>
+                <span class="na">bookmarkEmail</span><span class="p">:</span> <span class="nx">data</span><span class="p">.</span><span class="nx">email</span><span class="p">,</span>
+                <span class="na">userEmail</span><span class="p">:</span> <span class="nx">rootState</span><span class="p">.</span><span class="nx">auth</span><span class="p">.</span><span class="nx">user</span><span class="p">.</span><span class="nx">email</span><span class="p">,</span> 
+            <span class="p">});</span>
+
+    <span class="p">},</span>
+</code></pre></div></div>
+
+<p>As long as the bookmark email and the user email are equal, the <strong>changeMovieBookmarkStatus</strong> mutation will be performed.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">changeMovieBookmarkStatus</span><span class="p">:</span> <span class="p">(</span><span class="nx">state</span><span class="p">,</span> <span class="nx">data</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+
+    <span class="k">if </span><span class="p">(</span><span class="nx">data</span><span class="p">.</span><span class="nx">bookmarkEmail</span> <span class="o">!=</span> <span class="nx">data</span><span class="p">.</span><span class="nx">userEmail</span><span class="p">)</span> <span class="k">return</span><span class="p">;</span>
+
+    <span class="kd">const</span> <span class="nx">movieIndex</span> <span class="o">=</span> <span class="nx">state</span><span class="p">.</span><span class="nx">movies</span><span class="p">.</span><span class="nf">findIndex</span><span class="p">(</span><span class="nx">movie</span> <span class="o">=&gt;</span> <span class="nx">movie</span><span class="p">.</span><span class="nx">id</span> <span class="o">==</span> <span class="nx">data</span><span class="p">.</span><span class="nx">id</span><span class="p">);</span>
+    <span class="nx">state</span><span class="p">.</span><span class="nx">movies</span><span class="p">[</span><span class="nx">movieIndex</span><span class="p">].</span><span class="nx">bookmarkStatus</span> <span class="o">=</span> <span class="nx">data</span><span class="p">.</span><span class="nx">status</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="using-different-module-mutation-in-a-mutation">Using different module mutation in a mutation.</h3>
+
+<p>In the case of changing the bookmark status of a movie, if the movie’s email address and the user’s email address differ, we should not change the bookmark status and at the same time, we should show a warning message to the user.</p>
+
+<p>Therefore, we need to use the <strong>setNotification</strong> mutation of the notification module from within the changeMovieBookmarkStatus mutation.</p>
+
+<p>We will send the commit to <strong>changeMovieBookmarkStatus</strong> as an argument to access the setNotification mutation.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">async</span> <span class="nf">addMovieBookmark</span><span class="p">({</span> <span class="nx">rootState</span><span class="p">,</span> <span class="nx">commit</span> <span class="p">},</span> <span class="nx">movieID</span><span class="p">)</span> <span class="p">{</span>
+            <span class="kd">const</span> <span class="nx">data</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="na">email</span><span class="p">:</span> <span class="nx">rootState</span><span class="p">.</span><span class="nx">auth</span><span class="p">.</span><span class="nx">user</span><span class="p">.</span><span class="nx">email</span><span class="p">,</span>
+                <span class="na">movieID</span><span class="p">:</span> <span class="nx">movieID</span>
+            <span class="p">}</span>
+
+           <span class="kd">const</span> <span class="nx">response</span><span class="o">=</span><span class="k">await</span> <span class="nx">axios</span><span class="p">.</span><span class="nf">post</span><span class="p">(</span><span class="dl">'</span><span class="s1">add-movie-bookmark</span><span class="dl">'</span><span class="p">,</span><span class="nx">data</span><span class="p">);</span>
+           <span class="kd">const</span> <span class="nx">data</span><span class="o">=</span><span class="nx">response</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="nx">data</span>
+ 
+            <span class="nf">commit</span><span class="p">(</span><span class="dl">'</span><span class="s1">changeMovieBookmarkStatus</span><span class="dl">'</span><span class="p">,</span> <span class="p">{</span>
+                <span class="na">id</span><span class="p">:</span> <span class="nx">movieID</span><span class="p">,</span>
+                <span class="na">status</span><span class="p">:</span> <span class="nx">data</span><span class="p">.</span><span class="nx">status</span><span class="p">,</span>
+                <span class="na">bookmarkEmail</span><span class="p">:</span> <span class="nx">data</span><span class="p">.</span><span class="nx">email</span><span class="p">,</span>
+                <span class="na">userEmail</span><span class="p">:</span> <span class="nx">rootState</span><span class="p">.</span><span class="nx">auth</span><span class="p">.</span><span class="nx">user</span><span class="p">.</span><span class="nx">email</span><span class="p">,</span> 
+                <span class="na">commit</span><span class="p">:</span><span class="nx">commit</span>
+            <span class="p">});</span>
+    <span class="p">},</span>
+</code></pre></div></div>
+
+<p>We accessed the setNotification mutation using data.commit in the changeMovieBookmarkStatus mutation.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="nx">changeMovieBookmarkStatus</span><span class="p">:</span> <span class="p">(</span><span class="nx">state</span><span class="p">,</span> <span class="nx">data</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+     
+        <span class="k">if </span><span class="p">(</span><span class="nx">data</span><span class="p">.</span><span class="nx">bookmarkEmail</span> <span class="o">==</span> <span class="nx">data</span><span class="p">.</span><span class="nx">userEmail</span><span class="p">){</span>
+
+            <span class="kd">const</span> <span class="nx">movieIndex</span> <span class="o">=</span> <span class="nx">state</span><span class="p">.</span><span class="nx">movies</span><span class="p">.</span><span class="nf">findIndex</span><span class="p">(</span><span class="nx">movie</span> <span class="o">=&gt;</span> <span class="nx">movie</span><span class="p">.</span><span class="nx">id</span> <span class="o">==</span> <span class="nx">data</span><span class="p">.</span><span class="nx">id</span><span class="p">);</span>
+            <span class="nx">state</span><span class="p">.</span><span class="nx">movies</span><span class="p">[</span><span class="nx">movieIndex</span><span class="p">].</span><span class="nx">bookmarkStatus</span> <span class="o">=</span> <span class="nx">data</span><span class="p">.</span><span class="nx">status</span><span class="p">;</span>
+
+        <span class="p">}</span><span class="k">else</span><span class="p">{</span>
+
+            <span class="kd">const</span> <span class="nx">notification</span> <span class="o">=</span> <span class="dl">"</span><span class="s2">An error occurred during adding movie to bookmark.Please try again.</span><span class="dl">"</span><span class="p">;</span>
+            <span class="nx">data</span><span class="p">.</span><span class="nf">commit</span><span class="p">(</span><span class="dl">"</span><span class="s2">notifications/setNotification</span><span class="dl">"</span><span class="p">,</span> <span class="nx">notification</span><span class="p">,</span> <span class="p">{</span> <span class="na">root</span><span class="p">:</span> <span class="kc">true</span> <span class="p">})</span>
+
+        <span class="p">}</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="using-different-module-state-in-agetters">Using different module state in a getters.</h3>
+
+<p>We will need to add two more arguments to our getters method to use another module’s state: getters and rootState.</p>
+
+<p>As a result, we added the getters and rootState arguments, and we then received the user’s email address from the auth module using the rootState.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="nx">getBookmarkedMovies</span><span class="p">:</span> <span class="p">(</span><span class="nx">state</span><span class="p">,</span><span class="nx">getters</span><span class="p">,</span><span class="nx">rootState</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">email</span> <span class="o">=</span> <span class="nx">rootState</span><span class="p">.</span><span class="nx">auth</span><span class="p">.</span><span class="nx">user</span><span class="p">.</span><span class="nx">email</span>
+
+        <span class="k">return</span>  <span class="nx">state</span><span class="p">.</span><span class="nx">movies</span><span class="p">.</span><span class="nf">map</span><span class="p">(</span><span class="nx">movie</span> <span class="o">=&gt;</span> <span class="p">({</span> <span class="p">...</span><span class="nx">movie</span><span class="p">,</span> <span class="na">userEmail</span><span class="p">:</span> <span class="nx">email</span><span class="p">}))</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="using-different-module-getter-in-agetters">Using different module getter in a getters</h3>
+
+<p>We want to show user information and favorite movies in user’s profile. For this, we need to use the information from the movies and auth modules.</p>
+
+<p>We will need to add three more arguments to our getters method to use another module’s getter: getters, rootState and rootGetters</p>
+
+<p>As a result, we added the getters, rootState and rootGetters arguments, and we then received the bookmarked movies from the movies module using the rootGetters.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+    <span class="nx">getUserProfile</span><span class="p">:</span> <span class="p">(</span><span class="nx">state</span><span class="p">,</span> <span class="nx">getters</span><span class="p">,</span> <span class="nx">rootState</span><span class="p">,</span> <span class="nx">rootGetters</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+
+        <span class="kd">const</span> <span class="nx">favouriteMovies</span> <span class="o">=</span> <span class="nx">rootGetters</span><span class="p">[</span><span class="dl">'</span><span class="s1">movies/getBookmarkedMovies</span><span class="dl">'</span><span class="p">].</span><span class="nf">map</span><span class="p">(</span><span class="nx">movie</span> <span class="o">=&gt;</span> <span class="p">({</span>
+            <span class="na">id</span><span class="p">:</span> <span class="nx">movie</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span>
+            <span class="na">poster_path</span><span class="p">:</span> <span class="nx">movie</span><span class="p">.</span><span class="nx">poster_path</span>
+        <span class="p">}))</span>
+
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="p">...</span><span class="nx">state</span><span class="p">.</span><span class="nx">user</span><span class="p">,</span>
+            <span class="na">favouriteMovies</span><span class="p">:</span> <span class="nx">favouriteMovies</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>The sample project is on my <a href="https://github.com/mustafadalga/vuex-on-large-projects">github</a> account and the <a href="https://vuex-on-large-projects.netlify.app/">demo</a> is on netlify.</p>
+
+  </div><a class="u-url" href="/blog/how-to-exchange-data-in-different-vuex-modules/" hidden></a>
+</article>
+
+      </div>
+    </main></body>
+
+</html>

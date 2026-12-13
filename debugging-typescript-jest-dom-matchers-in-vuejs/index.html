@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Debugging TypeScript &amp; Jest-DOM Matchers in Vue.js | Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Debugging TypeScript &amp; Jest-DOM Matchers in Vue.js" />
+<meta property="og:locale" content="en" />
+<link rel="canonical" href="https://mustafadalga.github.io/blog/blog/debugging-typescript-jest-dom-matchers-in-vuejs/" />
+<meta property="og:url" content="https://mustafadalga.github.io/blog/blog/debugging-typescript-jest-dom-matchers-in-vuejs/" />
+<meta property="og:site_name" content="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-06-13T17:09:33+00:00" />
+<meta property="article:modified_time" content="2023-06-13T17:09:33+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Debugging TypeScript &amp; Jest-DOM Matchers in Vue.js" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2023-06-13T17:09:33+00:00","datePublished":"2023-06-13T17:09:33+00:00","headline":"Debugging TypeScript \u0026amp; Jest-DOM Matchers in Vue.js","mainEntityOfPage":{"@type":"WebPage","@id":"https://mustafadalga.github.io/blog/blog/debugging-typescript-jest-dom-matchers-in-vuejs/"},"url":"https://mustafadalga.github.io/blog/blog/debugging-typescript-jest-dom-matchers-in-vuejs/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://mustafadalga.github.io/blog/blog/feed.xml" title="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/blog/">Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">EN</a><a class="page-link" href="/blog/tr/">TR</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Debugging TypeScript &amp; Jest-DOM Matchers in Vue.js</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2023-06-13T17:09:33+00:00" itemprop="datePublished">Jun 13, 2023
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><img src="/blog/assets/images/b7fc26de-9066-4ac9-8cbc-3572dda3c421.png" alt="Cover Image" /></p>
+
+<p>One of the joys of modern web development is the seamless integration of various libraries and frameworks. However, every so often, you can run into hitches that send you down the rabbit hole of debugging. Today, I want to share a recent experience addressing a TypeScript configuration problem in a Vue.js project, which I hope will save someone else a headache or two.</p>
+
+<h3 id="the-problem">The Problem</h3>
+
+<p>Our project uses a robust tech stack including Vue.js, TypeScript, Vite, Vitest, and the Vue Testing Library. We also installed the <code class="language-plaintext highlighter-rouge">@testing-library/jest-dom</code> package to use jest-dom matchers with Vite and the Vue Testing Library.</p>
+
+<p>To configure jest-dom, we created a <code class="language-plaintext highlighter-rouge">jest-dom.setup.ts</code> file in the root directory:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="nx">matchers</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">@testing-library/jest-dom/matchers</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">expect</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">vitest</span><span class="dl">"</span><span class="p">;</span>
+<span class="nx">expect</span><span class="p">.</span><span class="nf">extend</span><span class="p">(</span><span class="nx">matchers</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>Despite the configuration, TypeScript kept throwing errors because it couldn’t find the jest-dom TypeScript matchers. Here are a few of the errors we received:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="o">-</span> <span class="nx">TS2339</span><span class="p">:</span> <span class="nx">Property</span> <span class="dl">'</span><span class="s1">toHaveTextContent</span><span class="dl">'</span> <span class="nx">does</span> <span class="nx">not</span> <span class="nx">exist</span> <span class="nx">on</span> <span class="kd">type</span> <span class="dl">'</span><span class="s1">Assertion </span><span class="dl">'</span><span class="p">.</span>
+<span class="o">-</span> <span class="nx">TS2339</span><span class="p">:</span> <span class="nx">Property</span> <span class="dl">'</span><span class="s1">toHaveAttribute</span><span class="dl">'</span> <span class="nx">does</span> <span class="nx">not</span> <span class="nx">exist</span> <span class="nx">on</span> <span class="kd">type</span> <span class="dl">'</span><span class="s1">Assertion </span><span class="dl">'</span><span class="p">.</span>
+<span class="o">-</span> <span class="nx">TS2339</span><span class="p">:</span> <span class="nx">Property</span> <span class="dl">'</span><span class="s1">toBeInTheDocument</span><span class="dl">'</span> <span class="nx">does</span> <span class="nx">not</span> <span class="nx">exist</span> <span class="nx">on</span> <span class="kd">type</span> <span class="dl">'</span><span class="s1">Assertion </span><span class="dl">'</span>
+<span class="o">-</span> <span class="nx">TS2339</span><span class="p">:</span> <span class="nx">Property</span> <span class="dl">'</span><span class="s1">toHaveClass</span><span class="dl">'</span> <span class="nx">does</span> <span class="nx">not</span> <span class="nx">exist</span> <span class="nx">on</span> <span class="kd">type</span> <span class="dl">'</span><span class="s1">Assertion </span><span class="dl">'</span><span class="p">.</span>
+</code></pre></div></div>
+
+<h3 id="the-journey">The Journey</h3>
+
+<p>We tried numerous solutions and explored many Stack Overflow threads. Finally, we found a solution that involved updating our TypeScript configuration files: <code class="language-plaintext highlighter-rouge">tsconfig.app.json</code> and <code class="language-plaintext highlighter-rouge">tsconfig.vitest.json</code>.</p>
+
+<p>Our <code class="language-plaintext highlighter-rouge">tsconfig.app.json</code> file was updated to include the types from jest-dom as shown below:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="dl">"</span><span class="s2">extends</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">@vue/tsconfig/tsconfig.web.json</span><span class="dl">"</span><span class="p">,</span>
+  <span class="dl">"</span><span class="s2">include</span><span class="dl">"</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">env.d.ts</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">src/**/*</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">src/**/*.vue</span><span class="dl">"</span><span class="p">],</span>
+  <span class="dl">"</span><span class="s2">exclude</span><span class="dl">"</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">src/**/__tests__/*</span><span class="dl">"</span><span class="p">],</span>
+  <span class="dl">"</span><span class="s2">compilerOptions</span><span class="dl">"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="dl">"</span><span class="s2">composite</span><span class="dl">"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">baseUrl</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">.</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">paths</span><span class="dl">"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="dl">"</span><span class="s2">@/*</span><span class="dl">"</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">./src/*</span><span class="dl">"</span><span class="p">]</span>
+    <span class="p">},</span>
+    <span class="dl">"</span><span class="s2">types</span><span class="dl">"</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">node</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">jsdom</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">@testing-library/jest-dom</span><span class="dl">"</span><span class="p">]</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>In the <code class="language-plaintext highlighter-rouge">compilerOptions</code> of <code class="language-plaintext highlighter-rouge">tsconfig.app.json</code>, we added “@testing-library/jest-dom” to the <code class="language-plaintext highlighter-rouge">types</code> array.</p>
+
+<p>Then, we also updated our <code class="language-plaintext highlighter-rouge">tsconfig.vitest.json</code> file to extend the <code class="language-plaintext highlighter-rouge">tsconfig.app.json</code> as follows:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="dl">"</span><span class="s2">extends</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">./tsconfig.app.json</span><span class="dl">"</span><span class="p">,</span>
+  <span class="dl">"</span><span class="s2">compilerOptions</span><span class="dl">"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="dl">"</span><span class="s2">composite</span><span class="dl">"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="the-solution">The Solution</h3>
+
+<p>The changes in the <code class="language-plaintext highlighter-rouge">tsconfig.app.json</code> and <code class="language-plaintext highlighter-rouge">tsconfig.vitest.json</code> files were the key to solving the problem. By including the jest-dom types in <code class="language-plaintext highlighter-rouge">tsconfig.app.json</code>, we were able to extend them in <code class="language-plaintext highlighter-rouge">tsconfig.vitest.json</code>. This allowed TypeScript to recognize the jest-dom matchers in our testing environment.</p>
+
+<h3 id="wrapping-up">Wrapping Up</h3>
+
+<p>While this solution might seem simple in hindsight, it took some time to put all the pieces together. Debugging is, after all, an art and an essential part of every developer’s journey.</p>
+
+<p>As we continue to build more complex projects using a variety of tools and libraries, understanding the nuts and bolts of these tools becomes ever more crucial. I hope this blog post sheds some light on the intriguing world of TypeScript configurations and assists someone out there facing a similar issue.</p>
+
+  </div><a class="u-url" href="/blog/debugging-typescript-jest-dom-matchers-in-vuejs/" hidden></a>
+</article>
+
+      </div>
+    </main></body>
+
+</html>

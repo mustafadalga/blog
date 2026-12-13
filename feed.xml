@@ -1,0 +1,654 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://mustafadalga.github.io/blog/blog/feed.xml" rel="self" type="application/atom+xml" /><link href="https://mustafadalga.github.io/blog/blog/" rel="alternate" type="text/html" /><updated>2026-12-13T16:05:39+00:00</updated><id>https://mustafadalga.github.io/blog/blog/feed.xml</id><title type="html">Mustafa Dalga - Frontend Performance &amp;amp; Modernization Specialist</title><entry xml:lang="en"><title type="html">Standard Inconsistencies and My Solution in the Front End Team</title><link href="https://mustafadalga.github.io/blog/blog/standard-inconsistencies-and-my-solution-in-the-front-end-team/" rel="alternate" type="text/html" title="Standard Inconsistencies and My Solution in the Front End Team" /><published>2024-11-28T19:59:22+00:00</published><updated>2024-11-28T19:59:22+00:00</updated><id>https://mustafadalga.github.io/blog/blog/standard-inconsistencies-and-my-solution-in-the-front-end-team</id><content type="html" xml:base="https://mustafadalga.github.io/blog/blog/standard-inconsistencies-and-my-solution-in-the-front-end-team/"><![CDATA[<p>As a Front End Developer, I want to share in this blog post how I established a common coding standard within the project and team, and the problems I encountered during this process.</p>
+
+<p><strong>Code Development and Standards</strong></p>
+
+<p>After developing our code, we always send it to code review with a pull request. However, I noticed that adhering to certain standards was a challenge in this process. I was trying to establish a standard way of writing in the project, but we encountered many issues such as the following:</p>
+
+<p>• <strong>Variable Naming:</strong> We were using camelCase, but some developers did not follow this standard.</p>
+
+<p>• <strong>Enum Naming:</strong> Enum names in legacy code were written in camelCase, while in the new code PascalCase was used. Finally, we decided to name enums and their properties using PascalCase.</p>
+
+<p>• <strong>Function Definition:</strong> We previously used arrow functions, but due to code order issues, we started using declaration functions. However, developers had difficulty transitioning to this new standard. For example, functions used in the onMounted hook were defined as arrow functions, which broke code order rules.</p>
+
+<p>• <strong>Vue.js Standards:</strong> With Vue.js 3, we started using the composition API and TypeScript. However, some developers were still working with the options API or defineComponent.</p>
+
+<p>• <strong>Vue.js Component Block Order:</strong> The code was being developed in the order of “script,” “template,” and “style.” Despite this, some developers still placed the template block at the top.</p>
+
+<p>• <strong>Props Naming:</strong> Props were generally written in camelCase, but in some cases, kebab-case was used.</p>
+
+<p><strong>Setting and Applying Standards</strong></p>
+
+<p>To address these issues, I prepared documentation outlining the standards and rules I defined, and shared it with the team. However, I realized that the documentation was not being read, and the standards were not being taken seriously. This caused me to give the same feedback repeatedly during code review processes.</p>
+
+<p><strong>Solution: Eslint, Prettier, and Lint-Staged</strong></p>
+
+<p>When I noticed that documentation was not effective enough, I took the following steps:</p>
+
+<p>1. <strong>Eslint Rules:</strong> I configured Eslint rules to align with the standards in the documentation.</p>
+
+<p>2. <strong>Code Formatting:</strong> I set up .editorconfig and .prettierrc files to address code formatting issues.</p>
+
+<p>3. <strong>Using Lint-Staged:</strong> Since it was not feasible to fix all the old code, I used the lint-staged tool to focus only on the changes being committed. This ensured that the development became more consistent.</p>
+
+<p><strong>Build and Demo Issues</strong></p>
+
+<p>Another frequent problem during code review and demo was that the code would fail to build. This was often due to TypeScript errors or non-functional unit tests, which were discovered only during deployment. In such cases, the code was sent back to in-progress, and we had to review it twice. To prevent this:</p>
+
+<p>• I configured the lint-staged tool to run unit tests and type checking before commits. This way, issues were identified and resolved before the commit stage.</p>
+
+<hr />
+
+<p>I have explained the issues we experienced as a Front End team and how I resolved them in general. The standards I shared here are completely tailored to our team’s needs. Different teams may need to determine their own standards.</p>
+
+<p>https://gist.github.com/mustafadalga/3b026306bae517c2d72ffa884185171c</p>]]></content><author><name></name></author><category term="front-end-development" /><category term="problem-solving" /><category term="team-management" /><category term="coding-standards" /><category term="codingstandards" /><summary type="html"><![CDATA[As a Front End Developer, I want to share in this blog post how I established a common coding standard within the project and team, and the problems I encountered during this process.]]></summary></entry><entry xml:lang="tr"><title type="html">Front End Takımındaki Standart Uyumsuzlukları ve Çözümüm</title><link href="https://mustafadalga.github.io/blog/blog/front-end-takimindaki-standart-uyumsuzluklari-ve-cozumum/" rel="alternate" type="text/html" title="Front End Takımındaki Standart Uyumsuzlukları ve Çözümüm" /><published>2024-11-19T22:00:00+00:00</published><updated>2024-11-19T22:00:00+00:00</updated><id>https://mustafadalga.github.io/blog/blog/front-end-takimindaki-standart-uyumsuzluklari-ve-cozumum</id><content type="html" xml:base="https://mustafadalga.github.io/blog/blog/front-end-takimindaki-standart-uyumsuzluklari-ve-cozumum/"><![CDATA[<p>Front End Developer olarak çalışırken projede ve takım içinde ortak bir yazma standardını nasıl belirlediğimi ve bu süreçte yaşadığım sorunları bu blog yazısında paylaşmak istiyorum.</p>
+
+<p><strong>Kod Geliştirme ve Standartlar</strong></p>
+
+<p>Kodlarımızı geliştirdikten sonra her zaman pull request ile code review’e gönderiyoruz. Ancak bu süreçte belli başlı standartlara uymakta zorlanıldığını fark ettim. Projede standart bir yazım dili oturtmaya çalışıyordum, ancak aşağıdaki gibi birçok sorunla karşılaştık:</p>
+
+<p>• <strong>Değişken İsimlendirme:</strong> CamelCase kullanıyorduk, fakat bazı geliştiriciler bu standarda uymuyordu.</p>
+
+<p>• <strong>Enum İsimlendirme:</strong> Legacy kodlarda enum isimleri camelCase ile yazılmıştı, yeni kodlarda ise PascalCase kullanılıyordu. Sonunda enum isimlendirme ve property’lerini PascalCase yapmaya karar verdik.</p>
+
+<p>• <strong>Fonksiyon Tanımlama:</strong> Daha önce arrow function kullanıyorduk, fakat hizalama sorunları nedeniyle declaration function kullanmaya başladık. Ancak geliştiriciler bu yeni standarda geçmekte zorlanıyordu. Örneğin, onMounted hook’unda kullanılan fonksiyonlar arrow olarak tanımlanıyordu ve hizalama kurallarını bozuyordu.</p>
+
+<p>• <strong>Vue.js Standartları:</strong> Vue.js 3 ile birlikte composition API ve TypeScript kullanmaya başladık. Ancak bazı geliştiriciler hala options API veya defineComponent ile çalışıyordu.</p>
+
+<p>• <strong>Vue componentleri Blok Sıralaması:</strong> Kodlar “script”, “template”, “style” sırasıyla geliştirilmeye başlanmıştı. Buna rağmen bazıları hala template bloğunu en üste koyuyordu.</p>
+
+<p>• <strong>Props İsimlendirme:</strong> Propslar genelde camelCase ile yazılıyordu, fakat bazı yerlerde kebab-case kullanılıyordu.</p>
+
+<p><strong>Standartların Belirlenmesi ve Uygulanması</strong></p>
+
+<p>Bu sorunları çözmek için, belirlediğim standartları ve kuralları içeren dokümantasyonlar hazırladım ve takımla paylaştım. Ancak, dokümantasyonların okunmadığını ve standartlara yeterince önem verilmediğini fark ettim. Bu, code review süreçlerinde sürekli aynı geri bildirimleri vermeme neden oluyordu.</p>
+
+<p><strong>Çözüm: Eslint, Prettier ve Lint-Staged</strong></p>
+
+<p>Dokümantasyonların yeterince etkili olmadığını fark edince şu adımları izledim:</p>
+
+<p>1. <strong>Eslint Kuralları:</strong> Dokümantasyondaki standartlara uygun olarak Eslint kurallarını yapılandırdım.</p>
+
+<p>2. <strong>Kod Formatlama:</strong> Kod formatlama sorunları için .editorconfig ve .prettierrc dosyalarını yapılandırdım.</p>
+
+<p>3. <strong>Lint-Staged Kullanımı:</strong> Eski kodların tamamını düzeltmek mümkün olmadığından, lint-staged aracını kullanarak sadece commitlenecek geliştirmelere odaklandım. Bu, geliştirmelerin daha tutarlı olmasını sağladı.</p>
+
+<p><strong>Build ve Demo Sorunları</strong></p>
+
+<p>Code review ve demo sırasında sıkça karşılaşılan bir başka sorun, kodların build olmamasıydı. Typescript hataları veya unit testlerin çalışmaması nedeniyle deployment sırasında hatalar fark ediliyordu. Bu durumda kod tekrar inprogress’e gönderiliyordu ve iki kere bakmak durumunda kalıyorduk. Bunun önüne geçmek için:</p>
+
+<p>• Lint-staged aracını, commit öncesinde unit test ve type checking yapacak şekilde yapılandırdım. Böylece, sorunlar daha commit aşamasında tespit edilip çözülüyordu.</p>
+
+<hr />
+
+<p>Front End takımı olarak yaşadığımız sorunları ve bunları nasıl çözdüğümü genel hatlarıyla anlattım. Burada paylaştığım standartlar tamamen takımımızın ihtiyaçlarına göre belirlenmiştir. Her ekibin kendi ihtiyaçlarına göre farklı standartlar belirlemesi gerekebilir.</p>
+
+<p><strong>Proje Yapılandırma dosyaları</strong></p>
+
+<p>https://gist.github.com/mustafadalga/3b026306bae517c2d72ffa884185171c</p>]]></content><author><name></name></author><category term="front-end-development" /><category term="problem-solving" /><category term="team-management" /><category term="coding-standards" /><category term="codingstandards" /><summary type="html"><![CDATA[Front End Developer olarak çalışırken projede ve takım içinde ortak bir yazma standardını nasıl belirlediğimi ve bu süreçte yaşadığım sorunları bu blog yazısında paylaşmak istiyorum.]]></summary></entry><entry xml:lang="en"><title type="html">Creating a Reusable Axios Wrapper: A Clean and Efficient Approach</title><link href="https://mustafadalga.github.io/blog/blog/creating-a-reusable-axios-wrapper-a-clean-and-efficient-approach/" rel="alternate" type="text/html" title="Creating a Reusable Axios Wrapper: A Clean and Efficient Approach" /><published>2024-05-18T08:25:15+00:00</published><updated>2024-05-18T08:25:15+00:00</updated><id>https://mustafadalga.github.io/blog/blog/creating-a-reusable-axios-wrapper-a-clean-and-efficient-approach</id><content type="html" xml:base="https://mustafadalga.github.io/blog/blog/creating-a-reusable-axios-wrapper-a-clean-and-efficient-approach/"><![CDATA[<p>In one of our projects, we use the axios library to make API requests to our backend REST endpoints. However, we need to add authorization headers to these API requests. After the user logs in, we store the JWT token received from the backend and send this token in the authorization header for each API request to ensure proper authentication.</p>
+
+<p>Initially, we were inefficiently adding the JWT token to the axios headers for every API request. Here’s a simple example of how it was done:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">export</span> <span class="kd">function</span> <span class="nf">useGetPosts</span><span class="p">()</span> <span class="p">{</span>
+  <span class="kd">const</span> <span class="nx">store</span> <span class="o">=</span> <span class="nf">useStore</span><span class="p">();</span>
+  <span class="kd">const</span> <span class="nx">apiURL</span> <span class="o">=</span> <span class="k">import</span><span class="p">.</span><span class="nx">meta</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">API_BASE_URL</span><span class="p">;</span>
+  <span class="kd">const</span> <span class="nx">jwt</span> <span class="o">=</span> <span class="nf">computed</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="nx">store</span><span class="p">.</span><span class="nx">getters</span><span class="p">.</span><span class="nx">getJWT</span><span class="p">);</span>
+
+  <span class="k">async</span> <span class="kd">function</span> <span class="nf">getPosts</span><span class="p">()</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">response</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">axios</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s2">`</span><span class="p">${</span><span class="nx">apiURL</span><span class="p">}</span><span class="s2">/posts`</span><span class="p">,</span> <span class="p">{</span>
+      <span class="na">headers</span><span class="p">:</span> <span class="p">{</span>
+        <span class="na">Authorization</span><span class="p">:</span> <span class="nx">jwt</span><span class="p">.</span><span class="nx">value</span><span class="p">,</span>
+      <span class="p">},</span>
+    <span class="p">});</span>
+    <span class="k">return</span> <span class="nx">response</span><span class="p">;</span>
+  <span class="p">}</span>
+
+  <span class="k">return</span> <span class="p">{</span>
+    <span class="nx">getPosts</span><span class="p">,</span>
+  <span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Additionally, since our project operates on a client basis, it is essential to synchronize the client’s information whenever it changes. Therefore, all pending API requests must be canceled when the client changes, as these requests are intended to load information for the previous client and are no longer needed. To cancel unnecessary network requests, we needed to add cancel tokens to each API request.</p>
+
+<p>When your MacBook goes into sleep mode, it cuts off the internet connection to save energy, causing network errors for background web applications. In our project, we have background processes that send periodic REST API requests to update data, but these API requests result in network errors when the MacBook enters sleep mode. To handle this issue, we needed to use axios response error interceptors to ignore the errors.</p>
+
+<p>Handling the above three cases for each API request would result in unnecessarily messy code. Therefore, I created an axios wrapper composable to provide a clean and reusable solution.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="p">{</span> <span class="nx">useStore</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">vuex</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">computed</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">vue</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">axios</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">axios</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="kd">type</span> <span class="p">{</span> <span class="nx">InternalAxiosRequestConfig</span><span class="p">,</span> <span class="nx">CancelTokenSource</span><span class="p">,</span> <span class="nx">AxiosInstance</span><span class="p">,</span> <span class="nx">AxiosError</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">axios</span><span class="dl">"</span><span class="p">;</span>
+
+<span class="kr">interface</span> <span class="nx">IExtendedAxiosError</span> <span class="kd">extends</span> <span class="nx">AxiosError</span> <span class="p">{</span>
+    <span class="nl">toJSON</span><span class="p">:</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="nb">Record</span><span class="o">&lt;</span><span class="kr">string</span><span class="p">,</span> <span class="nx">unknown</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="kd">function</span> <span class="nf">useAxios</span><span class="p">()</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">store</span> <span class="o">=</span> <span class="nf">useStore</span><span class="p">();</span>
+    <span class="kd">const</span> <span class="nx">jwt</span> <span class="o">=</span> <span class="nx">computed</span><span class="o">&lt;</span><span class="kr">string</span><span class="o">&gt;</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="nx">store</span><span class="p">.</span><span class="nx">getters</span><span class="p">.</span><span class="nx">getJWT</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="nx">axiosCancelToken</span> <span class="o">=</span> <span class="nx">computed</span><span class="o">&lt;</span><span class="nx">CancelTokenSource</span><span class="o">&gt;</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="nx">store</span><span class="p">.</span><span class="nx">getters</span><span class="p">.</span><span class="nx">getAxiosCancelToken</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="nx">axiosInstance</span><span class="p">:</span> <span class="nx">AxiosInstance</span> <span class="o">=</span> <span class="nx">axios</span><span class="p">.</span><span class="nf">create</span><span class="p">({</span>
+        <span class="na">baseURL</span><span class="p">:</span> <span class="nx">store</span><span class="p">.</span><span class="nx">getters</span><span class="p">.</span><span class="nx">getApiBaseUrl</span>
+    <span class="p">});</span>
+
+    <span class="nf">setup</span><span class="p">();</span>
+
+    <span class="kd">function</span> <span class="nf">setup</span><span class="p">()</span> <span class="p">{</span>
+        <span class="nx">axiosInstance</span><span class="p">.</span><span class="nx">interceptors</span><span class="p">.</span><span class="nx">request</span><span class="p">.</span><span class="nf">use</span><span class="p">(</span><span class="nx">onRequest</span><span class="p">,</span> <span class="p">(</span><span class="nx">error</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="nb">Promise</span><span class="p">.</span><span class="nf">reject</span><span class="p">(</span><span class="nx">error</span><span class="p">));</span>
+        <span class="nx">axiosInstance</span><span class="p">.</span><span class="nx">interceptors</span><span class="p">.</span><span class="nx">response</span><span class="p">.</span><span class="nf">use</span><span class="p">(</span><span class="nx">response</span> <span class="o">=&gt;</span> <span class="nx">response</span><span class="p">,</span> <span class="nx">onResponseError</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="kd">function</span> <span class="nf">onRequest</span><span class="p">(</span><span class="nx">config</span><span class="p">:</span> <span class="nx">InternalAxiosRequestConfig</span><span class="p">):</span> <span class="nx">InternalAxiosRequestConfig</span> <span class="p">{</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">config</span><span class="p">.</span><span class="nx">headers</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">config</span><span class="p">.</span><span class="nx">headers</span><span class="p">.</span><span class="nx">Authorization</span> <span class="o">=</span> <span class="nx">jwt</span><span class="p">.</span><span class="nx">value</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="nx">config</span><span class="p">.</span><span class="nx">cancelToken</span> <span class="o">=</span> <span class="nx">axiosCancelToken</span><span class="p">.</span><span class="nx">value</span><span class="p">.</span><span class="nx">token</span><span class="p">;</span>
+        <span class="k">return</span> <span class="nx">config</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="kd">function</span> <span class="nf">onResponseError</span><span class="p">(</span><span class="nx">error</span><span class="p">:</span> <span class="nx">IExtendedAxiosError</span><span class="p">):</span> <span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">AxiosError</span><span class="o">&gt;</span> <span class="o">|</span> <span class="kc">undefined</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">isNetworkError</span> <span class="o">=</span> <span class="nb">Object</span><span class="p">.</span><span class="nf">hasOwn</span><span class="p">(</span><span class="nx">error</span><span class="p">,</span> <span class="dl">"</span><span class="s2">toJSON</span><span class="dl">"</span><span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="nx">error</span><span class="p">.</span><span class="nf">toJSON</span><span class="p">().</span><span class="nx">message</span> <span class="o">==</span> <span class="dl">"</span><span class="s2">Network Error</span><span class="dl">"</span><span class="p">;</span>
+        <span class="k">return</span> <span class="nx">isNetworkError</span> <span class="p">?</span> <span class="kc">undefined</span> <span class="p">:</span> <span class="nb">Promise</span><span class="p">.</span><span class="nf">reject</span><span class="p">(</span><span class="nx">error</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="na">axios</span><span class="p">:</span> <span class="nx">axiosInstance</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Here’s the store where I keep and update the JWT, cancel token, and API URL:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="p">{</span> <span class="nx">createStore</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">vuex</span><span class="dl">'</span>
+<span class="k">import</span> <span class="nx">axios</span><span class="p">,</span> <span class="p">{</span> <span class="kd">type</span> <span class="nx">CancelTokenSource</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">axios</span><span class="dl">"</span>
+
+
+<span class="k">export</span> <span class="kr">interface</span> <span class="nx">State</span> <span class="p">{</span>
+    <span class="nl">axiosCancelToken</span><span class="p">:</span> <span class="nx">CancelTokenSource</span><span class="p">,</span>
+    <span class="nx">jwt</span><span class="p">:</span> <span class="kr">string</span> <span class="o">|</span> <span class="kc">null</span><span class="p">,</span>
+    <span class="nx">apiURL</span><span class="p">:</span> <span class="kr">string</span><span class="p">,</span>
+    <span class="nx">activeClient</span><span class="p">:</span> <span class="kr">string</span> <span class="o">|</span> <span class="kc">null</span>
+<span class="p">}</span>
+
+<span class="kd">const</span> <span class="nx">store</span> <span class="o">=</span> <span class="nx">createStore</span><span class="o">&lt;</span><span class="nx">State</span><span class="o">&gt;</span><span class="p">({</span>
+    <span class="na">state</span><span class="p">:</span> <span class="p">{</span>
+        <span class="na">axiosCancelToken</span><span class="p">:</span> <span class="nx">axios</span><span class="p">.</span><span class="nx">CancelToken</span><span class="p">.</span><span class="nf">source</span><span class="p">(),</span>
+        <span class="na">jwt</span><span class="p">:</span> <span class="kc">null</span><span class="p">,</span>
+        <span class="na">apiURL</span><span class="p">:</span> <span class="k">import</span><span class="p">.</span><span class="nx">meta</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">API_BASE_URL</span><span class="p">,</span>
+        <span class="na">activeClient</span><span class="p">:</span> <span class="kc">null</span>
+    <span class="p">},</span>
+    <span class="na">getters</span><span class="p">:</span> <span class="p">{</span>
+        <span class="nf">getJWT</span><span class="p">(</span><span class="nx">state</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="nx">state</span><span class="p">.</span><span class="nx">jwt</span>
+        <span class="p">},</span>
+        <span class="nf">getAxiosCancelToken</span><span class="p">(</span><span class="nx">state</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="nx">state</span><span class="p">.</span><span class="nx">axiosCancelToken</span>
+        <span class="p">},</span>
+        <span class="nf">getApiURL</span><span class="p">(</span><span class="nx">state</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="nx">state</span><span class="p">.</span><span class="nx">apiURL</span>
+        <span class="p">},</span>
+        <span class="nf">getActiveclient</span><span class="p">(</span><span class="nx">state</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="nx">state</span><span class="p">.</span><span class="nx">activeClient</span>
+        <span class="p">}</span>
+    <span class="p">},</span>
+    <span class="na">mutations</span><span class="p">:</span> <span class="p">{</span>
+        <span class="nf">setJWT</span><span class="p">(</span><span class="nx">state</span><span class="p">,</span> <span class="nx">jwt</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">state</span><span class="p">.</span><span class="nx">jwt</span> <span class="o">=</span> <span class="nx">jwt</span>
+        <span class="p">},</span>
+        <span class="nf">setAxiosCancelToken</span><span class="p">(</span><span class="nx">state</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">state</span><span class="p">.</span><span class="nx">axiosCancelToken</span> <span class="o">=</span> <span class="nx">axios</span><span class="p">.</span><span class="nx">CancelToken</span><span class="p">.</span><span class="nf">source</span><span class="p">()</span>
+        <span class="p">},</span>
+        <span class="nf">cancelAxiosCancelToken</span><span class="p">(</span><span class="nx">state</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">state</span><span class="p">.</span><span class="nx">axiosCancelToken</span><span class="p">.</span><span class="nf">cancel</span><span class="p">();</span>
+        <span class="p">},</span>
+        <span class="nf">setActiveClient</span><span class="p">(</span><span class="nx">state</span><span class="p">,</span> <span class="nx">activeClient</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">state</span><span class="p">.</span><span class="nx">activeClient</span> <span class="o">=</span> <span class="nx">activeClient</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">})</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="nx">store</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p>Here’s a simple usage example:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="o">&lt;</span><span class="nx">script</span> <span class="nx">setup</span> <span class="nx">lang</span><span class="o">=</span><span class="dl">"</span><span class="s2">ts</span><span class="dl">"</span><span class="o">&gt;</span>
+<span class="k">import</span> <span class="nx">useAxios</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">@/composables/useAxios</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">useStore</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">vuex</span><span class="dl">"</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="p">{</span> <span class="nx">axios</span> <span class="p">}</span> <span class="o">=</span> <span class="nf">useAxios</span><span class="p">();</span>
+<span class="nf">getUsers</span><span class="p">();</span>
+
+<span class="k">async</span> <span class="kd">function</span> <span class="nf">getUsers</span><span class="p">()</span> <span class="p">{</span>
+  <span class="kd">const</span> <span class="nx">response</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">axios</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="dl">"</span><span class="s2">https://reqres.in/api/users?delay=3</span><span class="dl">"</span><span class="p">);</span>
+  <span class="c1">//...</span>
+<span class="p">}</span>
+<span class="o">&lt;</span><span class="sr">/script</span><span class="err">&gt;
+</span></code></pre></div></div>
+
+<p>You can check out the full example in this repo: <a href="https://github.com/mustafadalga/vue-playground/tree/26.use-axios">GitHub Repo Link</a> and the demo here: <a href="https://guileless-dieffenbachia-3e85e5.netlify.app/">Demo Link</a>.</p>]]></content><author><name></name></author><category term="vuejs" /><category term="frontend-development" /><category term="axios-interceptor" /><category term="axios" /><category term="axios-https-request" /><summary type="html"><![CDATA[In one of our projects, we use the axios library to make API requests to our backend REST endpoints. However, we need to add authorization headers to these API requests. After the user logs in, we store the JWT token received from the backend and send this token in the authorization header for each API request to ensure proper authentication.]]></summary></entry><entry xml:lang="en"><title type="html">Integration of Playwright End-to-End Tests with GitLab CI/CD and AWS Amplify</title><link href="https://mustafadalga.github.io/blog/blog/integration-of-playwright-end-to-end-tests-with-gitlab-cicd-and-aws-amplify/" rel="alternate" type="text/html" title="Integration of Playwright End-to-End Tests with GitLab CI/CD and AWS Amplify" /><published>2023-12-01T20:34:50+00:00</published><updated>2023-12-01T20:34:50+00:00</updated><id>https://mustafadalga.github.io/blog/blog/integration-of-playwright-end-to-end-tests-with-gitlab-cicd-and-aws-amplify</id><content type="html" xml:base="https://mustafadalga.github.io/blog/blog/integration-of-playwright-end-to-end-tests-with-gitlab-cicd-and-aws-amplify/"><![CDATA[<p><img src="/blog/assets/images/a8c35628-c69d-4431-8c74-a2c142190696.png" alt="Cover Image" /></p>
+
+<p>We deploy our Next.js project using AWS Amplify and have successfully managed to run unit tests by configuring the Amplify build through <code class="language-plaintext highlighter-rouge">amplify.yml</code>. However, for our project’s end-to-end testing needs, we preferred the Playwright framework. Playwright suits our purposes better, but unfortunately, Amplify does not directly support Playwright’s end-to-end tests.</p>
+
+<p><strong>Encountered Challenges and Alternative Solutions</strong></p>
+
+<p>Initially, my attempts to run Playwright tests on Amplify were unsuccessful. Subsequently, I explored using Vercel, integrating it with GitLab CI/CD. This, however, did not yield the expected results, and we faced several pipeline challenges. Additionally, Vercel’s pricing model was not compatible with our budget. My experiences and the challenges encountered during this phase were shared in this discussion: <a href="https://github.com/orgs/vercel/discussions/4780">GitHub Discussion</a>.</p>
+
+<p><strong>Resolving with GitLab CI/CD</strong></p>
+
+<p>Ultimately, we opted for GitLab CI/CD as an alternate approach to execute end-to-end tests. Our DevOps team configured a machine on AWS and integrated it with a GitLab runner. We successfully executed the tests by utilizing the .gitlab-ci.yml file that we had configured.</p>
+
+<p><strong>Automated Deployment and Webhook Integration</strong></p>
+
+<p>In our workflow, each time we push a commit, Amplify typically kicks off an automatic redeployment process. However, to integrate our end-to-end tests effectively, we modified this setup for both our staging and production environments. We turned off the automatic deployment feature to first run and validate our end-to-end tests. For managing deployments post-testing, we set up two webhooks in Amplify, one for each environment. Once the end-to-end tests pass, we manually trigger the deployment using curl commands that interact with these webhooks, allowing us to deploy to the respective environments only after ensuring everything is in order.</p>
+
+<p><strong>GitLab CI/CD Configuration</strong></p>
+
+<p>We configured the end-to-end tests to run only in the staging and production environments. For a dynamic setup, we assigned different base URLs based on branches. Additionally, we utilized Amplify webhook URLs, setting them in GitLab’s environment variables.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">default</span><span class="p">:</span>
+  <span class="nx">image</span><span class="p">:</span> <span class="nx">node</span><span class="p">:</span><span class="mi">18</span>
+
+<span class="nx">stages</span><span class="p">:</span>
+  <span class="o">-</span> <span class="nx">test</span>
+  <span class="o">-</span> <span class="nx">trigger_deployment</span>
+
+<span class="nx">cache</span><span class="p">:</span>
+  <span class="nx">key</span><span class="p">:</span>
+    <span class="nx">files</span><span class="p">:</span>
+      <span class="o">-</span> <span class="kr">package</span><span class="o">-</span><span class="nx">lock</span><span class="p">.</span><span class="nx">json</span>
+      <span class="o">-</span> <span class="kr">package</span><span class="p">.</span><span class="nx">json</span>
+  <span class="nx">paths</span><span class="p">:</span>
+    <span class="o">-</span> <span class="nx">node_modules</span><span class="o">/</span>
+
+<span class="nx">test_e2e</span><span class="p">:</span>
+  <span class="nx">stage</span><span class="p">:</span> <span class="nx">test</span>
+  <span class="nx">image</span><span class="p">:</span> <span class="nx">mcr</span><span class="p">.</span><span class="nx">microsoft</span><span class="p">.</span><span class="nx">com</span><span class="o">/</span><span class="nx">playwright</span><span class="p">:</span><span class="nx">v1</span><span class="p">.</span><span class="mf">39.0</span><span class="o">-</span><span class="nx">jammy</span>
+  <span class="nx">script</span><span class="p">:</span>
+    <span class="o">-</span> <span class="nx">npm</span> <span class="nx">ci</span>
+    <span class="o">-</span> <span class="nx">npm</span> <span class="nx">run</span> <span class="nx">test</span><span class="p">:</span><span class="nx">e2e</span>
+  <span class="nx">rules</span><span class="p">:</span>
+    <span class="o">-</span> <span class="k">if</span><span class="p">:</span> <span class="dl">'</span><span class="s1">$CI_COMMIT_BRANCH == "main"</span><span class="dl">'</span>
+      <span class="nx">variables</span><span class="p">:</span>
+        <span class="nx">APP_BASE_URL</span><span class="p">:</span> <span class="dl">"</span><span class="s2">https://example.com/</span><span class="dl">"</span>
+    <span class="o">-</span> <span class="k">if</span><span class="p">:</span> <span class="dl">'</span><span class="s1">$CI_COMMIT_BRANCH == "staging"</span><span class="dl">'</span>
+      <span class="nx">variables</span><span class="p">:</span>
+        <span class="nx">APP_BASE_URL</span><span class="p">:</span> <span class="dl">"</span><span class="s2">https://staging.example.com/</span><span class="dl">"</span>
+
+
+<span class="nx">trigger_deployment</span><span class="p">:</span>
+  <span class="nx">stage</span><span class="p">:</span> <span class="nx">trigger_deployment</span>
+  <span class="nx">script</span><span class="p">:</span>
+    <span class="o">-</span> <span class="o">|</span>
+      <span class="k">if</span> <span class="p">[</span> <span class="dl">"</span><span class="s2">$CI_COMMIT_BRANCH</span><span class="dl">"</span> <span class="o">=</span> <span class="dl">"</span><span class="s2">main</span><span class="dl">"</span> <span class="p">];</span> <span class="nx">then</span>
+        <span class="nx">curl</span> <span class="o">-</span><span class="nx">X</span> <span class="nx">POST</span> <span class="o">-</span><span class="nx">d</span> <span class="p">{}</span> <span class="nx">$AMPLIFY_PRODUCTION_WEBHOOK_URL</span> <span class="o">-</span><span class="nx">H</span> <span class="dl">"</span><span class="s2">Content-Type:application/json</span><span class="dl">"</span>
+      <span class="nx">fi</span>
+    <span class="o">-</span> <span class="o">|</span>
+      <span class="k">if</span> <span class="p">[</span> <span class="dl">"</span><span class="s2">$CI_COMMIT_BRANCH</span><span class="dl">"</span> <span class="o">=</span> <span class="dl">"</span><span class="s2">staging</span><span class="dl">"</span> <span class="p">];</span> <span class="nx">then</span>
+        <span class="nx">curl</span> <span class="o">-</span><span class="nx">X</span> <span class="nx">POST</span> <span class="o">-</span><span class="nx">d</span> <span class="p">{}</span> <span class="nx">$AMPLIFY_STAGING_WEBHOOK_URL</span> <span class="o">-</span><span class="nx">H</span> <span class="dl">"</span><span class="s2">Content-Type:application/json</span><span class="dl">"</span>
+      <span class="nx">fi</span>
+  <span class="nx">rules</span><span class="p">:</span>
+    <span class="o">-</span> <span class="k">if</span><span class="p">:</span> <span class="dl">'</span><span class="s1">$CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "main"</span><span class="dl">'</span>
+  <span class="nx">when</span><span class="p">:</span> <span class="nx">on_success</span>
+</code></pre></div></div>]]></content><author><name></name></author><category term="unit-testing" /><category term="e2etesting" /><category term="quality-assurance" /><category term="gitlab-ci" /><category term="playwright" /><category term="awsamplify" /><category term="end-to-end-test" /><summary type="html"><![CDATA[]]></summary></entry><entry xml:lang="en"><title type="html">Solving Next.js Caching Issues on AWS Amplify</title><link href="https://mustafadalga.github.io/blog/blog/solving-nextjs-caching-issues-on-aws-amplify/" rel="alternate" type="text/html" title="Solving Next.js Caching Issues on AWS Amplify" /><published>2023-10-24T10:15:31+00:00</published><updated>2023-10-24T10:15:31+00:00</updated><id>https://mustafadalga.github.io/blog/blog/solving-nextjs-caching-issues-on-aws-amplify</id><content type="html" xml:base="https://mustafadalga.github.io/blog/blog/solving-nextjs-caching-issues-on-aws-amplify/"><![CDATA[<p>Developing with Next.js and deploying on AWS Amplify offers many advantages, but we encountered a significant hurdle: caching issues. Despite updates, users kept seeing outdated content, thanks to stubborn caching. Our journey to resolve this led us down several paths before finding success.</p>
+
+<p><strong>Initial Attempt to Break the Cache</strong></p>
+
+<p>We tried leveraging Next.js features, setting ‘force-dynamic’ and ‘revalidate’ options, hoping to invalidate old caches:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">const</span> <span class="nx">dynamic</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">force-dynamic</span><span class="dl">'</span><span class="p">;</span>
+<span class="kd">const</span> <span class="nx">revalidate</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p>This didn’t yield the results we expected; users still encountered old content post-deployment.</p>
+
+<p><strong>The Winning Move: Custom Headers</strong></p>
+
+<p>Our breakthrough came when we decided to take control of caching behavior with AWS Amplify’s custom headers. We added a ‘no-store’ directive, ensuring browsers wouldn’t cache our pages:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">customHeaders</span><span class="p">:</span>
+  <span class="o">-</span> <span class="nx">pattern</span><span class="p">:</span> <span class="dl">'</span><span class="s1">**/*</span><span class="dl">'</span>
+    <span class="nx">headers</span><span class="p">:</span>
+      <span class="o">-</span> <span class="nx">key</span><span class="p">:</span> <span class="nx">Cache</span><span class="o">-</span><span class="nx">Control</span>
+        <span class="nx">value</span><span class="p">:</span> <span class="nx">no</span><span class="o">-</span><span class="nx">store</span>
+</code></pre></div></div>
+
+<p>Success! This adjustment finally allowed users to see the most recent content after each deployment, resolving our stale content dilemma.</p>
+
+<hr />
+
+<h3 id="in-conclusion"><strong>In Conclusion</strong></h3>
+
+<p>This experience was a reminder: that understanding the intricacies of our tools is crucial. While we sacrificed some performance benefits by disabling caching, the trade-off ensured our content stayed fresh. Sometimes, solutions require thinking outside of the conventional scope and tweaking configurations creatively.</p>]]></content><author><name></name></author><category term="web-performance" /><category term="frontend-development" /><category term="nextjs" /><category term="amplify" /><category term="nextjs-13" /><summary type="html"><![CDATA[Developing with Next.js and deploying on AWS Amplify offers many advantages, but we encountered a significant hurdle: caching issues. Despite updates, users kept seeing outdated content, thanks to stubborn caching. Our journey to resolve this led us down several paths before finding success.]]></summary></entry><entry xml:lang="en"><title type="html">Handling Dynamic Routes in Next.js with AWS Amplify</title><link href="https://mustafadalga.github.io/blog/blog/handling-dynamic-routes-in-nextjs-with-aws-amplify/" rel="alternate" type="text/html" title="Handling Dynamic Routes in Next.js with AWS Amplify" /><published>2023-09-21T15:22:15+00:00</published><updated>2023-09-21T15:22:15+00:00</updated><id>https://mustafadalga.github.io/blog/blog/handling-dynamic-routes-in-nextjs-with-aws-amplify</id><content type="html" xml:base="https://mustafadalga.github.io/blog/blog/handling-dynamic-routes-in-nextjs-with-aws-amplify/"><![CDATA[<p><img src="/blog/assets/images/d4049a71-ef94-4b56-ac4e-a79e2f625755.png" alt="Cover Image" /></p>
+
+<p>I recently encountered an interesting challenge while working on a Next.js project. I had developed a feature using dynamic routes, and while it functioned flawlessly in my local environment and on Vercel, deploying the same on AWS Amplify resulted in a persistent “Internal Server Error”. This got me wondering if Amplify inherently had issues with Next.js dynamic routes.</p>
+
+<h3 id="the-problem"><strong>The Problem</strong></h3>
+
+<p>When attempting to access the dynamic route <a href="https://dynamic-routes-on-amplify.d5xhiu5ptui07.amplifyapp.com/post/edit/1"><code class="language-plaintext highlighter-rouge">https://dynamic-routes-on-amplify.d5xhiu5ptui07.amplifyapp.com/post/edit/1</code></a>, AWS Amplify would return an “Internal Server Error”.</p>
+
+<h3 id="exploring-solutions"><strong>Exploring Solutions</strong></h3>
+
+<p>To resolve this issue, I tried different strategies:</p>
+
+<p><strong>Server-Side Rendering (SSR) with Dynamic Routes</strong>: In this approach, I fetched the post data on the server side using the dynamic route’s parameter.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// SSR URL Schema:/post/edit/${id}</span>
+<span class="k">import</span> <span class="nx">axios</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">axios</span><span class="dl">"</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">fetchPost</span> <span class="o">=</span> <span class="k">async </span><span class="p">(</span><span class="nx">id</span><span class="p">:</span> <span class="kr">string</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="p">...</span> <span class="p">};</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="k">async</span> <span class="kd">function</span> <span class="nf">Page</span><span class="p">({</span> <span class="na">params</span><span class="p">:</span> <span class="p">{</span> <span class="nx">id</span> <span class="p">}</span> <span class="p">})</span> <span class="p">{</span> <span class="p">...</span> <span class="p">}</span>
+</code></pre></div></div>
+
+<p><strong>Client-Side Rendering (CSR) with Dynamic Routes</strong>: I then tried fetching the post data on the client side after the page had loaded.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// CSR URL Schema:/post/edit/${id}</span>
+
+<span class="dl">"</span><span class="s2">use client</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">axios</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">axios</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">useEffect</span><span class="p">,</span> <span class="nx">useState</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">react</span><span class="dl">"</span><span class="p">;</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="kd">function</span> <span class="nf">Page</span><span class="p">({</span> <span class="na">params</span><span class="p">:</span> <span class="p">{</span> <span class="nx">id</span> <span class="p">}</span> <span class="p">})</span> <span class="p">{</span> <span class="p">...</span> <span class="p">}</span>
+</code></pre></div></div>
+
+<ol>
+  <li><strong>Dynamic Route Using Search Params</strong>: As a variation, I also tried fetching the post data on the server side using a query string.</li>
+</ol>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// SSR URL Schema:/post/edit?id=${id}</span>
+<span class="k">import</span> <span class="nx">axios</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">axios</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">redirect</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">next/navigation</span><span class="dl">"</span><span class="p">;</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="k">async</span> <span class="kd">function</span> <span class="nf">Page</span><span class="p">({</span> <span class="nx">searchParams</span> <span class="p">})</span> <span class="p">{</span> <span class="p">...</span> <span class="p">}</span>
+</code></pre></div></div>
+
+<p>Unfortunately, none of the above solutions resolved the issue on Amplify.</p>
+
+<h3 id="the-workaround"><strong>The Workaround</strong></h3>
+
+<p>After multiple attempts, I finally landed on a workaround that used static routes with query search parameters on the client side.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// CSR URL Schema:/post/edit?id=id</span>
+<span class="dl">"</span><span class="s2">use client</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">axios</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">axios</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">useEffect</span><span class="p">,</span> <span class="nx">useState</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">react</span><span class="dl">"</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">redirect</span><span class="p">,</span> <span class="nx">useSearchParams</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">next/navigation</span><span class="dl">"</span><span class="p">;</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="kd">function</span> <span class="nf">Page</span><span class="p">()</span> <span class="p">{</span> <span class="p">...</span> <span class="p">}</span>
+</code></pre></div></div>
+
+<p>Instead of relying on dynamic routes, this approach uses a static route and fetches the post data based on the <code class="language-plaintext highlighter-rouge">id</code> provided as a query parameter. This solution worked seamlessly on Amplify.</p>
+
+<h3 id="visualizing-the-issue-and-solution"><strong>Visualizing the Issue and Solution</strong></h3>
+
+<p>For clarity, here’s a visualization of the routes I tried and their outcomes:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nx">posts</span><span class="p">.</span><span class="nf">map</span><span class="p">((</span><span class="nx">post</span><span class="p">:</span> <span class="nx">Post</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">(</span>
+    <span class="o">&lt;&gt;</span>
+        <span class="o">&lt;</span><span class="nx">Link</span> <span class="nx">key</span><span class="o">=</span><span class="p">{</span><span class="nx">post</span><span class="p">.</span><span class="nx">id</span><span class="p">}</span> <span class="nx">href</span><span class="o">=</span><span class="p">{</span><span class="s2">`/post/edit/</span><span class="p">${</span><span class="nx">post</span><span class="p">.</span><span class="nx">id</span><span class="p">}</span><span class="s2">`</span><span class="p">}</span><span class="o">&gt;</span>
+            <span class="nx">V1</span> <span class="nx">SSR</span> <span class="nx">URL</span> <span class="nx">Schema</span><span class="p">:</span><span class="o">/</span><span class="nx">post</span><span class="o">/</span><span class="nx">edit</span><span class="o">/</span><span class="nx">id</span> <span class="o">-</span> <span class="o">&lt;</span><span class="nx">span</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">text-red-600</span><span class="dl">"</span><span class="o">&gt;</span><span class="nx">Doesn</span><span class="dl">'</span><span class="s1">t work!&lt;/span&gt;
+        &lt;/Link&gt;
+        &lt;Link key={post.id} href={`/post-v2/edit/${post.id}`}&gt;
+            V2 CSR URL Schema:/post/edit/id - &lt;span className="text-red-600"&gt;Doesn</span><span class="dl">'</span><span class="nx">t</span> <span class="nx">work</span><span class="o">!&lt;</span><span class="sr">/span</span><span class="err">&gt;
+</span>        <span class="o">&lt;</span><span class="sr">/Link</span><span class="err">&gt;
+</span>        <span class="o">&lt;</span><span class="nx">Link</span> <span class="nx">key</span><span class="o">=</span><span class="p">{</span><span class="nx">post</span><span class="p">.</span><span class="nx">id</span><span class="p">}</span> <span class="nx">href</span><span class="o">=</span><span class="p">{</span><span class="s2">`/post-v3/edit?id=</span><span class="p">${</span><span class="nx">post</span><span class="p">.</span><span class="nx">id</span><span class="p">}</span><span class="s2">`</span><span class="p">}</span><span class="o">&gt;</span>
+            <span class="nx">V3</span> <span class="nx">CSR</span> <span class="nx">URL</span> <span class="nx">Schema</span><span class="p">:</span><span class="o">/</span><span class="nx">post</span><span class="o">/</span><span class="nx">edit</span><span class="p">?</span><span class="nx">id</span><span class="o">=</span><span class="nx">id</span> <span class="o">-</span> <span class="o">&lt;</span><span class="nx">span</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">text-lime-600</span><span class="dl">"</span><span class="o">&gt;</span><span class="nx">Working</span><span class="o">!&lt;</span><span class="sr">/span</span><span class="err">&gt;
+</span>        <span class="o">&lt;</span><span class="sr">/Link</span><span class="err">&gt;
+</span>        <span class="o">&lt;</span><span class="nx">Link</span> <span class="nx">key</span><span class="o">=</span><span class="p">{</span><span class="nx">post</span><span class="p">.</span><span class="nx">id</span><span class="p">}</span> <span class="nx">href</span><span class="o">=</span><span class="p">{</span><span class="s2">`/post-v4/edit?id=</span><span class="p">${</span><span class="nx">post</span><span class="p">.</span><span class="nx">id</span><span class="p">}</span><span class="s2">`</span><span class="p">}</span><span class="o">&gt;</span>
+            <span class="nx">V4</span> <span class="nx">SSR</span> <span class="nx">URL</span> <span class="nx">Schema</span><span class="p">:</span><span class="sr">/post/</span><span class="nx">edit</span><span class="p">?</span><span class="nx">id</span><span class="o">=</span><span class="nx">id</span> <span class="o">-</span> <span class="o">&lt;</span><span class="nx">span</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">text-red-600</span><span class="dl">"</span><span class="o">&gt;</span><span class="nx">Doesn</span><span class="dl">'</span><span class="s1">t work!&lt;/span&gt;
+        &lt;/Link&gt;
+    &lt;/&gt;
+))}
+</span></code></pre></div></div>
+
+<h3 id="conclusion"><strong>Conclusion</strong></h3>
+
+<p>While AWS Amplify is a powerful platform for hosting and deploying web applications, it’s crucial to be aware of its nuances, especially when working with frameworks like Next.js. If you ever face similar challenges with dynamic routes or any other feature, remember to experiment with different rendering methods and always keep an eye out for workarounds. After all, problem-solving is at the heart of engineering!</p>
+
+<p>Demo : <a href="https://github.com/mustafadalga/nextjs-playground/tree/dynamic-routes-on-amplify">https://github.com/mustafadalga/nextjs-playground/tree/dynamic-routes-on-amplify</a></p>
+
+<p>Repository : <a href="https://github.com/mustafadalga/nextjs-playground/tree/dynamic-routes-on-amplify">https://github.com/mustafadalga/nextjs-playground/tree/dynamic-routes-on-amplify</a></p>]]></content><author><name></name></author><category term="reactjs" /><category term="nextjs" /><category term="dynamic-routing" /><category term="vercel" /><category term="awsamplify" /><summary type="html"><![CDATA[]]></summary></entry><entry xml:lang="en"><title type="html">Solving the Nested Object Change Detection Issue with useMemo in React</title><link href="https://mustafadalga.github.io/blog/blog/solving-the-nested-object-change-detection-issue-with-usememo-in-react/" rel="alternate" type="text/html" title="Solving the Nested Object Change Detection Issue with useMemo in React" /><published>2023-09-18T12:25:16+00:00</published><updated>2023-09-18T12:25:16+00:00</updated><id>https://mustafadalga.github.io/blog/blog/solving-the-nested-object-change-detection-issue-with-usememo-in-react</id><content type="html" xml:base="https://mustafadalga.github.io/blog/blog/solving-the-nested-object-change-detection-issue-with-usememo-in-react/"><![CDATA[<p><img src="/blog/assets/images/703db673-39c9-4e67-80df-c9fb6cf2141f.png" alt="Cover Image" /></p>
+
+<p>When it comes to performance optimization in React, <code class="language-plaintext highlighter-rouge">useMemo</code> is a widely used hook. It’s handy for avoiding expensive calculations on every render by memorizing the computed value. However, <code class="language-plaintext highlighter-rouge">useMemo</code> performs a shallow comparison of its dependencies, which can be an issue when you’re dealing with nested objects. This post will demonstrate how to address this limitation by implementing deep comparison logic.</p>
+
+<h3 id="the-problem"><strong>The Problem</strong></h3>
+
+<p>In React, the <code class="language-plaintext highlighter-rouge">useMemo</code> hook only performs a shallow comparison of its dependencies. This means it does not detect changes in nested structures, causing it to not recompute when an inner property of an object changes.</p>
+
+<p>Here’s a simplified example:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">const</span> <span class="nx">sorts</span> <span class="o">=</span> <span class="nf">useMemo</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="c1">// Some expensive computation</span>
+<span class="p">},</span> <span class="p">[</span><span class="nx">fields</span><span class="p">,</span> <span class="nx">customFields</span><span class="p">]);</span>
+</code></pre></div></div>
+
+<p>In the above example, if a nested property within <code class="language-plaintext highlighter-rouge">fields</code> or <code class="language-plaintext highlighter-rouge">customFields</code> changes, <code class="language-plaintext highlighter-rouge">useMemo</code> will not recognize it, leading to potentially stale or incorrect data.</p>
+
+<h3 id="the-non-optimal-approach-deep-cloning"><strong>The Non-optimal Approach: Deep Cloning</strong></h3>
+
+<p>You might think that a simple solution would be to deep-clone the objects:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">const</span> <span class="nx">memoizedFields</span> <span class="o">=</span> <span class="nf">cloneDeep</span><span class="p">(</span><span class="nx">fields</span><span class="p">);</span>
+<span class="kd">const</span> <span class="nx">memoizedCustomFields</span> <span class="o">=</span> <span class="nf">cloneDeep</span><span class="p">(</span><span class="nx">customFields</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>However, this approach always creates new objects, leading <code class="language-plaintext highlighter-rouge">useMemo</code> to recompute the value every time the component renders, which defeats the purpose of memoization.</p>
+
+<h3 id="the-optimal-solution-deep-comparison-with-memoization"><strong>The Optimal Solution: Deep Comparison with Memoization</strong></h3>
+
+<p>The best way to tackle this issue is to implement deep comparison logic using a custom hook. Here’s how you can do it:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="p">{</span> <span class="nx">useRef</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">react</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">isEqual</span><span class="p">,</span> <span class="nx">cloneDeep</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">lodash</span><span class="dl">'</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">useDeepCompareMemoize</span> <span class="o">=</span> <span class="p">(</span><span class="nx">value</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="kd">const</span> <span class="nx">ref</span> <span class="o">=</span> <span class="nf">useRef</span><span class="p">();</span>
+  <span class="k">if </span><span class="p">(</span><span class="o">!</span><span class="nf">isEqual</span><span class="p">(</span><span class="nx">value</span><span class="p">,</span> <span class="nx">ref</span><span class="p">.</span><span class="nx">current</span><span class="p">))</span> <span class="p">{</span>
+    <span class="nx">ref</span><span class="p">.</span><span class="nx">current</span> <span class="o">=</span> <span class="nf">cloneDeep</span><span class="p">(</span><span class="nx">value</span><span class="p">);</span>
+  <span class="p">}</span>
+  <span class="k">return</span> <span class="nx">ref</span><span class="p">.</span><span class="nx">current</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div></div>
+
+<p>We use the <code class="language-plaintext highlighter-rouge">isEqual</code> function from Lodash for deep equality checks and <code class="language-plaintext highlighter-rouge">cloneDeep</code> for deep cloning. Now you can use this custom hook to memoize the deeply nested objects:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">const</span> <span class="nx">memoizedFields</span> <span class="o">=</span> <span class="nf">useDeepCompareMemoize</span><span class="p">(</span><span class="nx">fields</span><span class="p">);</span>
+<span class="kd">const</span> <span class="nx">memoizedCustomFields</span> <span class="o">=</span> <span class="nf">useDeepCompareMemoize</span><span class="p">(</span><span class="nx">customFields</span><span class="p">);</span>
+
+<span class="kd">const</span> <span class="nx">sorts</span> <span class="o">=</span> <span class="nf">useMemo</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="c1">// Some expensive computation</span>
+<span class="p">},</span> <span class="p">[</span><span class="nx">memoizedFields</span><span class="p">,</span> <span class="nx">memoizedCustomFields</span><span class="p">]);</span>
+</code></pre></div></div>
+
+<p>With this setup, <code class="language-plaintext highlighter-rouge">useMemo</code> will only recompute its value if there is an actual change in the deep structure of <code class="language-plaintext highlighter-rouge">fields</code> or <code class="language-plaintext highlighter-rouge">customFields</code>.</p>
+
+<hr />
+
+<p>Deep comparison in React can be tricky but is essential when dealing with nested objects and arrays. By using a custom hook that leverages deep comparison and deep cloning, you can ensure that <code class="language-plaintext highlighter-rouge">useMemo</code> behaves as expected even with nested structures.</p>
+
+<p>This approach does introduce some complexity and relies on external libraries like Lodash, but it effectively addresses the limitations of <code class="language-plaintext highlighter-rouge">useMemo</code>’s shallow comparison. Always consider the trade-offs, especially the computational cost of deep equality checks and cloning for large or deeply nested objects.</p>]]></content><author><name></name></author><category term="web-performance" /><category term="reactjs" /><category term="nextjs" /><category term="usecallback" /><category term="usememo" /><summary type="html"><![CDATA[]]></summary></entry><entry xml:lang="en"><title type="html">Understanding the useRef Hook in React with a Stopwatch Example</title><link href="https://mustafadalga.github.io/blog/blog/understanding-the-useref-hook-in-react-with-a-stopwatch-example/" rel="alternate" type="text/html" title="Understanding the useRef Hook in React with a Stopwatch Example" /><published>2023-08-17T20:20:42+00:00</published><updated>2023-08-17T20:20:42+00:00</updated><id>https://mustafadalga.github.io/blog/blog/understanding-the-useref-hook-in-react-with-a-stopwatch-example</id><content type="html" xml:base="https://mustafadalga.github.io/blog/blog/understanding-the-useref-hook-in-react-with-a-stopwatch-example/"><![CDATA[<p><img src="/blog/assets/images/1e4e4a5f-2cb7-4be3-8ca6-2c1150f21394.png" alt="Cover Image" /></p>
+
+<p>In React, the <code class="language-plaintext highlighter-rouge">useRef</code> hook allows us to access and interact with DOM elements directly. But more than that, <code class="language-plaintext highlighter-rouge">useRef</code> can also be used to persist values across renders without triggering a re-render. Let’s delve into this concept using a simple stopwatch example.</p>
+
+<h4 id="1-basic-setup"><strong>1. Basic Setup</strong></h4>
+
+<p>We start by importing the necessary hooks and setting up our component:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="nx">React</span><span class="p">,</span> <span class="p">{</span> <span class="nx">useState</span><span class="p">,</span> <span class="nx">useRef</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">react</span><span class="dl">'</span><span class="p">;</span>
+
+<span class="kd">function</span> <span class="nf">Stopwatch</span><span class="p">()</span> <span class="p">{</span>
+  <span class="kd">const</span> <span class="p">[</span><span class="nx">time</span><span class="p">,</span> <span class="nx">setTime</span><span class="p">]</span> <span class="o">=</span> <span class="nf">useState</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+  <span class="kd">const</span> <span class="nx">intervalRef</span> <span class="o">=</span> <span class="nf">useRef</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+  <span class="c1">// ...</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h4 id="2-storing-interval-id-with-useref"><strong>2. Storing Interval ID with useRef</strong></h4>
+
+<p>We’ll use an interval to update our stopwatch’s time. To ensure we can clear this interval later (when stopping the stopwatch), we need to keep a reference to its ID. This is where <code class="language-plaintext highlighter-rouge">useRef</code> comes in handy:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nf">handleStartClick</span><span class="p">()</span> <span class="p">{</span>
+  <span class="k">if </span><span class="p">(</span><span class="nx">intervalRef</span><span class="p">.</span><span class="nx">current</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="k">return</span><span class="p">;</span>  <span class="c1">// Prevent multiple intervals</span>
+
+  <span class="kd">const</span> <span class="nx">intervalId</span> <span class="o">=</span> <span class="nf">setInterval</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="nf">setTime</span><span class="p">(</span><span class="nx">prevTime</span> <span class="o">=&gt;</span> <span class="nx">prevTime</span> <span class="o">+</span> <span class="mi">1</span><span class="p">);</span>
+  <span class="p">},</span> <span class="mi">1000</span><span class="p">);</span>
+
+  <span class="nx">intervalRef</span><span class="p">.</span><span class="nx">current</span> <span class="o">=</span> <span class="nx">intervalId</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Notice how we assign the interval ID to <code class="language-plaintext highlighter-rouge">intervalRef.current</code>. Unlike the state, updating a ref’s value does not cause a re-render.</p>
+
+<h4 id="3-accessing-the-stored-interval-id"><strong>3. Accessing the Stored Interval ID</strong></h4>
+
+<p>Since the interval ID is stored in our ref, we can access it anytime. This is particularly useful when we want to stop the stopwatch:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nf">handleStopClick</span><span class="p">()</span> <span class="p">{</span>
+  <span class="nf">clearInterval</span><span class="p">(</span><span class="nx">intervalRef</span><span class="p">.</span><span class="nx">current</span><span class="p">);</span>
+  <span class="nx">intervalRef</span><span class="p">.</span><span class="nx">current</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Here, we retrieve the interval ID with <code class="language-plaintext highlighter-rouge">intervalRef.current</code> and clear the interval. After that, we nullify the ref to indicate that the interval is no longer running.</p>
+
+<h4 id="4-display-and-interaction"><strong>4. Display and Interaction</strong></h4>
+
+<p>Finally, we render the elapsed time and provide buttons for user interactions:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">return </span><span class="p">(</span>
+  <span class="o">&lt;</span><span class="nx">div</span><span class="o">&gt;</span>
+    <span class="o">&lt;</span><span class="nx">p</span><span class="o">&gt;</span><span class="nx">Time</span><span class="p">:</span> <span class="p">{</span><span class="nx">time</span><span class="p">}</span> <span class="nx">seconds</span><span class="o">&lt;</span><span class="sr">/p</span><span class="err">&gt;
+</span>    <span class="o">&lt;</span><span class="nx">button</span> <span class="nx">onClick</span><span class="o">=</span><span class="p">{</span><span class="nx">handleStartClick</span><span class="p">}</span><span class="o">&gt;</span><span class="nx">Start</span><span class="o">&lt;</span><span class="sr">/button</span><span class="err">&gt;
+</span>    <span class="o">&lt;</span><span class="nx">button</span> <span class="nx">onClick</span><span class="o">=</span><span class="p">{</span><span class="nx">handleStopClick</span><span class="p">}</span><span class="o">&gt;</span><span class="nx">Stop</span><span class="o">&lt;</span><span class="sr">/button</span><span class="err">&gt;
+</span>  <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h4 id="conclusion"><strong>Conclusion</strong></h4>
+
+<p>The <code class="language-plaintext highlighter-rouge">useRef</code> hook in React offers a way to persist values across component renders without causing unnecessary re-renders. In our stopwatch example, we saw how <code class="language-plaintext highlighter-rouge">useRef</code> can be used to keep track of the interval ID, allowing for smooth interactions and precise control over the stopwatch’s behavior. This pattern can be applied in various scenarios where you need to retain a piece of information across renders without affecting the component’s output.</p>
+
+<p>resource: <a href="https://react.dev/reference/react/useRef#avoiding-recreating-the-ref-contents">https://react.dev/reference/react/useRef#avoiding-recreating-the-ref-contents</a></p>]]></content><author><name></name></author><category term="react" /><category term="vuejs" /><category term="reactjs" /><category term="frontend-development" /><category term="nextjs" /><summary type="html"><![CDATA[]]></summary></entry><entry xml:lang="en"><title type="html">Global React-Query Setup with RootProvider in Next.js</title><link href="https://mustafadalga.github.io/blog/blog/global-react-query-setup-with-rootprovider-in-nextjs/" rel="alternate" type="text/html" title="Global React-Query Setup with RootProvider in Next.js" /><published>2023-08-13T21:31:53+00:00</published><updated>2023-08-13T21:31:53+00:00</updated><id>https://mustafadalga.github.io/blog/blog/global-react-query-setup-with-rootprovider-in-nextjs</id><content type="html" xml:base="https://mustafadalga.github.io/blog/blog/global-react-query-setup-with-rootprovider-in-nextjs/"><![CDATA[<p><img src="/blog/assets/images/634deb2a-1406-4b7b-8805-47f81edaa822.png" alt="Cover Image" /></p>
+
+<p>In the vast ocean of front-end development, I often find myself navigating through the waves of data fetching, caching, and state management. In my journey with Heybooster, while transitioning from Vue.js to Next.js, I discovered the magic of <code class="language-plaintext highlighter-rouge">react-query</code> and decided to incorporate it. Here’s my take on the integration.</p>
+
+<h3 id="why-did-i-choose-react-query-for-heybooster"><strong>Why did I choose react-query for Heybooster?</strong></h3>
+
+<ol>
+  <li>
+    <p><strong>Simplifying Caching:</strong> With React-Query, I no longer needed to wrangle with caching; it was like having an assistant that took care of it all.</p>
+  </li>
+  <li>
+    <p><strong>Always Updated:</strong> The data in the application gets a fresh update in the background, ensuring our users always get the latest.</p>
+  </li>
+  <li>
+    <p><strong>Developer-friendly:</strong> React-Query’s built-in dev tools are a lifesaver for debugging and data inspection.</p>
+  </li>
+  <li>
+    <p><strong>No More Boilerplate:</strong> Writing caching mechanisms manually was a thing of the past. With hooks like <code class="language-plaintext highlighter-rouge">useQuery</code>, data fetching became a walk in the park.</p>
+  </li>
+</ol>
+
+<p>In our previous Vue.js version, I found myself writing custom code for caching. But React-Query swooped in and saved the day, streamlining our codebase.</p>
+
+<h3 id="the-need-for-a-global-client-provider"><strong>The Need for a Global Client Provider</strong></h3>
+
+<p>React-Query’s heart is the <code class="language-plaintext highlighter-rouge">QueryClient</code>. This is where all the magic happens - cache management, query configurations, and more. To ensure every component, regardless of where it’s nested, can access this magic, I wrapped our entire app with the <code class="language-plaintext highlighter-rouge">QueryClientProvider</code>.</p>
+
+<p>This design ensured that every corner of our app had consistent access to the features and configurations provided by <code class="language-plaintext highlighter-rouge">react-query</code>.</p>
+
+<h3 id="my-approach-making-react-query-client-global-with-rootprovider"><strong>My Approach: Making React-Query Client Global with RootProvider</strong></h3>
+
+<p>I took a strategic decision to embed the <code class="language-plaintext highlighter-rouge">QueryClientProvider</code> within a <code class="language-plaintext highlighter-rouge">RootProvider</code>. Here’s my rationale:</p>
+
+<ol>
+  <li>
+    <p><strong>Single Source of Truth:</strong> By placing the <code class="language-plaintext highlighter-rouge">QueryClient</code> within the <code class="language-plaintext highlighter-rouge">RootProvider</code>, I ensured that there was a centralized configuration. This means easy management and updates.</p>
+  </li>
+  <li>
+    <p><strong>Scalability:</strong> A centralized provider like this makes future expansions, such as adding more providers or configurations, a breeze.</p>
+  </li>
+  <li>
+    <p><strong>Uniformity:</strong> A global provider ensures uniform behavior across the app, since every component taps into the same client.</p>
+  </li>
+</ol>
+
+<p><strong>RootProvider.tsx</strong></p>
+
+<p>This is where the magic begins. Heybooster initializes the <code class="language-plaintext highlighter-rouge">QueryClient</code> and wraps the application with <code class="language-plaintext highlighter-rouge">QueryClientProvider</code>, making the client available to all child components.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="p">{</span> <span class="nx">QueryClient</span><span class="p">,</span> <span class="nx">QueryClientProvider</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">react-query</span><span class="dl">"</span><span class="p">;</span>
+<span class="p">...</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="kd">function</span> <span class="nf">Providers</span><span class="p">({</span> <span class="nx">children</span> <span class="p">}:</span> <span class="p">{</span> <span class="nl">children</span><span class="p">:</span> <span class="nx">ReactNode</span> <span class="p">})</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="p">[</span> <span class="nx">client</span> <span class="p">]</span> <span class="o">=</span> <span class="nf">useState</span><span class="p">(</span><span class="k">new</span> <span class="nc">QueryClient</span><span class="p">());</span>
+
+    <span class="k">return </span><span class="p">(</span>
+        <span class="o">&lt;</span><span class="nx">QueryClientProvider</span> <span class="nx">client</span><span class="o">=</span><span class="p">{</span><span class="nx">client</span><span class="p">}</span><span class="o">&gt;</span>
+            <span class="p">...</span>
+            <span class="p">{</span><span class="nx">children</span><span class="p">}</span>
+        <span class="o">&lt;</span><span class="sr">/QueryClientProvider</span><span class="err">&gt;
+</span>    <span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>This global provider ensures that any component, no matter how deeply nested, can utilize the power of React-Query without additional setup.</p>
+
+<p><strong>layout.tsx</strong></p>
+
+<p>Here, the entire application layout is defined. Notably, the application is wrapped with the <code class="language-plaintext highlighter-rouge">RootProvider</code> to ensure that React-Query’s functionalities are available throughout.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">...</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="kd">function</span> <span class="nf">RootLayout</span><span class="p">({</span> <span class="nx">children</span> <span class="p">}:</span> <span class="nx">Props</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">return </span><span class="p">(</span>
+        <span class="p">...</span>
+        <span class="o">&lt;</span><span class="nx">RootProvider</span><span class="o">&gt;</span>
+            <span class="p">...</span>
+            <span class="p">{</span><span class="nx">children</span><span class="p">}</span>
+        <span class="o">&lt;</span><span class="sr">/RootProvider</span><span class="err">&gt;
+</span>        <span class="p">...</span>
+    <span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p><strong>useFetchData.ts</strong></p>
+
+<p>This is a custom hook that demonstrates how to use <code class="language-plaintext highlighter-rouge">react-query</code> for data fetching. It fetches data from a Next.js API route and provides the fetched data and a loading state.</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="p">{</span> <span class="nx">useQuery</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">react-query</span><span class="dl">"</span><span class="p">;</span>
+<span class="p">...</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="kd">function</span> <span class="nf">useFetchCustomVariables</span><span class="p">():</span> <span class="p">{</span> <span class="nl">variables</span><span class="p">:</span> <span class="kr">string</span><span class="p">[],</span> <span class="nx">isLoading</span><span class="p">:</span> <span class="nx">boolean</span> <span class="p">}</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="p">{</span> <span class="na">data</span><span class="p">:</span> <span class="nx">variables</span> <span class="o">=</span> <span class="p">[],</span> <span class="nx">isLoading</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">useQuery</span><span class="o">&lt;</span><span class="kr">string</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">(</span><span class="dl">"</span><span class="s2">data</span><span class="dl">"</span><span class="p">,</span><span class="nx">fetchData</span><span class="p">);</span>
+
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="nx">variables</span><span class="p">,</span>
+        <span class="nx">isLoading</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<hr />
+
+<p>React-Query is a robust tool for managing server state in React applications. By globally structuring the QueryClient in RootProvider, I have ensured a streamlined and consistent approach to data fetching and state management. It’s a testament to how modern libraries can significantly simplify and optimize traditionally complex tasks in front-end development.</p>]]></content><author><name></name></author><category term="vuejs" /><category term="reactjs" /><category term="nextjs" /><category term="state-management" /><category term="react-query" /><summary type="html"><![CDATA[]]></summary></entry><entry xml:lang="tr"><title type="html">Nuxt’tan Next’e: Geliştirme Yolculuğumda Neden Yön Değiştirdim?</title><link href="https://mustafadalga.github.io/blog/blog/nuxttan-nexte-gelistirme-yolculugumda-neden-yon-degistirdim/" rel="alternate" type="text/html" title="Nuxt’tan Next’e: Geliştirme Yolculuğumda Neden Yön Değiştirdim?" /><published>2023-08-06T21:23:29+00:00</published><updated>2023-08-06T21:23:29+00:00</updated><id>https://mustafadalga.github.io/blog/blog/nuxttan-nexte-gelistirme-yolculugumda-neden-yon-degistirdim</id><content type="html" xml:base="https://mustafadalga.github.io/blog/blog/nuxttan-nexte-gelistirme-yolculugumda-neden-yon-degistirdim/"><![CDATA[<p>Merhaba, bu yazımda size son dönemde popülerleşen ve web geliştirme dünyasında adından sıkça bahsettiren iki kütüphaneden, Nuxt.js ve Next.js’ten bahsedeceğim. Özellikle 4 yıllık Vue.js tecrübesinin ardından neden Next.js’i seçtiğimi ve Nuxt.js ile devam etme kararımı neden değiştirdiğimi paylaşacağım.</p>
+
+<p><strong>Nuxt.js Tecrübem</strong></p>
+
+<p>Vue.js ile yaptığım geliştirmelerin ardından, sunucu tarafı render desteğini keşfetmek ve bu konuda daha derinlemesine bilgi edinmek için Nuxt.js’e yöneldim. Nuxt.js, Vue.js için sunucu tarafı render (SSR) desteği sunan bir çerçeve. Ancak Nuxt.js ile çalışırken gördüm ki bu platformun Next.js kadar geniş bir topluluk desteği ve yardımcı kütüphane havuzu yok. Ayrıca, eğitim ve öğrenme kaynaklarınında sınırlı olduğunu söyleyebilirim.</p>
+
+<p><strong>Next.js’e Yönelişim</strong></p>
+
+<p>React.js ile bazı projelerde deneyim kazandıktan sonra, resmi React.js dökümantasyonunda da Next.js ile başlamam önerildi. Aslında Next.js’ye geçişimin ana nedeni bu değil; daha ziyade Next.js’in React.js temelli olması, büyük bir topluluk desteğine sahip olması ve sektörde birçok şirketin React.js/Next.js teknolojilerini tercih ediyor olmasıydı. İş ilanlarında bu iki teknolojiye dair taleplerin artmasını gözlemlemem de kararımı pekiştirdi.</p>
+
+<p><strong>Neden Next.js?</strong></p>
+
+<p>- <strong>Daha Geniş Topluluk Desteği</strong>: Next.js’in arkasında, tüm dünyadan geliştiricilerden oluşan büyük bir topluluk var. Bu, sorunlara hızlı çözüm bulabilmem ve daha çok yardımcı kütüphaneye erişebilmem anlamına geliyor.</p>
+
+<p>- <strong>Popülerlik ve Talep</strong>: Next.js, günümüzde birçok şirket tarafından tercih edilen bir çerçeve. Bu, sektörde daha fazla talep görmem ve projelerde daha rahat iş bulabilmem anlamına geliyor.</p>
+
+<p>- <strong>Entegrasyon Kolaylığı</strong>: React.js temelli olması, önceden edindiğim React bilgisini Next.js’e aktarabilmem anlamına geliyor.</p>
+
+<p>Sonuç olarak, her iki çerçeve de kendi içinde değerli ve benzersiz özelliklere sahip. Ancak kariyer hedeflerim, projelerimdeki ihtiyaçlar ve sektördeki talepler doğrultusunda Next.js, şu an için bana daha uygun geliyor. Tabii ki bu, herkesin kendi ihtiyaçlarına ve hedeflerine göre değişebilir. Geliştirme dünyası sürekli değişiyor ve bizler de bu değişimle birlikte en uygun araçları ve teknolojileri seçmek zorundayız.</p>]]></content><author><name></name></author><category term="reactjs" /><category term="nextjs" /><category term="nuxt" /><category term="nuxtjs" /><category term="nextjs-132" /><summary type="html"><![CDATA[Merhaba, bu yazımda size son dönemde popülerleşen ve web geliştirme dünyasında adından sıkça bahsettiren iki kütüphaneden, Nuxt.js ve Next.js’ten bahsedeceğim. Özellikle 4 yıllık Vue.js tecrübesinin ardından neden Next.js’i seçtiğimi ve Nuxt.js ile devam etme kararımı neden değiştirdiğimi paylaşacağım.]]></summary></entry></feed>

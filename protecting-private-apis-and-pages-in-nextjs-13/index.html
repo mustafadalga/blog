@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Protecting Private APIs and Pages in Next.js 13 | Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Protecting Private APIs and Pages in Next.js 13" />
+<meta property="og:locale" content="en" />
+<link rel="canonical" href="https://mustafadalga.github.io/blog/blog/protecting-private-apis-and-pages-in-nextjs-13/" />
+<meta property="og:url" content="https://mustafadalga.github.io/blog/blog/protecting-private-apis-and-pages-in-nextjs-13/" />
+<meta property="og:site_name" content="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-03-10T20:19:59+00:00" />
+<meta property="article:modified_time" content="2023-03-10T20:19:59+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Protecting Private APIs and Pages in Next.js 13" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2023-03-10T20:19:59+00:00","datePublished":"2023-03-10T20:19:59+00:00","headline":"Protecting Private APIs and Pages in Next.js 13","mainEntityOfPage":{"@type":"WebPage","@id":"https://mustafadalga.github.io/blog/blog/protecting-private-apis-and-pages-in-nextjs-13/"},"url":"https://mustafadalga.github.io/blog/blog/protecting-private-apis-and-pages-in-nextjs-13/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://mustafadalga.github.io/blog/blog/feed.xml" title="Mustafa Dalga - Frontend Performance &amp; Modernization Specialist" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/blog/">Mustafa Dalga - Frontend Performance &amp; Modernization Specialist</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/blog/">EN</a><a class="page-link" href="/blog/tr/">TR</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Protecting Private APIs and Pages in Next.js 13</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2023-03-10T20:19:59+00:00" itemprop="datePublished">Mar 10, 2023
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><img src="/blog/assets/images/5c751430-c3a2-424a-a12e-6411b4e5689c.png" alt="Cover Image" /></p>
+
+<p>Next.js has always been a favorite for its simplicity and powerful features. With the release of Next.js 13, the framework introduced a new way to handle middleware, making it even easier to add protection layers to your application. In this post, I’ll walk you through how I manage and protect private APIs and pages in my Next.js 13 project using global middleware.</p>
+
+<h4 id="1-the-importance-of-jwt-and-httponly-cookies"><strong>1. The Importance of JWT and HttpOnly Cookies</strong></h4>
+
+<p>Before diving into the middleware, it’s essential to understand the authentication mechanism I use. JSON Web Tokens (JWT) are a compact, URL-safe means of representing claims to be transferred between two parties. In my setup, I store the JWT in a secure HttpOnly cookie. This approach ensures that the token cannot be accessed via JavaScript on the client side, adding an extra layer of security against potential XSS attacks.</p>
+
+<h4 id="2-setting-up-global-middleware"><strong>2. Setting Up Global Middleware</strong></h4>
+
+<p>Next.js 13 allows you to define global middleware that runs before every request. This is the perfect place to add our authentication checks.</p>
+
+<p>Here’s the middleware in its entirety:</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="p">{</span> <span class="nx">NextResponse</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">next/server</span><span class="dl">'</span>
+<span class="k">import</span> <span class="kd">type</span> <span class="p">{</span> <span class="nx">NextRequest</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">next/server</span><span class="dl">'</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">CookieKeys</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">@/_enums</span><span class="dl">"</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">authenticatedRoutes</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="dl">"</span><span class="s2">/dashboard</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">/profile</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">/settings</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">/orders</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">/inbox</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">/favorites</span><span class="dl">"</span><span class="p">,</span>
+<span class="p">];</span>
+<span class="kd">const</span> <span class="nx">authenticatedApis</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="dl">"</span><span class="s2">/api/user</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">/api/orders</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">/api/profile</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">/api/settings</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">/api/messages</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">/api/favorites</span><span class="dl">"</span><span class="p">,</span>
+<span class="p">];</span>
+
+<span class="k">export</span> <span class="kd">function</span> <span class="nf">middleware</span><span class="p">(</span><span class="nx">request</span><span class="p">:</span> <span class="nx">NextRequest</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">isAuthenticated</span><span class="p">:</span> <span class="nx">boolean</span> <span class="o">=</span> <span class="o">!!</span><span class="p">(</span><span class="nx">request</span><span class="p">.</span><span class="nx">cookies</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="nx">CookieKeys</span><span class="p">.</span><span class="nx">Jwt</span><span class="p">)?.</span><span class="nx">value</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="nx">pathName</span> <span class="o">=</span> <span class="nx">request</span><span class="p">.</span><span class="nx">nextUrl</span><span class="p">.</span><span class="nx">pathname</span><span class="p">;</span>
+
+    <span class="k">if </span><span class="p">(</span><span class="o">!</span><span class="nx">isAuthenticated</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">authenticatedRoutes</span><span class="p">.</span><span class="nf">includes</span><span class="p">(</span><span class="nx">pathName</span><span class="p">))</span> <span class="p">{</span>
+            <span class="kd">const</span> <span class="nx">url</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">URL</span><span class="p">(</span><span class="dl">'</span><span class="s1">/</span><span class="dl">'</span><span class="p">,</span> <span class="nx">request</span><span class="p">.</span><span class="nx">url</span><span class="p">);</span>
+            <span class="k">return</span> <span class="nx">NextResponse</span><span class="p">.</span><span class="nf">redirect</span><span class="p">(</span><span class="nx">url</span><span class="p">.</span><span class="nf">toString</span><span class="p">());</span>
+        <span class="p">}</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">authenticatedApis</span><span class="p">.</span><span class="nf">includes</span><span class="p">(</span><span class="nx">pathName</span><span class="p">))</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="nx">NextResponse</span><span class="p">.</span><span class="nf">json</span><span class="p">({</span> <span class="na">message</span><span class="p">:</span> <span class="dl">"</span><span class="s2">You are not authorized to access this resource.</span><span class="dl">"</span> <span class="p">},</span> <span class="p">{</span> <span class="na">status</span><span class="p">:</span> <span class="mi">403</span> <span class="p">});</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="k">return</span> <span class="nx">NextResponse</span><span class="p">.</span><span class="nf">next</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h4 id="3-how-the-middleware-works"><strong>3. How the Middleware Works</strong></h4>
+
+<ul>
+  <li>
+    <p><strong>Authenticated Routes &amp; APIs</strong>: I maintain two arrays, one for private pages and another for private API endpoints. Any request to these routes or endpoints will need to pass the authentication check.</p>
+  </li>
+  <li>
+    <p><strong>Middleware Function</strong>: The middleware function checks if the JWT exists in the cookies. If it doesn’t, it determines if the request is for a private page or a private API and takes the appropriate action.</p>
+  </li>
+</ul>
+
+<h4 id="4-handling-unauthenticated-requests"><strong>4. Handling Unauthenticated Requests</strong></h4>
+
+<p>For unauthenticated requests:</p>
+
+<ul>
+  <li>
+    <p><strong>Private Pages</strong>: Users are redirected to the homepage (or a login page if you have one). This ensures that only authenticated users can access private content.</p>
+  </li>
+  <li>
+    <p><strong>Private APIs</strong>: Instead of a redirect, the server responds with a 403 (Forbidden) status and a user-friendly message. This approach provides clear feedback to the client or developer about the authentication requirement.</p>
+  </li>
+</ul>
+
+<h4 id="5-advantages-of-this-approach"><strong>5. Advantages of This Approach</strong></h4>
+
+<ul>
+  <li>
+    <p><strong>Simplicity</strong>: The middleware is concise and easy to understand. It provides a centralized place for authentication checks, ensuring consistency across the application.</p>
+  </li>
+  <li>
+    <p><strong>Flexibility</strong>: By maintaining arrays of private routes and APIs, it’s straightforward to add or remove protected endpoints. This modular approach means less room for error and easier maintenance.</p>
+  </li>
+  <li>
+    <p><strong>Security</strong>: Using JWTs with HttpOnly cookies ensures that even if there’s an XSS vulnerability, attackers cannot access the JWT via JavaScript.</p>
+  </li>
+</ul>
+
+<h4 id="conclusion"><strong>Conclusion</strong></h4>
+
+<p>Protecting private content is crucial for any web application. With Next.js 13’s new middleware capabilities, it’s never been easier to add robust protection layers to your project. By combining JWTs, HttpOnly cookies, and global middleware, you can ensure that your private pages and APIs remain secure and accessible only to authenticated users.</p>
+
+  </div><a class="u-url" href="/blog/protecting-private-apis-and-pages-in-nextjs-13/" hidden></a>
+</article>
+
+      </div>
+    </main></body>
+
+</html>
